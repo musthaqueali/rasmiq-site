@@ -63,7 +63,7 @@ export default function Home() {
     <div className="bg-paper text-ink">
       <HoverDotGrid />
       {/* BAND 0 — KINETIC HERO (Exact MediaGremlin silhouette & hopping CMY eye trio!) */}
-      <section className="relative pt-[132px] sm:pt-[148px] pb-16 min-h-[92vh] flex flex-col justify-between bg-paper overflow-hidden">
+      <section className="relative pt-[108px] sm:pt-[120px] pb-16 min-h-[92vh] flex flex-col justify-between bg-paper overflow-hidden">
         <div className="max-w-[1680px] w-full mx-auto px-[var(--gutter)]">
           <div className="flex items-center gap-3 mb-7 sm:mb-9">
             <CmyDots size={10} />

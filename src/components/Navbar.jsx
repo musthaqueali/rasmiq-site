@@ -110,44 +110,9 @@ export default function Navbar() {
 
   return (
     <>
-      {/* TOP UTILITY STRIP (36px #0e0e0e — hides smoothly on scroll > 30px!) */}
-      <div
-        className={`fixed top-0 left-0 right-0 z-[70] h-[36px] bg-ink text-paper font-mono text-[11px] sm:text-[12px] uppercase tracking-[0.06em] transition-transform duration-300 ${
-          scrolled || mobileOpen ? '-translate-y-full' : 'translate-y-0'
-        }`}
-      >
-        <div className="max-w-[1680px] mx-auto px-[var(--gutter)] h-full flex items-center justify-between gap-4">
-          <div className="inline-flex items-center gap-2.5 shrink-0">
-            <span className="relative flex h-2 w-2">
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-pink tb-pulse" />
-            </span>
-            <span className="whitespace-nowrap">Now taking on new projects</span>
-          </div>
-
-          <div className="hidden lg:block text-paper/85 whitespace-nowrap">
-            WORLDWIDE <span className="text-yellow font-medium">BRANDS, SHOPIFY, ERP</span> &amp;{' '}
-            <span className="text-yellow font-medium">AI AUTOMATION</span>
-          </div>
-
-          <div className="flex items-center gap-5 shrink-0">
-            <a href="tel:+917012318459" className="hover:text-yellow transition-colors whitespace-nowrap">
-              +91 7012318459
-            </a>
-            <a
-              href="mailto:musthaqueali42@gmail.com"
-              className="hidden sm:inline hover:text-yellow transition-colors whitespace-nowrap"
-            >
-              musthaqueali42@gmail.com
-            </a>
-          </div>
-        </div>
-      </div>
-
       {/* MAIN NAVBAR */}
       <header
-        className={`fixed left-0 right-0 z-[65] transition-all duration-300 ${
-          scrolled || mobileOpen ? 'top-0' : 'top-[36px]'
-        } ${
+        className={`fixed top-0 left-0 right-0 z-[65] transition-all duration-300 ${
           scrolled || menu
             ? 'bg-[#f2f1ec]/92 backdrop-blur-md border-b border-[var(--line)]'
             : 'bg-[#f2f1ec]/95'

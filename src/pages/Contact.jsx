@@ -17,7 +17,7 @@ export default function Contact() {
   });
   const [sent, setSent] = useState(false);
 
-  const mailto = `mailto:musthaqueali42@gmail.com?subject=${encodeURIComponent(
+  const mailto = `mailto:support@rasmiq.com?subject=${encodeURIComponent(
     `RASMIQ Quote: ${form.pkg}`
   )}&body=${encodeURIComponent(
     `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\nService: ${form.pkg}\nBilling: ${form.billing}\n\n${form.message}`
@@ -52,8 +52,8 @@ export default function Contact() {
             <a href="tel:+917012318459" className="flex items-center gap-3 font-display font-bold text-[24px] hover:text-pink-text">
               <Phone className="w-5 h-5" /> +91 7012318459
             </a>
-            <a href="mailto:musthaqueali42@gmail.com" className="flex items-center gap-3 text-[16px] font-medium hover:text-pink-text break-all">
-              <Mail className="w-5 h-5 shrink-0" /> musthaqueali42@gmail.com
+            <a href="mailto:support@rasmiq.com" className="flex items-center gap-3 text-[16px] font-medium hover:text-pink-text break-all">
+              <Mail className="w-5 h-5 shrink-0" /> support@rasmiq.com
             </a>
             <a
               href={SOCIAL_LINKS.whatsapp}

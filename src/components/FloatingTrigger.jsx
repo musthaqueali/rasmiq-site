@@ -56,11 +56,11 @@ export default function FloatingTrigger() {
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
               <a
-                href="mailto:musthaqueali42@gmail.com"
+                href="mailto:support@rasmiq.com"
                 className="flex items-center gap-2 px-3.5 py-2.5 rounded-full border border-[var(--line-dark)] text-[12px] text-paper hover:border-cyan"
               >
                 <Mail className="w-3.5 h-3.5 text-cyan shrink-0" />
-                <span className="truncate">musthaqueali42@gmail.com</span>
+                <span className="truncate">support@rasmiq.com</span>
               </a>
               <Link
                 to="/contact"

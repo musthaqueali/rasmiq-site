@@ -48,8 +48,8 @@ export default function Footer() {
                 </a>
               </p>
               <p>
-                <a href="mailto:musthaqueali42@gmail.com" className="text-paper hover:text-cyan transition-colors break-all">
-                  musthaqueali42@gmail.com
+                <a href="mailto:support@rasmiq.com" className="text-paper hover:text-cyan transition-colors break-all">
+                  support@rasmiq.com
                 </a>
               </p>
               <div className="pt-2 flex flex-wrap gap-2">

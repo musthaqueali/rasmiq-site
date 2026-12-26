@@ -240,9 +240,10 @@
   html { scroll-behavior: auto; }
 }
 
-/* Floating-cloth poster animation height */
+/* Floating-cloth poster animation height & layering above background dot-grid */
 rasmiq-cloth {
   --cloth-height: 80vh;
+  z-index: 20;
 }
 @media (max-width: 639px) {
   rasmiq-cloth {
