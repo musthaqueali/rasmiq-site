@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#f2f1ec"/>
+  <!-- Bold geometric R matching RASMIQ Archivo 900 -->
+  <path d="M13 13H31.5C39.8 13 44.8 17.5 44.8 24.4C44.8 29.7 42.1 33.4 37.3 34.9L45.2 51H34.4L27.7 36.2H22.6V51H13V13ZM22.6 28.4H29.6C33.1 28.4 35.1 27 35.1 24.4C35.1 21.8 33.1 20.5 29.6 20.5H22.6V28.4Z" fill="#0e0e0e"/>
+  <!-- Signature vermilion-orange square dot -->
+  <rect x="46.5" y="42.5" width="8.5" height="8.5" fill="#ff4f1f"/>
+</svg>
