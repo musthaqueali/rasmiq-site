@@ -1,12 +1,14 @@
 /* <rasmiq-cloth images="a.jpg,b.jpg" direction="down|up"></rasmiq-cloth>
    Interactive 3D Verlet cloth poster sheets inspired by slsh.studio.
    - Smooth, low-frequency silk drape at rest (crisp edges, legible typography).
-   - Grab & drag ANY sheet ANYWHERE across the canvas with real 3D folds,
+   - Grab & drag ANY poster ANYWHERE across the canvas with real 3D folds,
      bunching, neighbor distance constraints, and normal-mapped silk shading.
-   - Dragging across open space brushes nearby sheets smoothly like fabric in wind.
-   - On release, damped rest-springs smoothly unroll & return every sheet evenly
-     to its clean resting stack within ~1.8s (zero permanent creases).
-   - Subtle floating cursor pill ("Drag · ...") on hover.
+   - Posters STAY where you drop them (with subtle folds relaxing smoothly in place)
+     and can be picked up onto the top of the stack to arrange freely!
+   - Full mobile touchscreen support: touching a poster locks scroll so you can
+     drag in 360 degrees; touching open background scrolls the page normally.
+   - Subtle floating cursor pill ("Drag · ...") on desktop hover + tiny Reset pill
+     once any poster has been moved.
    - Zero libraries. Transparent background. Respects prefers-reduced-motion. */
 (() => {
   const VS = `
@@ -21,7 +23,6 @@
       vUV = aUV;
       vShade = aShade;
       vec2 clip = (aPos / uRes) * 2.0 - 1.0;
-      // Within each sheet, positive aZ (closer to viewer) maps to smaller depth
       float depth = clamp(-aZ / 160.0, -0.9, 0.9);
       gl_Position = vec4(clip.x, -clip.y, depth, 1.0);
     }
@@ -85,10 +86,8 @@
     for (let y = 0; y < ROWS; y++) {
       for (let x = 0; x < COLS; x++) {
         const i = y * COLS + x;
-        // Structural neighbors
         if (x < NX) add(i, i + 1, x / NX, y / NY, (x + 1) / NX, y / NY, 0.92);
         if (y < NY) add(i, i + COLS, x / NX, y / NY, x / NX, (y + 1) / NY, 0.92);
-        // Shear diagonals keep fabric from collapsing flat into ribbons
         if (x < NX && y < NY) {
           add(i, i + COLS + 1, x / NX, y / NY, (x + 1) / NX, (y + 1) / NY, 0.55);
           add(i + 1, i + COLS, (x + 1) / NX, y / NY, x / NX, (y + 1) / NY, 0.55);
@@ -120,10 +119,10 @@
       this.setAttribute('aria-hidden', 'true');
 
       const cv = (this.cv = document.createElement('canvas'));
-      cv.style.cssText = 'width:100%;height:100%;display:block;touch-action:pan-y';
+      cv.style.cssText = 'width:100%;height:100%;display:block;touch-action:pan-y;-webkit-tap-highlight-color:transparent';
       this.appendChild(cv);
 
-      // Sleek floating hover pill matching slsh.studio ("Drag the cloth" / poster name)
+      // Sleek floating hover pill for desktop mouse users
       const pill = (this.pill = document.createElement('div'));
       pill.style.cssText =
         'position:absolute;left:0;top:0;z-index:30;pointer-events:none;opacity:0;transform:translate(-999px,-999px);' +
@@ -131,6 +130,19 @@
         'letter-spacing:0.04em;padding:6px 12px;border-radius:999px;white-space:nowrap;' +
         'box-shadow:0 8px 24px rgba(0,0,0,0.22);transition:opacity 0.16s ease;';
       this.appendChild(pill);
+
+      // Subtle Reset pill (only visible after a poster is dragged away from its stack)
+      const resetBtn = (this.resetBtn = document.createElement('button'));
+      resetBtn.type = 'button';
+      resetBtn.textContent = 'Reset';
+      resetBtn.setAttribute('aria-label', 'Reset poster stack');
+      resetBtn.style.cssText =
+        'position:absolute;right:18px;bottom:18px;z-index:32;opacity:0;pointer-events:none;' +
+        'background:#0e0e0e;color:#f2f1ec;border:1px solid rgba(255,255,255,0.14);' +
+        'font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;text-transform:uppercase;' +
+        'letter-spacing:0.08em;padding:7px 14px;border-radius:999px;cursor:pointer;' +
+        'box-shadow:0 8px 22px rgba(0,0,0,0.16);transition:opacity 0.2s ease, transform 0.2s ease;';
+      this.appendChild(resetBtn);
 
       const urls = (this.getAttribute('images') || '')
         .split(',')
@@ -175,7 +187,7 @@
       const LSheet = locs(prSheet);
       const LShadow = locs(prShadow);
 
-      gl.enable(gl.DEPTH_TEST); // Per-sheet self-occlusion without inter-sheet slicing
+      gl.enable(gl.DEPTH_TEST);
       gl.depthFunc(gl.LEQUAL);
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -183,27 +195,33 @@
 
       const sheets = urls.map((url, idx) => {
         const s = {
+          origIdx: idx,
           tex: gl.createTexture(),
           ready: false,
           aspect: 0.8,
           phase: idx * 1.65,
           label: customLabels[idx] || DEFAULT_LABELS[idx % DEFAULT_LABELS.length],
-          // Verlet particle offsets in pixel space relative to rest pose (allows free drag anywhere!)
+          // Persistent offset where the user dropped this poster (stays put!)
+          shiftX: 0,
+          shiftY: 0,
+          targetShiftX: null, // used only during Reset animation
+          targetShiftY: null,
+          // Local Verlet displacement around (cx + shiftX, cy + shiftY)
           ox: new Float32Array(VERTS),
           oy: new Float32Array(VERTS),
           oz: new Float32Array(VERTS),
           pox: new Float32Array(VERTS),
           poy: new Float32Array(VERTS),
           poz: new Float32Array(VERTS),
-          // Final world-space vertex positions (used for accurate normal lighting + shadows + hit-test)
+          // Final world-space positions
           wx: new Float32Array(VERTS),
           wy: new Float32Array(VERTS),
           wz: new Float32Array(VERTS),
-          // Smooth bending scratch buffers
+          // Smoothing scratch buffers
           tx: new Float32Array(VERTS),
           ty: new Float32Array(VERTS),
           tz: new Float32Array(VERTS),
-          // Resting pose placement
+          // Current placement (including shiftX, shiftY)
           cx: 0, cy: 0, w: 0, h: 0, rot: 0,
         };
         const img = new Image();
@@ -233,11 +251,27 @@
       let lastNow = performance.now();
       let visible = false;
       let raf = 0;
+      let drag = null; // { sheet, gu, gv, px, py, startX, startY, prevX, prevY, id, isTouch, moved, brushOnly }
 
-      // Pointer & drag state
-      let hoverSheet = null;
-      let drag = null; // { sheet, gu, gv, vIdx, px, py, startX, startY, prevX, prevY, pointerId, moved, brushOnly }
-      let pillX = -999, pillY = -999;
+      const syncResetBtn = () => {
+        const movedAny = sheets.some((s) => Math.hypot(s.shiftX, s.shiftY) > 10);
+        resetBtn.style.opacity = movedAny ? '1' : '0';
+        resetBtn.style.pointerEvents = movedAny ? 'auto' : 'none';
+      };
+
+      const onReset = (e) => {
+        e.stopPropagation();
+        drag = null;
+        // Restore original stack order smoothly
+        sheets.sort((a, b) => a.origIdx - b.origIdx);
+        for (const s of sheets) {
+          s.targetShiftX = 0;
+          s.targetShiftY = 0;
+        }
+        resetBtn.style.opacity = '0';
+        resetBtn.style.pointerEvents = 'none';
+      };
+      resetBtn.addEventListener('click', onReset);
 
       const updatePill = (text, lx, ly, show) => {
         if (!show || still.matches) {
@@ -246,13 +280,12 @@
         }
         pill.textContent = text;
         pill.style.opacity = '1';
-        pillX = lx;
-        pillY = ly - 26;
-        pill.style.transform = `translate(${Math.round(pillX)}px, ${Math.round(pillY)}px) translate(-50%, -100%)`;
+        pill.style.transform = `translate(${Math.round(lx)}px, ${Math.round(ly - 26)}px) translate(-50%, -100%)`;
       };
 
-      const hitTest = (lx, ly) => {
-        // Test front-to-back against actual deformed sheet bounds for accurate grabbing even mid-wave/mid-drag
+      const hitTest = (lx, ly, isTouch) => {
+        // Test front-to-back including generous pad on mobile touchscreens
+        const pad = isTouch ? 0.09 : 0.04;
         for (let i = sheets.length - 1; i >= 0; i--) {
           const s = sheets[i];
           if (!s.ready || !s.w || !s.h) continue;
@@ -264,10 +297,10 @@
           const ry = dx * sin + dy * cos;
           const u = rx / s.w + 0.5;
           const v = ry / s.h + 0.5;
-          const pad = 0.04;
           if (u >= -pad && u <= 1 + pad && v >= -pad && v <= 1 + pad) {
             return {
               sheet: s,
+              sheetIndex: i,
               u: Math.max(0, Math.min(1, u)),
               v: Math.max(0, Math.min(1, v)),
             };
@@ -277,7 +310,6 @@
       };
 
       const applyBrush = (lx, ly, dvx, dvy) => {
-        // Brushing/dragging over empty space pushes nearby cloth vertices like wind
         const radius = 135;
         const rSq = radius * radius;
         for (let si = 0; si < sheets.length; si++) {
@@ -291,66 +323,29 @@
               const f = Math.pow(1 - Math.sqrt(dSq) / radius, 1.5);
               s.ox[idx] += dvx * 0.42 * f;
               s.oy[idx] += dvy * 0.42 * f;
-              s.oz[idx] += (Math.hypot(dvx, dvy) * 0.16) * f;
+              s.oz[idx] += Math.hypot(dvx, dvy) * 0.16 * f;
             }
           }
         }
       };
 
-      this.onWinMove = (e) => {
-        mx = e.clientX / innerWidth - 0.5;
-        my = e.clientY / innerHeight - 0.5;
-      };
-
-      const onPointerMove = (e) => {
-        if (still.matches) return;
-        const r = cv.getBoundingClientRect();
-        const lx = e.clientX - r.left;
-        const ly = e.clientY - r.top;
-
-        if (drag && drag.pointerId === e.pointerId) {
-          const dvx = lx - drag.prevX;
-          const dvy = ly - drag.prevY;
-          drag.prevX = lx;
-          drag.prevY = ly;
-          drag.px = lx;
-          drag.py = ly;
-          if (!drag.moved && Math.hypot(lx - drag.startX, ly - drag.startY) > 4) {
-            drag.moved = true;
-          }
-          if (drag.brushOnly) {
-            applyBrush(lx, ly, dvx, dvy);
-          } else {
-            // Keep label following dragged sheet just like slsh.studio
-            updatePill(drag.sheet.label, lx, ly, e.pointerType === 'mouse');
-          }
-          cv.style.cursor = 'grabbing';
-          return;
-        }
-
-        if (e.pointerType === 'mouse') {
-          const hit = hitTest(lx, ly);
-          hoverSheet = hit ? hit.sheet : null;
-          if (hit) {
-            cv.style.cursor = 'grab';
-            updatePill(`Drag · ${hit.sheet.label}`, lx, ly, true);
-          } else {
-            cv.style.cursor = '';
-            updatePill('', lx, ly, false);
-          }
+      const bringToFront = (sheet) => {
+        const idx = sheets.indexOf(sheet);
+        if (idx >= 0 && idx < sheets.length - 1) {
+          sheets.splice(idx, 1);
+          sheets.push(sheet);
         }
       };
 
-      const onPointerDown = (e) => {
-        if (still.matches || (e.pointerType === 'mouse' && e.button !== 0)) return;
-        const r = cv.getBoundingClientRect();
-        const lx = e.clientX - r.left;
-        const ly = e.clientY - r.top;
-        const hit = hitTest(lx, ly);
-
+      const startInteraction = (lx, ly, id, isTouch, showHoverPill) => {
+        const hit = hitTest(lx, ly, isTouch);
         if (hit) {
+          const s = hit.sheet;
+          s.targetShiftX = null;
+          s.targetShiftY = null;
+          bringToFront(s);
           drag = {
-            sheet: hit.sheet,
+            sheet: s,
             gu: hit.u,
             gv: hit.v,
             px: lx,
@@ -359,14 +354,20 @@
             startY: ly,
             prevX: lx,
             prevY: ly,
-            pointerId: e.pointerId,
+            id,
+            isTouch,
             moved: false,
             brushOnly: false,
           };
-          cv.style.cursor = 'grabbing';
-          updatePill(hit.sheet.label, lx, ly, e.pointerType === 'mouse');
-        } else {
-          // Even dragging anywhere on open canvas gently brushes the cloth sheets!
+          if (!isTouch) {
+            cv.style.cursor = 'grabbing';
+            updatePill(s.label, lx, ly, showHoverPill);
+          }
+          return true; // hit a poster!
+        }
+
+        if (!isTouch) {
+          // Desktop open-space drag brushes nearby cloth like wind
           drag = {
             sheet: null,
             gu: 0,
@@ -377,46 +378,88 @@
             startY: ly,
             prevX: lx,
             prevY: ly,
-            pointerId: e.pointerId,
+            id,
+            isTouch: false,
             moved: true,
             brushOnly: true,
           };
         }
-        try { cv.setPointerCapture(e.pointerId); } catch {}
+        return false;
       };
 
-      const endDrag = (e) => {
+      const moveInteraction = (lx, ly, id, showHoverPill) => {
+        if (!drag || drag.id !== id) return false;
+        const dvx = lx - drag.prevX;
+        const dvy = ly - drag.prevY;
+        drag.prevX = lx;
+        drag.prevY = ly;
+        drag.px = lx;
+        drag.py = ly;
+        if (!drag.moved && Math.hypot(lx - drag.startX, ly - drag.startY) > 4) {
+          drag.moved = true;
+        }
+        if (drag.brushOnly) {
+          applyBrush(lx, ly, dvx, dvy);
+        } else if (!drag.isTouch) {
+          updatePill(drag.sheet.label, lx, ly, showHoverPill);
+        }
+        return !drag.brushOnly;
+      };
+
+      const finishInteraction = (lx, ly, isTouch, hasCoords) => {
         if (!drag) return;
         const finished = drag;
         drag = null;
-        if (cv.hasPointerCapture && e && e.pointerId !== undefined) {
-          try {
-            if (cv.hasPointerCapture(e.pointerId)) cv.releasePointerCapture(e.pointerId);
-          } catch {}
-        }
 
-        // Quick tap/click launches a graceful tactile impulse across that sheet
-        if (!finished.brushOnly && !finished.moved && !still.matches) {
+        if (!finished.brushOnly) {
           const s = finished.sheet;
-          for (let y = 0; y < ROWS; y++) {
-            const v = y / NY;
-            for (let x = 0; x < COLS; x++) {
-              const u = x / NX;
-              const d = Math.hypot(u - finished.gu, v - finished.gv);
-              const env = Math.exp(-d * d * 7.5);
-              const idx = y * COLS + x;
-              s.oz[idx] += 18 * env;
-              s.poz[idx] -= 4.5 * env;
+          if (!finished.moved && !still.matches) {
+            // Quick tap/click launches a graceful tactile silk ripple
+            for (let y = 0; y < ROWS; y++) {
+              const v = y / NY;
+              for (let x = 0; x < COLS; x++) {
+                const u = x / NX;
+                const d = Math.hypot(u - finished.gu, v - finished.gv);
+                const env = Math.exp(-d * d * 7.5);
+                const idx = y * COLS + x;
+                s.oz[idx] += 18 * env;
+                s.poz[idx] -= 4.5 * env;
+              }
             }
+          } else if (finished.moved) {
+            // KEEP POSTER RIGHT WHERE DROPPED! Commit mean drag delta to shiftX/shiftY
+            // so the wrinkles relax smoothly in place instead of flying back to OG position.
+            let sumX = 0, sumY = 0;
+            for (let idx = 0; idx < VERTS; idx++) {
+              sumX += s.ox[idx];
+              sumY += s.oy[idx];
+            }
+            const avgX = sumX / VERTS;
+            const avgY = sumY / VERTS;
+
+            const r = cv.getBoundingClientRect();
+            const marginX = Math.max(80, r.width * 0.42);
+            const marginY = Math.max(60, r.height * 0.36);
+
+            const prevSX = s.shiftX;
+            const prevSY = s.shiftY;
+            s.shiftX = Math.max(-marginX, Math.min(marginX, s.shiftX + avgX));
+            s.shiftY = Math.max(-marginY, Math.min(marginY, s.shiftY + avgY));
+
+            const dSX = s.shiftX - prevSX;
+            const dSY = s.shiftY - prevSY;
+            for (let idx = 0; idx < VERTS; idx++) {
+              s.ox[idx] -= dSX;
+              s.pox[idx] -= dSX;
+              s.oy[idx] -= dSY;
+              s.poy[idx] -= dSY;
+            }
+            syncResetBtn();
           }
         }
 
-        if (e && e.pointerType === 'mouse') {
-          const r = cv.getBoundingClientRect();
-          const lx = e.clientX - r.left;
-          const ly = e.clientY - r.top;
-          const hit = hitTest(lx, ly);
-          hoverSheet = hit ? hit.sheet : null;
+        if (!isTouch && hasCoords) {
+          const hit = hitTest(lx, ly, false);
           cv.style.cursor = hit ? 'grab' : '';
           updatePill(hit ? `Drag · ${hit.sheet.label}` : '', lx, ly, Boolean(hit));
         } else {
@@ -425,30 +468,109 @@
         }
       };
 
-      const onLeave = () => {
-        if (!drag) {
-          hoverSheet = null;
-          updatePill('', 0, 0, false);
+      // --- Desktop mouse events ---
+      this.onWinMove = (e) => {
+        if (e.pointerType !== 'mouse') return;
+        mx = e.clientX / innerWidth - 0.5;
+        my = e.clientY / innerHeight - 0.5;
+      };
+
+      const onPointerDown = (e) => {
+        if (still.matches || e.pointerType !== 'mouse' || e.button !== 0) return;
+        const r = cv.getBoundingClientRect();
+        startInteraction(e.clientX - r.left, e.clientY - r.top, e.pointerId, false, true);
+        try { cv.setPointerCapture(e.pointerId); } catch {}
+      };
+
+      const onPointerMove = (e) => {
+        if (still.matches || e.pointerType !== 'mouse') return;
+        const r = cv.getBoundingClientRect();
+        const lx = e.clientX - r.left;
+        const ly = e.clientY - r.top;
+        if (drag && !drag.isTouch && drag.id === e.pointerId) {
+          moveInteraction(lx, ly, e.pointerId, true);
+          return;
+        }
+        const hit = hitTest(lx, ly, false);
+        cv.style.cursor = hit ? 'grab' : '';
+        updatePill(hit ? `Drag · ${hit.sheet.label}` : '', lx, ly, Boolean(hit));
+      };
+
+      const onPointerUp = (e) => {
+        if (e.pointerType !== 'mouse') return;
+        if (cv.hasPointerCapture && cv.hasPointerCapture(e.pointerId)) {
+          try { cv.releasePointerCapture(e.pointerId); } catch {}
+        }
+        const r = cv.getBoundingClientRect();
+        finishInteraction(e.clientX - r.left, e.clientY - r.top, false, true);
+      };
+
+      const onPointerLeave = () => {
+        if (!drag) updatePill('', 0, 0, false);
+      };
+
+      // --- Dedicated Mobile Touch events (non-passive so dragging a poster NEVER triggers page scroll!) ---
+      const onTouchStart = (e) => {
+        if (still.matches || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const r = cv.getBoundingClientRect();
+        const hitPoster = startInteraction(t.clientX - r.left, t.clientY - r.top, t.identifier, true, false);
+        if (hitPoster) {
+          // Lock scrolling ONLY while touching directly on a poster!
+          e.preventDefault();
+          cv.style.touchAction = 'none';
         }
       };
-      const onBlur = () => endDrag(null);
+
+      const onTouchMove = (e) => {
+        if (!drag || !drag.isTouch || drag.brushOnly) return;
+        for (let i = 0; i < e.touches.length; i++) {
+          const t = e.touches[i];
+          if (t.identifier === drag.id) {
+            e.preventDefault(); // silky 360-degree drag on iOS Safari & Android Chrome!
+            const r = cv.getBoundingClientRect();
+            moveInteraction(t.clientX - r.left, t.clientY - r.top, t.identifier, false);
+            break;
+          }
+        }
+      };
+
+      const onTouchEnd = (e) => {
+        if (!drag || !drag.isTouch) return;
+        cv.style.touchAction = 'pan-y';
+        finishInteraction(0, 0, true, false);
+      };
+
+      const onBlur = () => {
+        cv.style.touchAction = 'pan-y';
+        finishInteraction(0, 0, false, false);
+      };
 
       addEventListener('pointermove', this.onWinMove, { passive: true });
       addEventListener('blur', onBlur);
-      cv.addEventListener('pointermove', onPointerMove, { passive: true });
       cv.addEventListener('pointerdown', onPointerDown);
-      cv.addEventListener('pointerup', endDrag);
-      cv.addEventListener('pointercancel', endDrag);
-      cv.addEventListener('pointerleave', onLeave);
+      cv.addEventListener('pointermove', onPointerMove, { passive: true });
+      cv.addEventListener('pointerup', onPointerUp);
+      cv.addEventListener('pointercancel', onPointerUp);
+      cv.addEventListener('pointerleave', onPointerLeave);
+      cv.addEventListener('touchstart', onTouchStart, { passive: false });
+      cv.addEventListener('touchmove', onTouchMove, { passive: false });
+      cv.addEventListener('touchend', onTouchEnd, { passive: true });
+      cv.addEventListener('touchcancel', onTouchEnd, { passive: true });
 
       this.cleanListeners = () => {
+        resetBtn.removeEventListener('click', onReset);
         removeEventListener('pointermove', this.onWinMove);
         removeEventListener('blur', onBlur);
-        cv.removeEventListener('pointermove', onPointerMove);
         cv.removeEventListener('pointerdown', onPointerDown);
-        cv.removeEventListener('pointerup', endDrag);
-        cv.removeEventListener('pointercancel', endDrag);
-        cv.removeEventListener('pointerleave', onLeave);
+        cv.removeEventListener('pointermove', onPointerMove);
+        cv.removeEventListener('pointerup', onPointerUp);
+        cv.removeEventListener('pointercancel', onPointerUp);
+        cv.removeEventListener('pointerleave', onPointerLeave);
+        cv.removeEventListener('touchstart', onTouchStart);
+        cv.removeEventListener('touchmove', onTouchMove);
+        cv.removeEventListener('touchend', onTouchEnd);
+        cv.removeEventListener('touchcancel', onTouchEnd);
       };
 
       const bindAttribs = (L) => {
@@ -478,7 +600,8 @@
         }
 
         gl.viewport(0, 0, cv.width, cv.height);
-        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.depthMask(true);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
         const calm = still.matches;
         const scrollTarget = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + H)));
@@ -490,7 +613,8 @@
         ey += (my - ey) * Math.min(1, dt * 3.5);
 
         const tSec = calm ? 0 : now / 1000;
-        const baseH = Math.min(H * 0.56, W * 0.48);
+        const isNarrow = W < 640;
+        const baseH = isNarrow ? Math.min(H * 0.58, W * 0.64) : Math.min(H * 0.56, W * 0.48);
         const n = sheets.length;
         const spread = 0.72 + prog * 0.34;
         const dir = up ? -1 : 1;
@@ -499,34 +623,46 @@
           const s = sheets[i];
           if (!s.ready) continue;
 
+          // Smooth Reset glide if requested
+          if (s.targetShiftX !== null) {
+            s.shiftX += (s.targetShiftX - s.shiftX) * Math.min(1, dt * 7.5);
+            s.shiftY += (s.targetShiftY - s.shiftY) * Math.min(1, dt * 7.5);
+            if (Math.hypot(s.shiftX - s.targetShiftX, s.shiftY - s.targetShiftY) < 0.6) {
+              s.shiftX = s.targetShiftX;
+              s.shiftY = s.targetShiftY;
+              s.targetShiftX = null;
+              s.targetShiftY = null;
+            }
+          }
+
           const h = baseH;
           const w = h * s.aspect;
-          const k = i - (n - 1) / 2;
+          const k = s.origIdx - (n - 1) / 2;
 
           s.w = w;
           s.h = h;
           s.cx =
             W * 0.5 +
-            k * w * 0.44 * spread +
-            (calm ? 0 : ex * (12 + i * 7));
+            k * w * (isNarrow ? 0.34 : 0.44) * spread +
+            s.shiftX +
+            (calm ? 0 : ex * (12 + s.origIdx * 7));
           s.cy =
             H * 0.54 +
             dir * k * h * 0.085 * spread +
             dir * (0.5 - prog) * H * 0.14 +
-            (calm ? 0 : ey * (8 + i * 5));
+            s.shiftY +
+            (calm ? 0 : ey * (8 + s.origIdx * 5));
           s.rot = calm ? dir * k * 0.04 : dir * (k * 0.042 + (prog - 0.5) * 0.065);
 
           const cosR = Math.cos(s.rot);
           const sinR = Math.sin(s.rot);
           const isDragged = !calm && drag && !drag.brushOnly && drag.moved && drag.sheet === s;
 
-          // Step Verlet cloth physics (2 substeps for silky drape & dramatic realistic folds)
           if (!calm) {
-            const damping = isDragged ? 0.89 : 0.86;
-            // Weak rest spring while dragging = free dramatic folding anywhere on canvas!
-            // Stronger rest spring on release = smooth unroll back to even resting pose (~1.6s)!
-            const restPull = isDragged ? 0.008 : 0.062;
-            const zPull = isDragged ? 0.025 : 0.085;
+            const damping = isDragged ? 0.89 : 0.85;
+            // Relax wrinkles gently around the poster's NEW resting spot (shiftX, shiftY)!
+            const restPull = isDragged ? 0.008 : 0.065;
+            const zPull = isDragged ? 0.025 : 0.09;
 
             const ox = s.ox, oy = s.oy, oz = s.oz;
             const pox = s.pox, poy = s.poy, poz = s.poz;
@@ -543,19 +679,15 @@
               oz[idx] += vz - oz[idx] * zPull;
             }
 
-            // Apply free-range pointer grab pin across a soft cloth patch
-            let grabDeltaX = 0, grabDeltaY = 0;
             if (isDragged) {
-              // Target grab anchor in rest space
               const gqx = (drag.gu - 0.5) * w;
               const gqy = (drag.gv - 0.5) * h;
               const restGX = s.cx + (gqx * cosR - gqy * sinR);
               const restGY = s.cy + (gqx * sinR + gqy * cosR);
-              grabDeltaX = drag.px - restGX;
-              grabDeltaY = drag.py - restGY;
+              let grabDeltaX = drag.px - restGX;
+              let grabDeltaY = drag.py - restGY;
 
-              // Gently clamp ONLY to keep cloth inside a generous canvas margin (never lost offscreen)
-              const maxDrag = Math.max(W, H) * 0.65;
+              const maxDrag = Math.max(W, H) * 0.72;
               const mag = Math.hypot(grabDeltaX, grabDeltaY);
               if (mag > maxDrag) {
                 const sc = maxDrag / mag;
@@ -575,7 +707,6 @@
                     const idx = y * COLS + x;
                     ox[idx] += (grabDeltaX - ox[idx]) * weight * 0.72;
                     oy[idx] += (grabDeltaY - oy[idx]) * weight * 0.72;
-                    // Lift grabbed fabric smoothly toward viewer for silky 3D folds
                     const ripple = Math.sin(Math.sqrt(distSq) * 14.0 - tSec * 1.8) * 8.0;
                     oz[idx] += (36.0 * weight + ripple * weight * 0.28 - oz[idx] * 0.22) * weight;
                   }
@@ -583,7 +714,6 @@
               }
             }
 
-            // Distance constraints preserve fabric structure & buckle naturally into smooth 3D folds
             const rxStep = w / NX;
             const ryStep = h / NY;
             for (let iter = 0; iter < 5; iter++) {
@@ -612,7 +742,6 @@
                 oy[b] -= curDY * kS;
                 oz[b] -= curDZ * kS;
 
-                // Gentle, broad out-of-plane buckling creates velvety silk folds when bunched
                 if (isDragged && dist < restLen * 0.96 && iter === 0) {
                   const buckle = (restLen - dist) * 0.18 * Math.sin(ax * 0.65 + ay * 0.55 + s.phase);
                   oz[a] += buckle;
@@ -621,7 +750,6 @@
               }
             }
 
-            // 2 light Laplacian bending-smoothing passes keep pleats wide & silky (zero zigzag striping)
             const sm = isDragged ? 0.24 : 0.10;
             for (let pass = 0; pass < 2; pass++) {
               s.tx.set(ox); s.ty.set(oy); s.tz.set(oz);
@@ -635,11 +763,9 @@
               }
             }
 
-            // Clamp extreme Z so shadows stay crisp & realistic
             for (let idx = 0; idx < VERTS; idx++) {
               if (oz[idx] > 78) oz[idx] = 78;
               else if (oz[idx] < -55) oz[idx] = -55;
-              // Clean micro-residual when resting so sheet sits flawlessly smooth
               if (!isDragged && Math.abs(ox[idx]) < 0.05 && Math.abs(oy[idx]) < 0.05 && Math.abs(oz[idx]) < 0.05) {
                 ox[idx] = pox[idx] = 0;
                 oy[idx] = poy[idx] = 0;
@@ -648,7 +774,6 @@
             }
           }
 
-          // Pass 1: Compute final 3D world-space positions (smooth silk rest wave + Verlet drag offset)
           const waveAmp = calm ? 0 : 0.013 + scrollSpeed * 0.010;
           for (let y = 0; y < ROWS; y++) {
             const v = y / NY;
@@ -675,7 +800,6 @@
             }
           }
 
-          // Pass 2: Compute real 3D surface normals & assemble interleaved VBO for shadow + sheet
           let p = 0;
           for (let y = 0; y < ROWS; y++) {
             const v = y / NY;
@@ -686,7 +810,6 @@
               const wy = s.wy[idx];
               const wz = s.wz[idx];
 
-              // Cross-product normal for rich, physically plausible fold shading
               const iL = x > 0 ? idx - 1 : idx;
               const iR = x < NX ? idx + 1 : idx;
               const iU = y > 0 ? idx - COLS : idx;
@@ -698,9 +821,8 @@
               let nz = tx * by - ty * bx;
               const nLen = Math.hypot(nx, ny, nz) || 1;
               nx /= nLen; ny /= nLen; nz /= nLen;
-              if (nz < 0) { nx = -nx; ny = -ny; nz = -nz; } // Double-sided cloth folds stay softly lit
+              if (nz < 0) { nx = -nx; ny = -ny; nz = -nz; }
 
-              // Soft studio key light (-0.32, -0.42, 0.85)
               const ndotl = nx * -0.32 + ny * -0.42 + nz * 0.85;
               const foldAO = Math.min(1, Math.abs(nz) * 0.65 + 0.35);
               const light = calm
@@ -714,7 +836,6 @@
               sheetData[p + 4] = light;
               sheetData[p + 5] = wz;
 
-              // Dynamic soft drop shadow lifts further as cloth is pulled forward
               const lift = Math.max(0, wz) * 0.28 + 10;
               shadowData[p] = wx + lift * 0.55;
               shadowData[p + 1] = wy + lift;
@@ -727,8 +848,6 @@
             }
           }
 
-          // Clear depth buffer between sheets so sheets stay strictly back-to-front,
-          // while self-folds WITHIN each sheet sort cleanly per-pixel!
           gl.clear(gl.DEPTH_BUFFER_BIT);
           gl.depthMask(false);
           gl.useProgram(prShadow);
@@ -739,7 +858,6 @@
           gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
           gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
 
-          // Draw interactive cloth sheet with per-pixel depth sorting for smooth fold overlaps
           gl.depthMask(true);
           gl.clear(gl.DEPTH_BUFFER_BIT);
           gl.useProgram(prSheet);
@@ -790,6 +908,7 @@
       this.cleanListeners && this.cleanListeners();
       this.cv && this.cv.remove();
       this.pill && this.pill.remove();
+      this.resetBtn && this.resetBtn.remove();
       this.cv = null;
     }
   }

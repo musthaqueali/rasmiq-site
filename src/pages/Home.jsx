@@ -65,13 +65,6 @@ export default function Home() {
       {/* BAND 0 — KINETIC HERO (Exact MediaGremlin silhouette & hopping CMY eye trio!) */}
       <section className="relative pt-[108px] sm:pt-[120px] pb-16 min-h-[92vh] flex flex-col justify-between bg-paper overflow-hidden">
         <div className="max-w-[1680px] w-full mx-auto px-[var(--gutter)]">
-          <div className="flex items-center gap-3 mb-7 sm:mb-9">
-            <CmyDots size={10} />
-            <span className="font-mono text-[12px] sm:text-[13px] uppercase tracking-[0.08em] text-ink">
-              Worldwide Remote Digital Studio
-            </span>
-          </div>
-
           <h1 className="mg-disp text-[clamp(3.3rem,12.8vw,13.6rem)] text-ink leading-[0.83] select-none">
             <span className="block">BRANDS</span>
             <span className="block pl-[clamp(14px,12vw,220px)]">THAT WORK</span>
