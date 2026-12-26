@@ -232,8 +232,18 @@
   animation: billIn 0.35s var(--ease-out);
 }
 
+/* Blackout 4x3 grid logo pop-in */
+@keyframes sqLogoPop {
+  0% { opacity: 0; transform: scale(0.55); }
+  55% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.sq-logo-pop {
+  animation: sqLogoPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .tb-pulse::after, .k-dot-hop, .mq-track, .mq-track-rev, .scroll-line, .pt-curtain {
+  .tb-pulse::after, .k-dot-hop, .mq-track, .mq-track-rev, .scroll-line, .pt-curtain, .sq-logo-pop {
     animation: none !important;
   }
   .pt-curtain { display: none; }
