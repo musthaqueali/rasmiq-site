@@ -1,6 +1,14 @@
 @import "tailwindcss";
 
 @font-face {
+  font-family: "Medino";
+  src: url("/fonts/Medino-Regular.otf") format("opentype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Somar Sans";
   src: url("/fonts/SomarSans-Regular.woff2") format("woff2");
   font-weight: 400;
@@ -75,7 +83,7 @@
   --color-cyan-deep: #1b3bd6;
   --color-lh: #0cce6b;
 
-  --font-display: "Somar Sans Condensed", "Somar Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Medino", "Archivo", Georgia, serif;
   --font-sans: "Somar Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
 }
@@ -126,32 +134,34 @@
   }
 }
 
-/* Somar Sans Condensed display typography */
+/* Display headings use Medino (1001fonts) — logo keeps original Archivo wdth 62! */
 .mg-disp {
-  font-family: "Somar Sans Condensed", "Somar Sans", sans-serif;
-  font-weight: 900;
-  text-transform: uppercase;
-  line-height: 0.88;
-  letter-spacing: -0.025em;
-}
-.mg-cond-72 {
-  font-family: "Somar Sans Condensed", "Somar Sans", sans-serif;
-  font-weight: 900;
-  text-transform: uppercase;
-  line-height: 0.86;
+  font-family: "Medino", Georgia, serif;
+  font-weight: 400;
+  text-transform: none;
+  line-height: 0.96;
   letter-spacing: -0.02em;
 }
+.mg-cond-72 {
+  font-family: "Medino", Georgia, serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+}
 .mg-cond-62 {
-  font-family: "Somar Sans Condensed", "Somar Sans", sans-serif;
+  font-family: "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 900;
   text-transform: uppercase;
-  line-height: 0.82;
-  letter-spacing: -0.03em;
+  font-variation-settings: "wdth" 62;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
 }
 .mg-logo-font {
-  font-family: "Somar Sans", sans-serif;
+  font-family: "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 800;
   text-transform: uppercase;
+  font-variation-settings: "wdth" 100;
   letter-spacing: -0.02em;
 }
 
