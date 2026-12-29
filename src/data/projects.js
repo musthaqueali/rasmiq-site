@@ -2,7 +2,7 @@ export const PROJECTS = [
   {
     slug: 'bosecage',
     title: 'Bosecage',
-    subtitle: 'Handcrafted leather footwear — Shopify storefront, live-synced mobile app, BOSS AI assistant & campaign visuals.',
+    subtitle: 'Handcrafted leather footwear — Shopify storefront, live-synced mobile app, BOSS Guide assistant & campaign visuals.',
     sector: 'D2C Footwear & Retail',
     status: 'Live Ecosystem',
     year: '2026',
@@ -13,7 +13,7 @@ export const PROJECTS = [
     coverFit: 'cover',
     services: ['branding-identity', 'ecommerce-platforms', 'custom-apps', 'ai-automation', 'advertising-communication', 'seo', 'audits-and-care'],
     summary:
-      'Engineered an end-to-end D2C ecosystem for Bosecage—spanning a responsive matte & suede Shopify storefront, 9:16 mobile video hero slides, customized invoice templates, organized product CSV catalogs, a live-synced mobile shopping app featuring the BOSS AI concierge, and editorial campaign photography.',
+      'Engineered an end-to-end D2C ecosystem for Bosecage—spanning a responsive matte & suede Shopify storefront, 9:16 mobile video hero slides, customized invoice templates, organized product CSV catalogs, a live-synced mobile shopping app featuring the BOSS shopping guide, and editorial campaign photography.',
     challenge: {
       customer:
         'Mobile shoppers browsing leather ankle boots needed full-viewport cinematic slides, crisp matte-finish detail, and fast answers on sizing, leather type, and care.',
@@ -23,22 +23,22 @@ export const PROJECTS = [
     modules: [
       { title: 'Shopify Storefront & Theme', desc: 'Minimal editorial aesthetic with responsive desktop 16:9 and mobile 9:16 video hero slides.' },
       { title: 'Live-Synced Mobile App', desc: 'Play Store & App Store experience mirroring bosecage.com with 5-tab navigation (Home, Shop, Lookbook, Guide, Account).' },
-      { title: 'BOSS AI Assistant', desc: 'Floating shopping assistant guiding buyers across matte, suede, pebbled, and croc-embossed styles.' },
+      { title: 'BOSS Shopping Guide', desc: 'Floating shopping assistant guiding buyers across matte, suede, pebbled, and croc-embossed styles.' },
       { title: 'Catalog & Image Ops', desc: 'Classified product photos, single-best-image SKU folders, and bulk import CSV preparation.' },
       { title: 'Custom Invoice Template', desc: 'Branded Shopify invoice layout matching Bosecage typography and tone.' },
       { title: 'QA Audit & Fixes', desc: 'End-to-end audit catching layout inconsistencies, mobile hero cropping, and checkout polish issues.' },
     ],
     gallery: [
       { src: '/assets/bosecage-web.png', caption: '3-slide mobile landing page concept — Matte & Suede, Zero Glare, and Lineup', fit: 'cover' },
-      { src: '/assets/bosecage-app.png', caption: 'Mobile shopping app synced live with bosecage.com with the BOSS AI floating assistant', fit: 'contain' },
+      { src: '/assets/bosecage-app.png', caption: 'Mobile shopping app synced live with bosecage.com with the BOSS shopping guide', fit: 'contain' },
       { src: '/assets/bosecage-campaign.jpg', caption: 'Courtyard trio editorial campaign shoot directed for the leather footwear line', fit: 'cover' },
       { src: '/assets/bosecage-studio.jpg', caption: 'Studio white-backdrop product photography for Chelsea ankle boots', fit: 'contain' },
     ],
     palette: ['#16110D', '#6F4E37', '#C49A6C', '#F4F1EA'],
-    stack: ['Shopify', 'Liquid', 'Mobile App Sync', 'BOSS AI Widget', 'CSV Catalog Ops', 'Editorial Photography'],
+    stack: ['Shopify', 'Liquid', 'Mobile App Sync', 'BOSS Guide Widget', 'CSV Catalog Ops', 'Editorial Photography'],
     highlights: [
       { label: 'Platforms', value: 'Web + App', note: 'Live catalog sync' },
-      { label: 'AI Concierge', value: 'BOSS AI', note: 'Embedded shopping guide' },
+      { label: 'Shopping Guide', value: 'BOSS Guide', note: 'Embedded shopping guide' },
       { label: 'Assets', value: 'Studio + Lookbook', note: 'Desktop 16:9 & Mobile 9:16' },
     ],
   },

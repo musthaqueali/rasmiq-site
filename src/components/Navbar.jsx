@@ -27,9 +27,9 @@ const SERVICES_CARDS = [
   },
   {
     num: 'SERVICE 03',
-    title: 'AI & AUTOMATION',
-    sub: 'Bots, WhatsApp & Flows',
-    desc: 'AI shopping assistants, Razorpay + WhatsApp checkout, and automated PDF pipelines.',
+    title: 'SMART AUTOMATION',
+    sub: 'WhatsApp, Checkout & Flows',
+    desc: 'Helpful shopping guides, Razorpay + WhatsApp checkout, and automated PDF pipelines.',
     slug: 'automation',
     tint: 'bg-[#eff7ce] border-[#c8f031]/60',
     bar: 'bg-[#c8f031]',
@@ -50,7 +50,7 @@ const PACKAGE_CARDS = [
     title: 'GROW',
     sub: 'Shopify + Automation',
     badge: 'MOST POPULAR',
-    desc: 'Full Shopify build or renovation paired with WhatsApp, Razorpay & AI support flows.',
+    desc: 'Full Shopify build or renovation paired with WhatsApp, Razorpay & customer support flows.',
     tint: 'bg-[#fbe4dc] border-[#ff4f1f]/45',
     bar: 'bg-[#ff4f1f]',
   },
@@ -127,6 +127,11 @@ export default function Navbar() {
             <Link to="/" className="mg-nav-link inline-flex items-center gap-1.5 text-ink">
               {isActive('/') && <span className="w-2 h-2 rounded-full bg-pink" />}
               Home
+            </Link>
+
+            <Link to="/pos" className="mg-nav-link inline-flex items-center gap-1.5 font-semibold text-ink">
+              {isActive('/pos') && <span className="w-2 h-2 rounded-full bg-[#0f9d74]" />}
+              RASMIQ POS
             </Link>
 
             <div onMouseEnter={() => enterMenu('services')} onMouseLeave={leaveMenu}>
@@ -351,11 +356,12 @@ export default function Navbar() {
             <div className="space-y-1">
               {[
                 { to: '/', label: 'HOME', cls: 'text-pink' },
+                { to: '/pos', label: 'RASMIQ POS', cls: 'text-[#4ade80]' },
                 { to: '/services/advisory', label: 'FREE AUDIT', cls: 'text-yellow' },
                 { to: '/services', label: 'ALL 18 SERVICES', cls: 'text-paper' },
                 { to: '/services/ecommerce-platforms', label: 'SHOPIFY & ECOM', cls: 'text-paper' },
                 { to: '/services/erp-services', label: 'ERP & APPS', cls: 'text-paper' },
-                { to: '/services/ai-automation', label: 'AI & FLOWS', cls: 'text-paper' },
+                { to: '/services/ai-automation', label: 'AUTOMATION', cls: 'text-paper' },
                 { to: '/works', label: 'PORTFOLIO', cls: 'text-cyan' },
                 { to: '/industries', label: 'INDUSTRIES', cls: 'text-paper' },
                 { to: '/about', label: 'ABOUT', cls: 'text-paper' },

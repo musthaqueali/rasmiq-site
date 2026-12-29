@@ -65,86 +65,90 @@ export default function Home() {
       {/* BAND 0 — KINETIC HERO (Exact MediaGremlin silhouette & hopping CMY eye trio!) */}
       <section className="relative pt-[108px] sm:pt-[120px] pb-16 min-h-[92vh] flex flex-col justify-between bg-paper overflow-hidden">
         <div className="max-w-[1680px] w-full mx-auto px-[var(--gutter)]">
-          <h1 className="mg-disp text-[clamp(3.3rem,12.8vw,13.6rem)] text-ink leading-[0.83] select-none">
-            <span className="block">BRANDS</span>
-            <span className="block pl-[clamp(14px,12vw,220px)]">THAT WORK</span>
+          <h1 className="mg-disp text-[clamp(3.1rem,10.2vw,10.6rem)] text-ink leading-[0.86] select-none">
+            <span className="block">SIMPLE</span>
+            <span className="block pl-[clamp(10px,8vw,140px)]">BILLING FOR</span>
             <span className="flex flex-wrap items-center gap-4 sm:gap-7">
-              <span>SMARTER</span>
+              <span>REAL SHOPS</span>
               <span className="inline-flex items-center pt-1 sm:pt-3">
                 <span className="hidden sm:inline-flex">
-                  <EyeTrio size={46} gap={8} hop />
+                  <EyeTrio size={44} gap={8} hop />
                 </span>
                 <span className="inline-flex sm:hidden">
-                  <EyeTrio size={30} gap={5} hop />
+                  <EyeTrio size={28} gap={5} hop />
                 </span>
               </span>
             </span>
           </h1>
 
-          {/* Wireframe Browser Showcase echoing MediaGremlin's .k-frame */}
-          <div className="mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          {/* Flagship RASMIQ POS Showcase */}
+          <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-5 space-y-5">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e2ece4] border border-ink/15 font-mono text-[11px] uppercase tracking-[0.08em] text-ink">
+                <span className="w-2 h-2 rounded-full bg-[#0f9d74]" />
+                RASMIQ POS · Available now
+              </span>
               <p className="text-[18px] sm:text-[21px] text-ink leading-[1.45] max-w-[460px] font-medium">
-                Logos, Shopify storefronts, website renovations, custom ERP dashboards, mobile apps &amp; AI automation—built properly and shipped worldwide.
+                Make a bill — your stock, cash, GST, accounts, and reports update by themselves. Clean, fast, and made for everyday shop owners in English &amp; Malayalam.
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <Link
-                  to="/contact"
+                  to="/pos"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-ink text-paper font-medium text-[15px] hover:bg-pink hover:text-white transition-colors"
                 >
-                  <span>Get a quote</span>
+                  <span>Explore RASMIQ POS</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  to="/works"
+                  to="/contact"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[var(--line-strong)] text-ink font-medium text-[15px] hover:bg-paper-2 transition-colors"
                 >
-                  See our work
+                  Book a free demo
                 </Link>
               </div>
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-[20px] border-[1.5px] border-ink bg-white overflow-hidden shadow-[10px_10px_0px_#0e0e0e]">
+              <Link to="/pos" className="block rounded-[20px] border-[1.5px] border-ink bg-white overflow-hidden shadow-[10px_10px_0px_#0e0e0e] hover:-translate-y-0.5 transition-transform">
                 <div className="h-[34px] px-4 border-b border-ink/15 bg-paper-2 flex items-center justify-between font-mono text-[11px] text-mute">
                   <span className="flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-pink" />
                     <span className="w-2.5 h-2.5 rounded-full bg-yellow" />
                     <span className="w-2.5 h-2.5 rounded-full bg-cyan" />
                   </span>
-                  <span>rasmiq.com / your-brand</span>
+                  <span>RASMIQ POS · Billing, Stock, GST &amp; Reports</span>
                   <span>LIVE</span>
                 </div>
-                <div className="p-4 sm:p-5 grid grid-cols-12 gap-4 bg-paper">
-                  <div className="col-span-7 aspect-[16/10] rounded-xl overflow-hidden border border-ink/15 bg-ink">
+                <div className="p-3 sm:p-4 grid grid-cols-12 gap-3 bg-paper">
+                  <div className="col-span-8 aspect-[16/10] rounded-xl overflow-hidden border border-ink/15 bg-white">
                     <img
-                      src="/assets/bosecage-web.png"
-                      alt="Bosecage storefront built by Rasmiq"
+                      src="/assets/rasmiq-pos-home.png"
+                      alt="RASMIQ POS Home screen"
                       className="w-full h-full object-cover object-top"
                     />
                   </div>
-                  <div className="col-span-5 flex flex-col gap-3">
+                  <div className="col-span-4 flex flex-col gap-3">
                     <div className="flex-1 rounded-xl border border-ink/15 bg-[#fbe4dc] p-3 flex flex-col justify-between">
                       <span className="h-1.5 w-10 rounded-full bg-pink" />
-                      <span className="font-display font-bold uppercase text-[14px] leading-tight">
-                        Brand + Store
+                      <span className="font-display font-bold uppercase text-[13px] leading-tight">
+                        Fast Billing
                       </span>
                     </div>
                     <div className="flex-1 rounded-xl border border-ink/15 bg-[#e1e7ff] p-3 flex flex-col justify-between">
                       <span className="h-1.5 w-10 rounded-full bg-cyan" />
-                      <span className="font-display font-bold uppercase text-[14px] leading-tight">
-                        App + ERP
+                      <span className="font-display font-bold uppercase text-[13px] leading-tight">
+                        Stock + GST
                       </span>
                     </div>
                     <div className="flex-1 rounded-xl border border-ink/15 bg-[#eff7ce] p-3 flex flex-col justify-between">
                       <span className="h-1.5 w-10 rounded-full bg-yellow" />
-                      <span className="font-display font-bold uppercase text-[14px] leading-tight">
-                        AI Flows
+                      <span className="font-display font-bold uppercase text-[13px] leading-tight">
+                        29 Reports
                       </span>
                     </div>
                   </div>
                 </div>
-              </div>
+              </Link>
             </div>
           </div>
 
@@ -153,6 +157,65 @@ export default function Home() {
             <span className="w-[1px] h-9 bg-ink/20 relative overflow-hidden">
               <span className="scroll-line absolute inset-0 bg-ink" />
             </span>
+          </div>
+        </div>
+      </section>
+
+      {/* OUR APPS: RASMIQ POS (NOW) + RASMIQ DINE & STAY (COMING SOON) */}
+      <section className="border-y border-[var(--line)] bg-white py-16 sm:py-20">
+        <div className="max-w-[1680px] mx-auto px-[var(--gutter)]">
+          <div className="font-mono text-[12px] uppercase tracking-[0.08em] text-mute mb-3">
+            Our Software
+          </div>
+          <h2 className="mg-disp text-[clamp(2.4rem,5.4vw,5.2rem)] mb-10 max-w-[960px]">
+            Built for shops today. <span className="text-pink">Growing tomorrow.</span>
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Link to="/pos" className="group rounded-2xl border-[1.5px] border-ink bg-[#eff7ce] p-7 flex flex-col justify-between shadow-[6px_6px_0px_#0e0e0e] hover:-translate-y-0.5 transition-transform">
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ink text-paper font-mono text-[10px] uppercase tracking-[0.08em] mb-4">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80]" />
+                  Available now
+                </span>
+                <h3 className="font-display font-bold text-[30px] leading-tight">RASMIQ POS</h3>
+                <p className="text-[15.5px] text-ink/80 mt-3 leading-relaxed">
+                  For retail shops and wholesale. Fast billing, offline mode, UPI QR, stock, GST, offers, staff commission, 29 reports, live phone sales, QR Catalogue, and online store sync.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-2 font-semibold text-[14.5px] mt-6 group-hover:translate-x-1 transition-transform">
+                Explore RASMIQ POS <ArrowRight className="w-4 h-4" />
+              </span>
+            </Link>
+
+            <div className="rounded-2xl border border-[var(--line-strong)] bg-paper p-7 flex flex-col justify-between">
+              <div>
+                <span className="inline-block px-3 py-1 rounded-full bg-white border border-[var(--line-strong)] font-mono text-[10px] uppercase tracking-[0.08em] text-mute mb-4">
+                  Coming soon
+                </span>
+                <h3 className="font-display font-bold text-[30px] leading-tight">RASMIQ Dine</h3>
+                <p className="text-[15.5px] text-mute mt-3 leading-relaxed">
+                  For restaurants, cafés, and bakeries. Simple table management, kitchen order tickets, waiter ordering, and QR menus.
+                </p>
+              </div>
+              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-mute mt-6">
+                Separate focused app
+              </span>
+            </div>
+
+            <div className="rounded-2xl border border-[var(--line-strong)] bg-paper p-7 flex flex-col justify-between">
+              <div>
+                <span className="inline-block px-3 py-1 rounded-full bg-white border border-[var(--line-strong)] font-mono text-[10px] uppercase tracking-[0.08em] text-mute mb-4">
+                  Coming soon
+                </span>
+                <h3 className="font-display font-bold text-[30px] leading-tight">RASMIQ Stay</h3>
+                <p className="text-[15.5px] text-mute mt-3 leading-relaxed">
+                  For hotels, lodges, and homestays. Easy room bookings, check-in and check-out, housekeeping, and guest billing.
+                </p>
+              </div>
+              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-mute mt-6">
+                Separate focused app
+              </span>
+            </div>
           </div>
         </div>
       </section>
@@ -222,12 +285,12 @@ export default function Home() {
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center shrink-0">
               {[
-                { t: 'BRAND IDENTITY', solid: true, dot: '#ff4f1f' },
-                { t: 'SHOPIFY STORES', solid: false, dot: '#c8f031' },
-                { t: 'SITE RENOVATIONS', solid: true, dot: '#2952ff' },
-                { t: 'ERP & APPS', solid: false, dot: '#ff4f1f' },
-                { t: 'AI AUTOMATION', solid: true, dot: '#c8f031' },
-                { t: 'WORLDWIDE REMOTE', solid: false, dot: '#2952ff' },
+                { t: 'RASMIQ POS', solid: true, dot: '#ff4f1f' },
+                { t: 'RETAIL BILLING', solid: false, dot: '#c8f031' },
+                { t: 'RASMIQ DINE SOON', solid: true, dot: '#2952ff' },
+                { t: 'RASMIQ STAY SOON', solid: false, dot: '#ff4f1f' },
+                { t: 'SHOPIFY & BRANDS', solid: true, dot: '#c8f031' },
+                { t: 'SIMPLE SOFTWARE', solid: false, dot: '#2952ff' },
               ].map((item) => (
                 <span key={`${dup}-${item.t}`} className="inline-flex items-center gap-8 px-4 shrink-0">
                   <span
@@ -266,7 +329,7 @@ export default function Home() {
             { num: '01', bar: '#ff4f1f', title: 'Modern design', body: 'Sharp vector logos, lookbooks, and editorial storefronts that earn trust in three seconds.' },
             { num: '02', bar: '#c8f031', title: 'Fast and mobile-first', body: 'Dedicated 9:16 mobile framing, lean code, and crisp typography built for real phone buyers.' },
             { num: '03', bar: '#2952ff', title: 'Custom ERP & apps', body: 'Credit dashboards, admin panels, and live-synced mobile apps tailored to your real workflow.' },
-            { num: '04', bar: '#ff4f1f', title: 'AI & ongoing care', body: 'Grounded AI assistants, WhatsApp + Razorpay flows, automated PDFs, and direct post-launch support.' },
+            { num: '04', bar: '#ff4f1f', title: 'Automation & care', body: 'WhatsApp + Razorpay flows, automated PDF bills, smart reminders, and direct human support.' },
           ].map((item) => (
             <div
               key={item.num}
@@ -472,7 +535,7 @@ export default function Home() {
                   },
                   {
                     num: '02', name: 'GROW', label: 'Most popular', bar: '#ff4f1f', bg: 'rgba(255,79,31,0.12)', badge: 'MOST POPULAR',
-                    items: ['Shopify build or full site renovation', 'Catalog CSV & studio image cleanup', 'Razorpay + WhatsApp checkout flows', 'AI FAQ / shopping assistant'],
+                    items: ['Shopify build or full site renovation', 'Catalog CSV & studio image cleanup', 'Razorpay + WhatsApp checkout flows', 'Customer chat & FAQ helper'],
                   },
                   {
                     num: '03', name: 'SYSTEM', label: 'Tailored scope', bar: '#c8f031', bg: 'rgba(200,240,49,0.14)',
@@ -485,8 +548,8 @@ export default function Home() {
                     items: ['Unlimited minor Shopify & site edits', 'New banner & campaign sections', 'Speed, mobile & SEO hygiene checks', 'Direct WhatsApp founder support'],
                   },
                   {
-                    num: '02', name: 'OPS & AI CARE', label: 'Monthly', bar: '#c8f031', bg: 'rgba(200,240,49,0.14)',
-                    items: ['Automation & webhook monitoring', 'AI assistant prompt & catalog tuning', 'Dashboard updates & backups', 'Priority 24h turnaround'],
+                    num: '02', name: 'OPS & CARE', label: 'Monthly', bar: '#c8f031', bg: 'rgba(200,240,49,0.14)',
+                    items: ['Automation & webhook monitoring', 'Catalog & checkout tuning', 'Dashboard updates & backups', 'Priority 24h turnaround'],
                   },
                 ]
             ).map((pkg) => (

@@ -13,7 +13,7 @@ export default function Footer() {
               <RasmiqWordmark light sizeClass="text-[44px]" dotClass="w-[8px] h-[8px]" />
             </Link>
             <p className="text-[15px] text-mute-dark mt-5 max-w-[380px] leading-relaxed">
-              Independent worldwide remote studio building brand identities, Shopify storefronts, website renovations, ERP dashboards, mobile apps, and AI automation.
+              Simple billing software for retail shops (RASMIQ POS), plus websites, online stores, custom systems, and smooth business workflows.
             </p>
             <div className="mt-5 font-mono text-[11px] uppercase tracking-[0.08em] text-yellow">
               Worldwide Service · Direct Founder Access
@@ -26,6 +26,7 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2.5 text-[14.5px]">
               <li><Link to="/" className="hover:text-pink-hover transition-colors">Home</Link></li>
+              <li><Link to="/pos" className="hover:text-yellow transition-colors font-semibold">RASMIQ POS</Link></li>
               <li><Link to="/services" className="hover:text-cyan transition-colors">All 18 Services</Link></li>
               <li><Link to="/works" className="hover:text-yellow transition-colors">Portfolio</Link></li>
               <li><Link to="/industries" className="hover:text-cyan transition-colors">Industries</Link></li>

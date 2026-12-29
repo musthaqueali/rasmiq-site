@@ -20,7 +20,7 @@ export default function About() {
           <div className="mt-10 flex flex-wrap items-center gap-6">
             <EyeTrio size={42} gap={6} />
             <p className="text-[19px] sm:text-[22px] text-ink max-w-[680px] leading-[1.45] font-medium">
-              RASMIQ blends the Arabic roots <strong>Rasm</strong> (design, form) and <strong>Rasmi</strong> (official, built to standard)—one sharp studio for logos, Shopify stores, renovations, ERP dashboards, mobile apps &amp; AI automation.
+              RASMIQ blends the Arabic roots <strong>Rasm</strong> (design, form) and <strong>Rasmi</strong> (official, built to standard)—one sharp studio for logos, Shopify stores, renovations, ERP dashboards, mobile apps &amp; workflow automation.
             </p>
           </div>
         </div>
@@ -30,7 +30,7 @@ export default function About() {
         {[
           { num: '01', bg: '#fbe4dc', title: 'Honest proof only', body: 'No fake office addresses, no stock portraits, no invented numbers. Only real work shipped.' },
           { num: '02', bg: '#eff7ce', title: 'Worldwide remote', body: 'Direct WhatsApp, call & email access with zero agency middle layers or slow office meetings.' },
-          { num: '03', bg: '#e1e7ff', title: 'Design + systems', body: 'Every logo ties straight into working stores, mobile apps, dashboards, and AI automation.' },
+          { num: '03', bg: '#e1e7ff', title: 'Design + systems', body: 'Every logo ties straight into working stores, mobile apps, dashboards, and workflow automation.' },
         ].map((c) => (
           <div key={c.num} style={{ backgroundColor: c.bg }} className="rounded-[24px] border border-ink/20 p-8">
             <span className="font-mono text-[12px] text-ink/70">{c.num}</span>

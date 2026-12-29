@@ -66,7 +66,7 @@ export const SERVICE_SHOWCASES = {
     badgeTone: 'concept',
     title: 'FlowOps: DM-to-Order Pipeline',
     sector: 'n8n · Claude · Shopify · WhatsApp',
-    summary: 'Grounded AI workflow turning Instagram & WhatsApp product questions into live stock checks, Razorpay links, and branded PDF order receipts.',
+    summary: 'Grounded automated workflow turning Instagram & WhatsApp product questions into live stock checks, Razorpay links, and branded PDF order receipts.',
     projectSlug: null,
   },
   'advanced-technology': {
@@ -166,7 +166,7 @@ export const SERVICE_SHOWCASES = {
     badgeTone: 'concept',
     title: '30/60/90 Digital Roadmap',
     sector: 'Vendor-Neutral Transformation',
-    summary: 'Phased execution plan sequencing brand, storefront, ERP, and AI automation sprints so revenue-generating systems ship first.',
+    summary: 'Phased execution plan sequencing brand, storefront, ERP, and workflow automation sprints so revenue-generating systems ship first.',
     projectSlug: null,
   },
   'audits-and-care': {

@@ -2,8 +2,8 @@ export const INDUSTRIES = [
   {
     num: '01',
     name: 'D2C Retail & Fashion',
-    summary: 'Editorial Shopify storefronts, mobile video hero slides, catalog CSV cleanup, custom invoices, synced shopping apps, and AI shopping guides.',
-    deliverables: ['Shopify Themes', 'Studio + Lookbook Visuals', 'Mobile App Sync', 'BOSS-style AI Concierge'],
+    summary: 'Editorial Shopify storefronts, mobile video hero slides, catalog CSV cleanup, custom invoices, synced shopping apps, and Smart shopping guides.',
+    deliverables: ['Shopify Themes', 'Studio + Lookbook Visuals', 'Mobile App Sync', 'BOSS-style Shopping Guide'],
     projectSlug: 'bosecage',
     projectTitle: 'Bosecage',
   },
@@ -112,8 +112,8 @@ export const ROLES = [
     focus: 'Vector logo engineering, bilingual (EN / AR / ML) typography, packaging & campaign visuals.',
   },
   {
-    title: 'Automation & AI Builder',
+    title: 'Automation Builder',
     type: 'Remote · Contract / Project',
-    focus: 'n8n, Make, Shopify Flow, WhatsApp Business flows, and grounded AI shopping assistants.',
+    focus: 'n8n, Make, Shopify Flow, WhatsApp Business flows, and grounded helpful shopping guides.',
   },
 ];

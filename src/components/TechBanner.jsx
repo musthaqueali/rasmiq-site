@@ -5,9 +5,9 @@ const ROW_ONE = [
   { name: 'Next.js', tag: 'Fullstack', bg: '#e7e5de', logo: '/logos/nextjs.svg' },
   { name: 'Tailwind CSS', tag: 'Design Systems', bg: '#e1e7ff', logo: '/logos/tailwindcss.svg' },
   { name: 'WordPress', tag: 'CMS Sites', bg: '#e7e5de', logo: '/logos/wordpress.svg' },
-  { name: 'Claude', tag: 'AI Strategy', bg: '#fbe4dc', logo: '/logos/claude.svg' },
-  { name: 'Antigravity', tag: 'Agentic Build', bg: '#e1e7ff', logo: '/logos/antigravity.png' },
-  { name: 'Gemini', tag: 'AI Systems', bg: '#eff7ce', logo: '/logos/gemini.svg' },
+  { name: 'Claude', tag: 'Smart Tools', bg: '#fbe4dc', logo: '/logos/claude.svg' },
+  { name: 'Antigravity', tag: 'App Builder', bg: '#e1e7ff', logo: '/logos/antigravity.png' },
+  { name: 'Gemini', tag: 'Smart Helpers', bg: '#eff7ce', logo: '/logos/gemini.svg' },
   { name: 'Swift', tag: 'macOS Apps', bg: '#fbe4dc', logo: '/logos/swift.svg' },
 ];
 

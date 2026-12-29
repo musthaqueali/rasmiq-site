@@ -4,9 +4,10 @@ import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import FloatingTrigger from './components/FloatingTrigger';
-import { CustomCursor, RouteCurtain } from './components/GremlinMarks';
+import { CustomCursor } from './components/GremlinMarks';
 import { ScrollProgress } from './components/Motion';
 import Home from './pages/Home';
+import Pos from './pages/Pos';
 import ServicesHub from './pages/ServicesHub';
 import ServiceDetail from './pages/ServiceDetail';
 import Work from './pages/Work';
@@ -17,12 +18,12 @@ import Blog from './pages/Blog';
 import Career from './pages/Career';
 import Contact from './pages/Contact';
 
-function RouteEffects() {
+function ScrollTop() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname]);
-  return <RouteCurtain routeKey={pathname} />;
+  return null;
 }
 
 export default function App() {
@@ -31,11 +32,12 @@ export default function App() {
       <div className="min-h-screen flex flex-col bg-paper text-ink relative">
         <ScrollProgress />
         <CustomCursor />
-        <RouteEffects />
+        <ScrollTop />
         <Navbar />
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/pos" element={<Pos />} />
             <Route path="/services" element={<ServicesHub />} />
             <Route path="/services/:slug" element={<ServiceDetail />} />
             <Route path="/works" element={<Work />} />
