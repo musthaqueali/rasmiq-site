@@ -16,13 +16,6 @@
   /* Skip empty '&' (U+0026) so it falls back cleanly to Somar Sans */
   unicode-range: U+0000-0025, U+0027-00FF, U+0100-FFFF;
 }
-@font-face {
-  font-family: "Waltograph UI";
-  src: url("/fonts/waltographUI.ttf") format("truetype");
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
 
 @font-face {
   font-family: "Somar Sans";
@@ -101,7 +94,7 @@
 
   --font-display: "SF Sports Night NS Upright", "Somar Sans", sans-serif;
   --font-sub: "The Godfather", "Somar Sans", Georgia, serif;
-  --font-para: "Waltograph UI", "Somar Sans", sans-serif;
+  --font-para: "Somar Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Somar Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
 }
@@ -149,7 +142,7 @@
   /* Uniform readable hierarchy:
      Headings -> SF Sports Night NS Upright
      Subheadings -> The Godfather
-     Paragraphs -> Waltograph UI (clean, evenly spaced) */
+     Paragraphs -> Somar Sans */
   h1, h2 {
     font-family: var(--font-display);
     font-weight: 400;
@@ -159,10 +152,7 @@
     font-weight: 400;
   }
   p {
-    font-family: var(--font-para);
-    font-weight: 400;
-    letter-spacing: 0.025em;
-    line-height: 1.62;
+    font-family: var(--font-sans);
   }
 
   ::selection {
@@ -179,7 +169,7 @@
 /* Uniform clean hierarchy:
    Headings (.mg-disp, .mg-cond-72) -> SF Sports Night NS Upright
    Subheadings (.mg-sub, h3) -> The Godfather
-   Paragraphs (p) -> Waltograph UI
+   Paragraphs (p) -> Somar Sans
    RASMIQ. Logo (.mg-cond-62, .mg-logo-font) -> Archivo (untouched!) */
 .mg-disp {
   font-family: "SF Sports Night NS Upright", "Somar Sans", sans-serif;
@@ -203,10 +193,7 @@
   letter-spacing: 0.015em;
 }
 .mg-para {
-  font-family: "Waltograph UI", "Somar Sans", sans-serif;
-  font-weight: 400;
-  line-height: 1.62;
-  letter-spacing: 0.025em;
+  font-family: var(--font-sans);
 }
 /* Map legacy mix classes cleanly to the uniform pair:
    h2/primary -> SF Sports, h3/sub -> The Godfather */
