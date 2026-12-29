@@ -117,17 +117,7 @@ export default function Footer() {
 
         <div className="pt-5 pr-16 border-t border-[var(--line-dark)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-mute-dark">
           <span>© 2026 Rasmiq. All rights reserved.</span>
-          <span>
-            Rasm (Design) · Rasmi (Built to Standard) ·{' '}
-            <a
-              href="http://www.anke-art.de"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-paper transition-colors"
-            >
-              Parry Hotter font: anke-art.de
-            </a>
-          </span>
+          <span>Rasm (Design) · Rasmi (Built to Standard)</span>
         </div>
       </div>
     </footer>

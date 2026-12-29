@@ -14,27 +14,6 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: "Parry Hotter";
-  src: url("/fonts/ParryHotter.ttf") format("truetype");
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Ravenscroft";
-  src: url("/fonts/Ravenscroft.ttf") format("truetype");
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Waltograph UI";
-  src: url("/fonts/waltographUI.ttf") format("truetype");
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
 
 @font-face {
   font-family: "Somar Sans";
@@ -119,9 +98,9 @@
 :root {
   --mix-1: "SF Sports Night NS Upright", "Somar Sans", sans-serif;
   --mix-2: "The Godfather", Georgia, serif;
-  --mix-3: "Parry Hotter", Georgia, serif;
-  --mix-4: "Ravenscroft", Georgia, serif;
-  --mix-5: "Waltograph UI", "Somar Sans", sans-serif;
+  --mix-3: "SF Sports Night NS Upright", "Somar Sans", sans-serif;
+  --mix-4: "The Godfather", Georgia, serif;
+  --mix-5: "SF Sports Night NS Upright", "Somar Sans", sans-serif;
   --paper: #f2f1ec;
   --paper-2: #e7e5de;
   --ink: #0e0e0e;
@@ -167,7 +146,7 @@
   }
 }
 
-/* Main heading stays cleanest (SF Sports Night NS Upright); secondary headings shuffle all 5 fonts per visit! */
+/* Main heading stays cleanest (SF Sports Night NS Upright); secondary headings alternate cleanly with The Godfather! */
 /* Logo keeps original Archivo wdth 62 / 100! */
 .mg-disp {
   font-family: "SF Sports Night NS Upright", "Somar Sans", sans-serif;
