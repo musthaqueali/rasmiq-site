@@ -1,74 +1,132 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { SOCIAL_LINKS } from '../data/social';
 
-const FEATURES = [
+const FEATURE_GROUPS = [
   {
-    title: 'Fast billing at the counter',
-    body: 'Scan barcodes or type two letters. Use a keyboard or touch screen, in English or Malayalam. Works smoothly even when the internet drops.',
+    num: '01',
+    title: 'Billing & counter',
+    items: [
+      'Scan barcodes or search by two letters — finds products instantly',
+      'Keyboard-first billing with simple shortcut keys (F1 to F10)',
+      'Touch-screen mode with product photos and category chips',
+      'Works smoothly in both English and Malayalam',
+      'Keeps billing even when the internet goes down; syncs automatically later',
+      'Unique, sequential bill numbers across every counter',
+      'Hold a bill while a shopper keeps choosing, and resume in one tap',
+      'Change rates, apply line discounts, or discount the whole bill',
+      'Returns and exchanges linked cleanly to the original bill',
+      'Open counter, cash in/out, and night cash count with short or extra shown',
+      'Direct weighing-scale and customer display support at the counter',
+      'Optional spoken bill confirmation at checkout',
+    ],
   },
   {
-    title: 'Cash, UPI QR, card & credit',
-    body: 'Take mixed payments, show change to return, display a UPI QR with the exact bill amount, track customer credit, and reward repeat buyers.',
+    num: '02',
+    title: 'Payments, offers & loyalty',
+    items: [
+      'Accept cash, UPI, card, or split payments on the same bill',
+      'Live UPI QR code on screen showing the exact amount to pay',
+      'Shows exact change to return to the customer',
+      'Full or part credit sales tracked straight to the customer account',
+      'Buy-One-Get-One offers applied automatically at checkout',
+      'Coupon codes (% or ₹ off) with minimum bill and validity dates',
+      'Offers and coupons work even without internet',
+      'Customer loyalty points earned on bills and redeemed on return visits',
+    ],
   },
   {
-    title: 'Stock & smart reorder alerts',
-    body: 'See what is left across all your stores, move stock between shops, count shelves easily, and know what to reorder before you run out.',
+    num: '03',
+    title: 'Products, stock & buying',
+    items: [
+      'Add products by typing, speaking, or snapping a photo — you confirm before saving',
+      'Import thousands of items from Excel or CSV with preview and tax checks',
+      'Sizes, colours, variants, MRP, selling price, cost price, and margin shown live',
+      'Spot products missing a price or photo in one click',
+      'Shared-barcode protection — asks which item it is before billing',
+      'Print barcode and price labels right from the app',
+      'Live stock across multiple shops and godowns (separate or shared stock)',
+      'Move stock between branches and record shelf counts cleanly',
+      'Low-stock alerts and future reorder suggestions based on real sales',
+      'Supplier bills, purchase orders, and supplier payment tracking',
+    ],
   },
   {
-    title: 'GST & accounts ready',
-    body: 'Automatic CGST, SGST, and IGST on every bill. Day book, cash book, bank book, profit & loss, balance sheet, GSTR-1, and Tally export.',
+    num: '04',
+    title: 'GST, bills & accounts',
+    items: [
+      'Automatic CGST, SGST, and IGST calculated on every bill',
+      'B2B invoices with customer GST number',
+      'GST summary, HSN report, and GSTR-1 ready for your accountant',
+      'E-invoice and e-way bill readiness',
+      '80 mm, 58 mm thermal receipts, and A4 invoice printing',
+      'Your shop logo, bank details, UPI QR, and 6 ready bill designs (or custom)',
+      'Day book, cash book, bank book, income, expenses, and customer/supplier ledgers',
+      'Profit & loss, balance sheet, and trial balance always up to date',
+      'Exact rupee-and-paise precision across every bill and report',
+      'One-click export ready for Tally',
+    ],
   },
   {
-    title: '29 reports & clear charts',
-    body: 'Daily sales, best sellers, slow items, profit per bill, busy-hours heatmap, and staff performance — print or save for Excel anytime.',
+    num: '05',
+    title: 'Reports, owner view & safety',
+    items: [
+      '29 ready reports covering sales, stock, buying, dues, GST, and accounts',
+      'Interactive charts, comparisons, and busy-hours heatmap',
+      'Drill straight down from any chart bar to the exact bills behind it',
+      'Save favourite chart views, print cleanly, or export to Excel',
+      'Ask plain questions in English or Malayalam and verify directly in the report',
+      'Live sales view for your phone with automatic refresh and branch filter',
+      '5 clear login types: Cashier, Stock keeper, Accountant, Manager, and Owner',
+      'Staff commission rates, earned totals, and payout tracking',
+      'Owner-only alerts for unusual discounts, drawer shortages, cancels, and stock drops',
+      'Every bill edit, cancellation, and stock change keeps a full audit trail',
+      'Automatic local and optional cloud backups kept safe outside synced folders',
+    ],
   },
   {
-    title: 'Offers, coupons & commission',
-    body: 'Run Buy-One-Get-One offers and festival coupon codes offline, and track earned staff commission and payouts automatically.',
-  },
-  {
-    title: 'Live sales on your phone',
-    body: 'Check today’s sales, bills, returns, and dues right from your phone with automatic refresh and outlet filters.',
-  },
-  {
-    title: 'QR Catalogue & online store',
-    body: 'Let walk-in shoppers browse live stock from a counter QR and send carts straight to Billing. Connect Shopify, WooCommerce, or your own free storefront.',
-  },
-  {
-    title: 'Quiet owner alerts',
-    body: 'Spots unusual discounts, cash drawer shortages, cancelled bills, return spikes, and sudden stock drops — visible only to the owner.',
+    num: '06',
+    title: 'Online selling & extras',
+    items: [
+      'Built-in counter QR Catalogue — shoppers browse live stock on their phone and send carts straight to Held Bills',
+      'Connect Shopify or WooCommerce with shared stock across shop and website',
+      'Optional free built-in online store and drag-and-drop website pages',
+      'Courier booking and shipping labels from the order screen',
+      'Optional WhatsApp bills, dues reminders, and festival-offer campaigns (opt-in only)',
+      'Runs on both Mac and Windows desktops — works offline with no forced cloud lock-in',
+      'Each shop gets its own private database and licence key',
+      'Works with your own data — customer details stay private inside your shop',
+    ],
   },
 ];
 
 const SHOTS = [
   { src: '/assets/rasmiq-pos-billing.png', title: 'Fast counter billing', cap: 'Keyboard, touch screen, English & Malayalam, works offline.' },
-  { src: '/assets/rasmiq-pos-products.png', title: 'Clean product list', cap: 'Photos, prices, sizes, colours, Excel upload & barcode labels.' },
+  { src: '/assets/rasmiq-pos-products.png', title: 'Products & labels', cap: 'Photos, prices, sizes, colours, Excel upload & barcode labels.' },
   { src: '/assets/rasmiq-pos-reports.png', title: '29 ready reports', cap: 'Sales, profit, GST, stock, dues & accounts — print or Excel.' },
-  { src: '/assets/rasmiq-pos-online.png', title: 'Shop + website, one stock', cap: 'Sync online orders and book couriers from one screen.' },
+  { src: '/assets/rasmiq-pos-online.png', title: 'Shop + website, one stock', cap: 'Online orders and couriers handled from the same screen.' },
 ];
 
 export default function Pos() {
   return (
-    <div className="bg-paper text-ink pt-[108px] sm:pt-[124px] pb-20">
+    <div className="bg-paper text-ink pt-[112px] sm:pt-[132px] pb-20">
       {/* Hero */}
-      <section className="max-w-[1680px] mx-auto px-[var(--gutter)] pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-5 space-y-5">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e2ece4] border border-ink/15 font-mono text-[11px] uppercase tracking-[0.08em] text-ink">
-              <span className="w-2 h-2 rounded-full bg-[#0f9d74]" />
-              Available now · Mac &amp; Windows
-            </span>
-            <h1 className="mg-disp text-[clamp(2.8rem,6.8vw,6.2rem)] leading-[0.9]">
-              RASMIQ <span className="text-pink">POS</span>
+      <section className="max-w-[1440px] mx-auto px-[var(--gutter)] pb-16 sm:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-5 space-y-6">
+            <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-mute">
+              RASMIQ POS · Mac &amp; Windows
+            </div>
+            <h1 className="mg-disp text-[clamp(2.8rem,6.4vw,5.8rem)] leading-[0.9]">
+              Your whole shop in one simple app.
             </h1>
-            <p className="text-[19px] sm:text-[21px] leading-[1.45] text-ink/90 max-w-[480px]">
-              Your whole retail shop in one simple app. Make a bill — stock, cash, GST, accounts, and reports update by themselves.
+            <p className="text-[18px] sm:text-[20px] leading-[1.5] text-ink/85 max-w-[460px]">
+              Make a bill. Stock, cash, GST, accounts, and reports update by themselves — in plain English and Malayalam.
             </p>
-            <p className="text-[15px] text-mute max-w-[460px] leading-relaxed">
-              Made for clothing, footwear, cosmetics, gifts, bags, stationery, general stores, and wholesale shops. No computer training needed.
+            <p className="text-[15px] text-mute leading-relaxed max-w-[440px]">
+              Built for clothing, footwear, cosmetics, gifts, bags, stationery, general stores, and wholesale counters. No computer training needed.
             </p>
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="flex flex-wrap gap-3 pt-2">
               <a
                 href={SOCIAL_LINKS.whatsapp}
                 target="_blank"
@@ -81,25 +139,16 @@ export default function Pos() {
                 to="/contact"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[var(--line-strong)] text-ink font-medium text-[15px] hover:bg-paper-2 transition-colors"
               >
-                Talk to us
+                Ask a question
               </Link>
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-[20px] border-[1.5px] border-ink bg-white overflow-hidden shadow-[10px_10px_0px_#0e0e0e]">
-              <div className="h-[34px] px-4 border-b border-ink/15 bg-paper-2 flex items-center justify-between font-mono text-[11px] text-mute">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-pink" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-yellow" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-cyan" />
-                </span>
-                <span>RASMIQ POS · My Shop</span>
-                <span>LIVE</span>
-              </div>
+            <div className="rounded-2xl border border-[var(--line-strong)] bg-white overflow-hidden shadow-[0_24px_60px_-24px_rgba(14,14,14,0.22)]">
               <img
                 src="/assets/rasmiq-pos-home.png"
-                alt="RASMIQ POS Home Dashboard"
+                alt="RASMIQ POS Home screen"
                 className="w-full block object-cover object-top"
               />
             </div>
@@ -107,23 +156,36 @@ export default function Pos() {
         </div>
       </section>
 
-      {/* Feature Grid */}
-      <section className="border-y border-[var(--line)] bg-white py-16 sm:py-20">
-        <div className="max-w-[1680px] mx-auto px-[var(--gutter)]">
-          <div className="font-mono text-[12px] uppercase tracking-[0.08em] text-mute mb-3">
-            Everything included
+      {/* Detailed Features — Clean hairline grid, zero fluff, zero trade secrets */}
+      <section className="border-y border-[var(--line)] bg-white py-20 sm:py-24">
+        <div className="max-w-[1440px] mx-auto px-[var(--gutter)]">
+          <div className="max-w-[780px] mb-14">
+            <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-mute mb-3">
+              Full feature list
+            </div>
+            <h2 className="mg-disp text-[clamp(2.2rem,5vw,4.4rem)] leading-[0.94]">
+              Everything a real shop needs.
+            </h2>
+            <p className="text-[16px] text-mute mt-4 leading-relaxed">
+              Practical tools built around how Indian retail counters actually work — morning opening to month-end GST.
+            </p>
           </div>
-          <h2 className="mg-disp text-[clamp(2.2rem,5vw,4.8rem)] mb-10 max-w-[900px]">
-            Built for busy Indian counters.
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {FEATURES.map((f) => (
-              <div key={f.title} className="rounded-2xl border border-[var(--line)] bg-paper/60 p-6">
-                <div className="w-7 h-7 rounded-full bg-ink text-paper flex items-center justify-center mb-4">
-                  <Check className="w-4 h-4" />
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12 border-t border-[var(--line)] pt-12">
+            {FEATURE_GROUPS.map((g) => (
+              <div key={g.num} className="pb-6 border-b border-[var(--line)]">
+                <div className="flex items-baseline gap-3 mb-4">
+                  <span className="font-mono text-[12px] text-pink">{g.num}</span>
+                  <h3 className="font-display font-bold text-[24px] tracking-[-0.02em]">{g.title}</h3>
                 </div>
-                <h3 className="font-display font-bold text-[20px] mb-2">{f.title}</h3>
-                <p className="text-[15px] text-mute leading-relaxed">{f.body}</p>
+                <ul className="space-y-2.5 text-[15px] text-ink/85 leading-relaxed">
+                  {g.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-ink shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
@@ -131,74 +193,99 @@ export default function Pos() {
       </section>
 
       {/* Screenshots */}
-      <section className="max-w-[1680px] mx-auto px-[var(--gutter)] py-16 sm:py-20">
-        <div className="font-mono text-[12px] uppercase tracking-[0.08em] text-mute mb-3">
+      <section className="max-w-[1440px] mx-auto px-[var(--gutter)] py-20 sm:py-24">
+        <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-mute mb-3">
           Inside the app
         </div>
-        <h2 className="mg-disp text-[clamp(2.2rem,5vw,4.6rem)] mb-10">
-          Simple, clean screens.
+        <h2 className="mg-disp text-[clamp(2.2rem,5vw,4.4rem)] mb-12">
+          Clean screens anyone can learn.
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {SHOTS.map((s) => (
-            <figure key={s.title} className="rounded-2xl border border-[var(--line-strong)] bg-white overflow-hidden">
-              <div className="border-b border-[var(--line)] bg-paper-2">
-                <img src={s.src} alt={s.title} className="w-full aspect-[16/10] object-cover object-top block" loading="lazy" />
+            <figure key={s.title} className="group">
+              <div className="rounded-2xl border border-[var(--line-strong)] bg-white overflow-hidden">
+                <img
+                  src={s.src}
+                  alt={s.title}
+                  className="w-full aspect-[16/10] object-cover object-top block"
+                  loading="lazy"
+                />
               </div>
-              <figcaption className="p-5">
-                <b className="font-display text-[18px]">{s.title}</b>
-                <p className="text-[14px] text-mute mt-1">{s.cap}</p>
+              <figcaption className="pt-4">
+                <h3 className="font-display font-bold text-[19px]">{s.title}</h3>
+                <p className="text-[14.5px] text-mute mt-1">{s.cap}</p>
               </figcaption>
             </figure>
           ))}
         </div>
       </section>
 
-      {/* Coming Soon: Dine & Stay */}
-      <section className="bg-ink text-paper py-16 sm:py-20">
-        <div className="max-w-[1680px] mx-auto px-[var(--gutter)]">
-          <div className="font-mono text-[12px] uppercase tracking-[0.08em] text-mute-dark mb-3">
-            Growing with your business
+      {/* Honestly not included */}
+      <section className="border-t border-[var(--line)] bg-paper-2 py-16">
+        <div className="max-w-[1440px] mx-auto px-[var(--gutter)] grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-4">
+            <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-mute mb-2">
+              Honest &amp; clear
+            </div>
+            <h2 className="font-display font-bold text-[26px]">What is not in POS today</h2>
           </div>
-          <h2 className="mg-disp text-[clamp(2.2rem,5vw,4.6rem)] text-paper mb-10">
-            One family. <span className="text-yellow">Focused apps.</span>
+          <div className="lg:col-span-8 text-[15.5px] text-ink/85 leading-relaxed space-y-2">
+            <p>
+              We keep RASMIQ POS focused on retail shops so every counter stays fast and simple. Right now it does not include pharmacy batch &amp; expiry tracking, gift cards, serial-number tracking, or restaurant tables and hotel rooms.
+            </p>
+            <p className="text-mute">
+              Restaurants, cafés, and hotels are getting their own clean, dedicated apps below.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Product family */}
+      <section className="bg-ink text-paper py-20 sm:py-24">
+        <div className="max-w-[1440px] mx-auto px-[var(--gutter)]">
+          <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-mute-dark mb-3">
+            The RASMIQ suite
+          </div>
+          <h2 className="mg-disp text-[clamp(2.2rem,5vw,4.4rem)] text-paper mb-12">
+            Separate apps. Zero clutter.
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="rounded-2xl border border-yellow/60 bg-white/5 p-7">
-              <span className="inline-block px-3 py-1 rounded-full bg-yellow text-ink font-mono text-[10px] uppercase tracking-[0.08em] font-semibold mb-4">
+            <div className="rounded-2xl border border-yellow/50 bg-white/5 p-8">
+              <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-yellow mb-3">
                 Available now
-              </span>
+              </div>
               <h3 className="font-display font-bold text-[28px] text-paper">RASMIQ POS</h3>
-              <p className="text-[15px] text-mute-dark mt-2 leading-relaxed">
-                For retail shops and wholesale. Billing, stock, GST, offers, staff commission, reports, online store sync, and phone sales.
+              <p className="text-[15px] text-mute-dark mt-3 leading-relaxed">
+                For retail shops and wholesale. Billing, stock, GST, offers, reports, accounts, online store sync, and phone sales.
               </p>
             </div>
-            <div className="rounded-2xl border border-[var(--line-dark)] bg-white/5 p-7">
-              <span className="inline-block px-3 py-1 rounded-full border border-white/25 text-paper/90 font-mono text-[10px] uppercase tracking-[0.08em] mb-4">
+            <div className="rounded-2xl border border-[var(--line-dark)] bg-white/5 p-8">
+              <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-mute-dark mb-3">
                 Coming soon
-              </span>
+              </div>
               <h3 className="font-display font-bold text-[28px] text-paper">RASMIQ Dine</h3>
-              <p className="text-[15px] text-mute-dark mt-2 leading-relaxed">
+              <p className="text-[15px] text-mute-dark mt-3 leading-relaxed">
                 For restaurants, cafés, and bakeries. Table management, kitchen tickets, waiter ordering, and QR table menus.
               </p>
             </div>
-            <div className="rounded-2xl border border-[var(--line-dark)] bg-white/5 p-7">
-              <span className="inline-block px-3 py-1 rounded-full border border-white/25 text-paper/90 font-mono text-[10px] uppercase tracking-[0.08em] mb-4">
+            <div className="rounded-2xl border border-[var(--line-dark)] bg-white/5 p-8">
+              <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-mute-dark mb-3">
                 Coming soon
-              </span>
+              </div>
               <h3 className="font-display font-bold text-[28px] text-paper">RASMIQ Stay</h3>
-              <p className="text-[15px] text-mute-dark mt-2 leading-relaxed">
+              <p className="text-[15px] text-mute-dark mt-3 leading-relaxed">
                 For hotels, lodges, and homestays. Room bookings, check-in and check-out, housekeeping, and guest billing.
               </p>
             </div>
           </div>
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-10">
             <a
               href={SOCIAL_LINKS.whatsapp}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-pink text-white font-semibold text-[15px] hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-paper text-ink font-semibold text-[15px] hover:bg-yellow transition-colors"
             >
-              Ask for a demo or early access <ArrowRight className="w-4 h-4" />
+              Talk to us on WhatsApp <ArrowRight className="w-4 h-4" />
             </a>
           </div>
         </div>

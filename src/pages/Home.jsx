@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { EyeTrio, CmyDots } from '../components/GremlinMarks';
-import TechBanner from '../components/TechBanner';
 import HoverDotGrid from '../components/HoverDotGrid';
 import { PROJECTS } from '../data/projects';
 
@@ -82,21 +81,20 @@ export default function Home() {
           </h1>
 
           {/* Flagship RASMIQ POS Showcase */}
-          <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-5 space-y-5">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e2ece4] border border-ink/15 font-mono text-[11px] uppercase tracking-[0.08em] text-ink">
-                <span className="w-2 h-2 rounded-full bg-[#0f9d74]" />
-                RASMIQ POS · Available now
-              </span>
+              <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-mute">
+                RASMIQ POS · Mac &amp; Windows
+              </div>
               <p className="text-[18px] sm:text-[21px] text-ink leading-[1.45] max-w-[460px] font-medium">
-                Make a bill — your stock, cash, GST, accounts, and reports update by themselves. Clean, fast, and made for everyday shop owners in English &amp; Malayalam.
+                Make a bill — your stock, cash, GST, accounts, and reports update by themselves. Simple, fast, and made for everyday shop owners in English &amp; Malayalam.
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   to="/pos"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-ink text-paper font-medium text-[15px] hover:bg-pink hover:text-white transition-colors"
                 >
-                  <span>Explore RASMIQ POS</span>
+                  <span>See all POS features</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
@@ -109,45 +107,12 @@ export default function Home() {
             </div>
 
             <div className="lg:col-span-7">
-              <Link to="/pos" className="block rounded-[20px] border-[1.5px] border-ink bg-white overflow-hidden shadow-[10px_10px_0px_#0e0e0e] hover:-translate-y-0.5 transition-transform">
-                <div className="h-[34px] px-4 border-b border-ink/15 bg-paper-2 flex items-center justify-between font-mono text-[11px] text-mute">
-                  <span className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-pink" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-yellow" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-cyan" />
-                  </span>
-                  <span>RASMIQ POS · Billing, Stock, GST &amp; Reports</span>
-                  <span>LIVE</span>
-                </div>
-                <div className="p-3 sm:p-4 grid grid-cols-12 gap-3 bg-paper">
-                  <div className="col-span-8 aspect-[16/10] rounded-xl overflow-hidden border border-ink/15 bg-white">
-                    <img
-                      src="/assets/rasmiq-pos-home.png"
-                      alt="RASMIQ POS Home screen"
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
-                  <div className="col-span-4 flex flex-col gap-3">
-                    <div className="flex-1 rounded-xl border border-ink/15 bg-[#fbe4dc] p-3 flex flex-col justify-between">
-                      <span className="h-1.5 w-10 rounded-full bg-pink" />
-                      <span className="font-display font-bold uppercase text-[13px] leading-tight">
-                        Fast Billing
-                      </span>
-                    </div>
-                    <div className="flex-1 rounded-xl border border-ink/15 bg-[#e1e7ff] p-3 flex flex-col justify-between">
-                      <span className="h-1.5 w-10 rounded-full bg-cyan" />
-                      <span className="font-display font-bold uppercase text-[13px] leading-tight">
-                        Stock + GST
-                      </span>
-                    </div>
-                    <div className="flex-1 rounded-xl border border-ink/15 bg-[#eff7ce] p-3 flex flex-col justify-between">
-                      <span className="h-1.5 w-10 rounded-full bg-yellow" />
-                      <span className="font-display font-bold uppercase text-[13px] leading-tight">
-                        29 Reports
-                      </span>
-                    </div>
-                  </div>
-                </div>
+              <Link to="/pos" className="block rounded-2xl border border-[var(--line-strong)] bg-white overflow-hidden shadow-[0_24px_60px_-24px_rgba(14,14,14,0.22)] hover:-translate-y-0.5 transition-transform">
+                <img
+                  src="/assets/rasmiq-pos-home.png"
+                  alt="RASMIQ POS Home screen"
+                  className="w-full block object-cover object-top"
+                />
               </Link>
             </div>
           </div>
@@ -171,50 +136,43 @@ export default function Home() {
             Built for shops today. <span className="text-pink">Growing tomorrow.</span>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Link to="/pos" className="group rounded-2xl border-[1.5px] border-ink bg-[#eff7ce] p-7 flex flex-col justify-between shadow-[6px_6px_0px_#0e0e0e] hover:-translate-y-0.5 transition-transform">
+            <Link to="/pos" className="group rounded-2xl border border-ink bg-white p-8 flex flex-col justify-between hover:bg-paper-2/60 transition-colors">
               <div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ink text-paper font-mono text-[10px] uppercase tracking-[0.08em] mb-4">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80]" />
+                <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-pink mb-3">
                   Available now
-                </span>
+                </div>
                 <h3 className="font-display font-bold text-[30px] leading-tight">RASMIQ POS</h3>
                 <p className="text-[15.5px] text-ink/80 mt-3 leading-relaxed">
                   For retail shops and wholesale. Fast billing, offline mode, UPI QR, stock, GST, offers, staff commission, 29 reports, live phone sales, QR Catalogue, and online store sync.
                 </p>
               </div>
               <span className="inline-flex items-center gap-2 font-semibold text-[14.5px] mt-6 group-hover:translate-x-1 transition-transform">
-                Explore RASMIQ POS <ArrowRight className="w-4 h-4" />
+                See full features <ArrowRight className="w-4 h-4" />
               </span>
             </Link>
 
-            <div className="rounded-2xl border border-[var(--line-strong)] bg-paper p-7 flex flex-col justify-between">
+            <div className="rounded-2xl border border-[var(--line-strong)] bg-paper p-8 flex flex-col justify-between">
               <div>
-                <span className="inline-block px-3 py-1 rounded-full bg-white border border-[var(--line-strong)] font-mono text-[10px] uppercase tracking-[0.08em] text-mute mb-4">
+                <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-mute mb-3">
                   Coming soon
-                </span>
+                </div>
                 <h3 className="font-display font-bold text-[30px] leading-tight">RASMIQ Dine</h3>
                 <p className="text-[15.5px] text-mute mt-3 leading-relaxed">
                   For restaurants, cafés, and bakeries. Simple table management, kitchen order tickets, waiter ordering, and QR menus.
                 </p>
               </div>
-              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-mute mt-6">
-                Separate focused app
-              </span>
             </div>
 
-            <div className="rounded-2xl border border-[var(--line-strong)] bg-paper p-7 flex flex-col justify-between">
+            <div className="rounded-2xl border border-[var(--line-strong)] bg-paper p-8 flex flex-col justify-between">
               <div>
-                <span className="inline-block px-3 py-1 rounded-full bg-white border border-[var(--line-strong)] font-mono text-[10px] uppercase tracking-[0.08em] text-mute mb-4">
+                <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-mute mb-3">
                   Coming soon
-                </span>
+                </div>
                 <h3 className="font-display font-bold text-[30px] leading-tight">RASMIQ Stay</h3>
                 <p className="text-[15.5px] text-mute mt-3 leading-relaxed">
                   For hotels, lodges, and homestays. Easy room bookings, check-in and check-out, housekeeping, and guest billing.
                 </p>
               </div>
-              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-mute mt-6">
-                Separate focused app
-              </span>
             </div>
           </div>
         </div>
@@ -226,9 +184,9 @@ export default function Home() {
       <section ref={stmtRef} className="relative h-[220vh] bg-paper border-t border-[var(--line)]">
         <div className="sticky top-0 h-screen overflow-hidden flex items-center justify-center">
           <div className="max-w-[1680px] w-full mx-auto px-[var(--gutter)]">
-            <span className="inline-block -rotate-2 px-4 py-1.5 rounded-full border border-ink bg-yellow font-mono text-[11px] uppercase tracking-[0.08em] text-ink font-medium mb-8">
+            <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-mute mb-8">
               What you won’t get
-            </span>
+            </div>
 
             <div className="space-y-3 sm:space-y-4">
               {[
@@ -311,9 +269,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-
-      {/* TECHNOLOGY & TOOLS WE USE (User's explicit request styled natively!) */}
-      <TechBanner />
 
       {/* BAND 3 — 2x2 HAIRLINE-DIVIDED .nums GRID */}
       <section className="max-w-[1680px] mx-auto px-[var(--gutter)] py-20 sm:py-28">
