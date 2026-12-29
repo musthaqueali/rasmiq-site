@@ -163,7 +163,7 @@ export default function Pos() {
             <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-mute mb-3">
               Full feature list
             </div>
-            <h2 className="mg-disp text-[clamp(2.2rem,5vw,4.4rem)] leading-[0.94]">
+            <h2 className="mg-mix-2 text-[clamp(2.2rem,5vw,4.4rem)] leading-[1.0]">
               Everything a real shop needs.
             </h2>
             <p className="text-[16px] text-mute mt-4 leading-relaxed">
@@ -172,11 +172,11 @@ export default function Pos() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12 border-t border-[var(--line)] pt-12">
-            {FEATURE_GROUPS.map((g) => (
+            {FEATURE_GROUPS.map((g, idx) => (
               <div key={g.num} className="pb-6 border-b border-[var(--line)]">
                 <div className="flex items-baseline gap-3 mb-4">
                   <span className="font-mono text-[12px] text-pink">{g.num}</span>
-                  <h3 className="font-display font-bold text-[24px] tracking-[-0.02em]">{g.title}</h3>
+                  <h3 className={`mg-mix-${(idx % 5) + 1} text-[28px] sm:text-[32px]`}>{g.title}</h3>
                 </div>
                 <ul className="space-y-2.5 text-[15px] text-ink/85 leading-relaxed">
                   {g.items.map((item) => (
@@ -197,11 +197,11 @@ export default function Pos() {
         <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-mute mb-3">
           Inside the app
         </div>
-        <h2 className="mg-disp text-[clamp(2.2rem,5vw,4.4rem)] mb-12">
+        <h2 className="mg-mix-4 text-[clamp(2.2rem,5vw,4.4rem)] mb-12">
           Clean screens anyone can learn.
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {SHOTS.map((s) => (
+          {SHOTS.map((s, idx) => (
             <figure key={s.title} className="group">
               <div className="rounded-2xl border border-[var(--line-strong)] bg-white overflow-hidden">
                 <img
@@ -212,7 +212,7 @@ export default function Pos() {
                 />
               </div>
               <figcaption className="pt-4">
-                <h3 className="font-display font-bold text-[19px]">{s.title}</h3>
+                <h3 className={`mg-mix-${((idx + 1) % 5) + 1} text-[24px]`}>{s.title}</h3>
                 <p className="text-[14.5px] text-mute mt-1">{s.cap}</p>
               </figcaption>
             </figure>
@@ -227,7 +227,7 @@ export default function Pos() {
             <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-mute mb-2">
               Honest &amp; clear
             </div>
-            <h2 className="font-display font-bold text-[26px]">What is not in POS today</h2>
+            <h2 className="mg-mix-3 text-[30px]">What is not in POS today</h2>
           </div>
           <div className="lg:col-span-8 text-[15.5px] text-ink/85 leading-relaxed space-y-2">
             <p>
@@ -246,7 +246,7 @@ export default function Pos() {
           <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-mute-dark mb-3">
             The RASMIQ suite
           </div>
-          <h2 className="mg-disp text-[clamp(2.2rem,5vw,4.4rem)] text-paper mb-12">
+          <h2 className="mg-mix-5 text-[clamp(2.2rem,5vw,4.4rem)] text-paper mb-12">
             Separate apps. Zero clutter.
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -254,7 +254,7 @@ export default function Pos() {
               <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-yellow mb-3">
                 Available now
               </div>
-              <h3 className="font-display font-bold text-[28px] text-paper">RASMIQ POS</h3>
+              <h3 className="mg-mix-1 text-[34px] text-paper">RASMIQ POS</h3>
               <p className="text-[15px] text-mute-dark mt-3 leading-relaxed">
                 For retail shops and wholesale. Billing, stock, GST, offers, reports, accounts, online store sync, and phone sales.
               </p>
@@ -263,7 +263,7 @@ export default function Pos() {
               <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-mute-dark mb-3">
                 Coming soon
               </div>
-              <h3 className="font-display font-bold text-[28px] text-paper">RASMIQ Dine</h3>
+              <h3 className="mg-mix-5 text-[34px] text-paper">RASMIQ Dine</h3>
               <p className="text-[15px] text-mute-dark mt-3 leading-relaxed">
                 For restaurants, cafés, and bakeries. Table management, kitchen tickets, waiter ordering, and QR table menus.
               </p>
@@ -272,7 +272,7 @@ export default function Pos() {
               <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-mute-dark mb-3">
                 Coming soon
               </div>
-              <h3 className="font-display font-bold text-[28px] text-paper">RASMIQ Stay</h3>
+              <h3 className="mg-mix-4 text-[34px] text-paper">RASMIQ Stay</h3>
               <p className="text-[15px] text-mute-dark mt-3 leading-relaxed">
                 For hotels, lodges, and homestays. Room bookings, check-in and check-out, housekeeping, and guest billing.
               </p>

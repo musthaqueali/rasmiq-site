@@ -132,7 +132,7 @@ export default function Home() {
           <div className="font-mono text-[12px] uppercase tracking-[0.08em] text-mute mb-3">
             Our Software
           </div>
-          <h2 className="mg-disp text-[clamp(2.4rem,5.4vw,5.2rem)] mb-10 max-w-[960px]">
+          <h2 className="mg-mix-2 text-[clamp(2.4rem,5.4vw,5.2rem)] mb-10 max-w-[960px]">
             Built for shops today. <span className="text-pink">Growing tomorrow.</span>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -141,7 +141,7 @@ export default function Home() {
                 <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-pink mb-3">
                   Available now
                 </div>
-                <h3 className="font-display font-bold text-[30px] leading-tight">RASMIQ POS</h3>
+                <h3 className="mg-mix-1 text-[34px] leading-tight">RASMIQ POS</h3>
                 <p className="text-[15.5px] text-ink/80 mt-3 leading-relaxed">
                   For retail shops and wholesale. Fast billing, offline mode, UPI QR, stock, GST, offers, staff commission, 29 reports, live phone sales, QR Catalogue, and online store sync.
                 </p>
@@ -156,7 +156,7 @@ export default function Home() {
                 <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-mute mb-3">
                   Coming soon
                 </div>
-                <h3 className="font-display font-bold text-[30px] leading-tight">RASMIQ Dine</h3>
+                <h3 className="mg-mix-5 text-[36px] leading-tight">RASMIQ Dine</h3>
                 <p className="text-[15.5px] text-mute mt-3 leading-relaxed">
                   For restaurants, cafés, and bakeries. Simple table management, kitchen order tickets, waiter ordering, and QR menus.
                 </p>
@@ -168,7 +168,7 @@ export default function Home() {
                 <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-mute mb-3">
                   Coming soon
                 </div>
-                <h3 className="font-display font-bold text-[30px] leading-tight">RASMIQ Stay</h3>
+                <h3 className="mg-mix-4 text-[36px] leading-tight">RASMIQ Stay</h3>
                 <p className="text-[15.5px] text-mute mt-3 leading-relaxed">
                   For hotels, lodges, and homestays. Easy room bookings, check-in and check-out, housekeeping, and guest billing.
                 </p>
@@ -190,14 +190,14 @@ export default function Home() {
 
             <div className="space-y-3 sm:space-y-4">
               {[
-                { text: 'Templates.', prog: scrib1, op: dim1, d: 'M6 48 C180 28, 360 56, 560 36 C680 24, 780 42, 860 30' },
-                { text: 'Agency bloat.', prog: scrib2, op: dim2, d: 'M8 42 C160 58, 410 22, 610 46 C760 54, 850 30, 940 38' },
-                { text: 'Chasing replies.', prog: scrib3, op: dim3, d: 'M6 44 C200 22, 430 56, 650 32 C790 22, 880 46, 980 34' },
+                { text: 'Templates.', mix: 'mg-mix-3', prog: scrib1, op: dim1, d: 'M6 48 C180 28, 360 56, 560 36 C680 24, 780 42, 860 30' },
+                { text: 'Agency bloat.', mix: 'mg-mix-4', prog: scrib2, op: dim2, d: 'M8 42 C160 58, 410 22, 610 46 C760 54, 850 30, 940 38' },
+                { text: 'Chasing replies.', mix: 'mg-mix-2', prog: scrib3, op: dim3, d: 'M6 44 C200 22, 430 56, 650 32 C790 22, 880 46, 980 34' },
               ].map((line) => (
                 <motion.div
                   key={line.text}
                   style={{ opacity: line.op }}
-                  className="relative inline-block mr-10 mg-disp text-[clamp(2.8rem,8.8vw,8.6rem)] text-ink pr-4"
+                  className={`relative inline-block mr-10 ${line.mix} text-[clamp(2.8rem,8.8vw,8.6rem)] text-ink pr-4`}
                 >
                   <span>{line.text}</span>
                   <svg
@@ -226,7 +226,7 @@ export default function Home() {
             className="absolute inset-0 bg-ink text-paper flex flex-col justify-center px-[var(--gutter)]"
           >
             <div className="max-w-[1400px] w-full mx-auto">
-              <div className="mg-disp text-[clamp(3rem,9.5vw,9.4rem)] text-pink leading-[0.86]">
+              <div className="mg-mix-5 text-[clamp(3rem,9.5vw,9.4rem)] text-pink leading-[0.94]">
                 Just systems that work.
               </div>
               <p className="text-[18px] sm:text-[22px] text-paper/85 mt-6 max-w-[680px] leading-relaxed">
@@ -243,16 +243,16 @@ export default function Home() {
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center shrink-0">
               {[
-                { t: 'RASMIQ POS', solid: true, dot: '#ff4f1f' },
-                { t: 'RETAIL BILLING', solid: false, dot: '#c8f031' },
-                { t: 'RASMIQ DINE SOON', solid: true, dot: '#2952ff' },
-                { t: 'RASMIQ STAY SOON', solid: false, dot: '#ff4f1f' },
-                { t: 'SHOPIFY & BRANDS', solid: true, dot: '#c8f031' },
-                { t: 'SIMPLE SOFTWARE', solid: false, dot: '#2952ff' },
+                { t: 'RASMIQ POS', solid: true, dot: '#ff4f1f', mix: 'mg-mix-1' },
+                { t: 'RETAIL BILLING', solid: false, dot: '#c8f031', mix: 'mg-mix-2' },
+                { t: 'RASMIQ DINE SOON', solid: true, dot: '#2952ff', mix: 'mg-mix-3' },
+                { t: 'RASMIQ STAY SOON', solid: false, dot: '#ff4f1f', mix: 'mg-mix-4' },
+                { t: 'SHOPIFY & BRANDS', solid: true, dot: '#c8f031', mix: 'mg-mix-5' },
+                { t: 'SIMPLE SOFTWARE', solid: false, dot: '#2952ff', mix: 'mg-mix-1' },
               ].map((item) => (
                 <span key={`${dup}-${item.t}`} className="inline-flex items-center gap-8 px-4 shrink-0">
                   <span
-                    className={`mg-cond-72 text-[clamp(2.8rem,6.2vw,6.4rem)] whitespace-nowrap ${
+                    className={`${item.mix} text-[clamp(2.8rem,6.2vw,6.4rem)] whitespace-nowrap ${
                       item.solid ? 'text-ink' : 'mg-outline-ink'
                     }`}
                   >
@@ -275,16 +275,16 @@ export default function Home() {
         <div className="font-mono text-[12px] uppercase tracking-[0.08em] text-mute mb-4">
           03 / Why Rasmiq
         </div>
-        <h2 className="mg-disp text-[clamp(2.6rem,6.8vw,7.2rem)] max-w-[1100px] mb-14">
+        <h2 className="mg-mix-3 text-[clamp(2.6rem,6.8vw,7.2rem)] max-w-[1100px] mb-14">
           Simple systems. <span className="text-pink">Big leverage.</span>
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[var(--line)]">
           {[
-            { num: '01', bar: '#ff4f1f', title: 'Modern design', body: 'Sharp vector logos, lookbooks, and editorial storefronts that earn trust in three seconds.' },
-            { num: '02', bar: '#c8f031', title: 'Fast and mobile-first', body: 'Dedicated 9:16 mobile framing, lean code, and crisp typography built for real phone buyers.' },
-            { num: '03', bar: '#2952ff', title: 'Custom ERP & apps', body: 'Credit dashboards, admin panels, and live-synced mobile apps tailored to your real workflow.' },
-            { num: '04', bar: '#ff4f1f', title: 'Automation & care', body: 'WhatsApp + Razorpay flows, automated PDF bills, smart reminders, and direct human support.' },
+            { num: '01', bar: '#ff4f1f', mix: 'mg-mix-2', title: 'Modern design', body: 'Sharp vector logos, lookbooks, and editorial storefronts that earn trust in three seconds.' },
+            { num: '02', bar: '#c8f031', mix: 'mg-mix-5', title: 'Fast and mobile-first', body: 'Dedicated 9:16 mobile framing, lean code, and crisp typography built for real phone buyers.' },
+            { num: '03', bar: '#2952ff', mix: 'mg-mix-4', title: 'Custom ERP & apps', body: 'Credit dashboards, admin panels, and live-synced mobile apps tailored to your real workflow.' },
+            { num: '04', bar: '#ff4f1f', mix: 'mg-mix-3', title: 'Automation & care', body: 'WhatsApp + Razorpay flows, automated PDF bills, smart reminders, and direct human support.' },
           ].map((item) => (
             <div
               key={item.num}
@@ -294,7 +294,7 @@ export default function Home() {
                 {item.num}
               </div>
               <div className="w-7 h-[5px] mb-4" style={{ backgroundColor: item.bar }} />
-              <h3 className="font-display font-bold text-[26px] sm:text-[32px] tracking-[-0.02em]">
+              <h3 className={`${item.mix} text-[30px] sm:text-[36px] tracking-normal`}>
                 {item.title}
               </h3>
               <p className="text-[16px] text-mute mt-2.5 leading-relaxed max-w-[440px]">
@@ -313,7 +313,7 @@ export default function Home() {
               <div className="font-mono text-[12px] uppercase tracking-[0.08em] text-mute-dark mb-3">
                 04 / Case studies
               </div>
-              <h2 className="mg-disp text-[clamp(2.8rem,7vw,7.4rem)] text-paper">
+              <h2 className="mg-mix-4 text-[clamp(2.8rem,7vw,7.4rem)] text-paper">
                 The work, <span className="text-yellow">up close.</span>
               </h2>
             </div>
@@ -344,7 +344,7 @@ export default function Home() {
                       <span>·</span>
                       <span>{project.sector}</span>
                     </div>
-                    <h3 className="mg-cond-72 text-[clamp(2.6rem,5.2vw,5.4rem)] text-ink leading-[0.86]">
+                    <h3 className={`mg-mix-${(idx % 5) + 1} text-[clamp(2.6rem,5.2vw,5.4rem)] text-ink leading-[0.95]`}>
                       {project.title}
                     </h3>
                     <p className="text-[16px] sm:text-[17px] text-ink/80 mt-4 leading-relaxed max-w-[520px]">
@@ -391,7 +391,7 @@ export default function Home() {
             <div className="font-mono text-[12px] uppercase tracking-[0.08em] text-mute mb-3">
               05 / Portfolio
             </div>
-            <h2 className="mg-disp text-[clamp(2.6rem,6vw,6.2rem)]">
+            <h2 className="mg-mix-5 text-[clamp(2.6rem,6vw,6.2rem)]">
               Work we’ve <span className="text-cyan-deep">shipped.</span>
             </h2>
           </div>
@@ -427,7 +427,7 @@ export default function Home() {
                       0{idx + 1} / {p.status}
                     </span>
                     <div>
-                      <div className="mg-disp text-[28px] leading-[0.9]">{p.title}</div>
+                      <div className={`mg-mix-${((idx + 2) % 5) + 1} text-[30px] leading-[1]`}>{p.title}</div>
                       <div className="font-mono text-[11px] text-paper/75 mt-2">
                         Hover to reveal screenshot ↑
                       </div>
@@ -435,7 +435,7 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="p-4 flex items-center justify-between">
-                  <span className="font-display font-bold uppercase text-[17px]">{p.title}</span>
+                  <span className={`mg-mix-${((idx + 1) % 5) + 1} text-[21px]`}>{p.title}</span>
                   <ArrowRight className="w-4 h-4" />
                 </div>
               </Link>
@@ -452,7 +452,7 @@ export default function Home() {
               <div className="font-mono text-[12px] uppercase tracking-[0.08em] text-mute-dark mb-3">
                 06 / Packages
               </div>
-              <h2 className="mg-disp text-[clamp(2.8rem,6.5vw,6.8rem)]">
+              <h2 className="mg-mix-2 text-[clamp(2.8rem,6.5vw,6.8rem)]">
                 Three tiers. <span className="text-pink">Zero fluff.</span>
               </h2>
             </div>
@@ -524,7 +524,7 @@ export default function Home() {
                         </span>
                       )}
                     </div>
-                    <h3 className="mg-cond-72 text-[clamp(3rem,5.5vw,5rem)] text-paper">
+                    <h3 className={`mg-mix-${((Number(pkg.num) + 1) % 5) + 1} text-[clamp(3rem,5.5vw,5rem)] text-paper`}>
                       {pkg.name}
                     </h3>
                     <div className="font-mono text-[12px] uppercase tracking-[0.08em] text-yellow mt-2">
@@ -561,7 +561,7 @@ export default function Home() {
             <div className="font-mono text-[12px] uppercase tracking-[0.08em] text-mute mb-3">
               07 / Audits &amp; QA Standards
             </div>
-            <h2 className="mg-disp text-[clamp(2.4rem,4.8vw,4.6rem)]">
+            <h2 className="mg-mix-3 text-[clamp(2.4rem,4.8vw,4.6rem)]">
               Already got a site? <span className="text-pink">Fix the leaks.</span>
             </h2>
             <p className="text-[16px] text-mute mt-4 leading-relaxed">
@@ -615,7 +615,7 @@ export default function Home() {
           <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-yellow mb-5">
             Next step
           </div>
-          <h2 className="mg-cond-72 text-[clamp(3.6rem,11.5vw,12rem)] leading-[0.83]">
+          <h2 className="mg-mix-1 text-[clamp(3.2rem,10vw,10rem)] leading-[0.96]">
             READY TO GET STARTED<span className="text-pink">?</span>
           </h2>
           <div className="mt-10 pt-8 border-t border-[var(--line-dark)] flex flex-col sm:flex-row sm:items-center justify-between gap-6">

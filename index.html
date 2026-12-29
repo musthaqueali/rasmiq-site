@@ -9,8 +9,29 @@
       content="Home of RASMIQ POS — simple billing, stock, GST and accounting software for Indian retail shops. RASMIQ Dine and RASMIQ Stay coming soon."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" href="/fonts/Medino-Regular.otf" as="font" type="font/otf" crossorigin />
+    <link rel="preload" href="/fonts/SFSportsNightNSUpright.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="/fonts/SomarSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      (function () {
+        var f = [
+          '"SF Sports Night NS Upright", "Somar Sans", sans-serif',
+          '"The Godfather", Georgia, serif',
+          '"Parry Hotter", Georgia, serif',
+          '"Ravenscroft", Georgia, serif',
+          '"Waltograph UI", "Somar Sans", sans-serif'
+        ];
+        for (var i = f.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = f[i];
+          f[i] = f[j];
+          f[j] = t;
+        }
+        var r = document.documentElement.style;
+        for (var k = 0; k < f.length; k++) {
+          r.setProperty('--mix-' + (k + 1), f[k]);
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
