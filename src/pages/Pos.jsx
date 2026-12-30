@@ -7,18 +7,18 @@ const FEATURE_GROUPS = [
     num: '01',
     title: 'Billing & counter',
     items: [
-      'Scan barcodes or search by two letters — finds products instantly',
-      'Keyboard-first billing with simple shortcut keys (F1 to F10)',
-      'Touch-screen mode with product photos and category chips',
-      'Works smoothly in both English and Malayalam',
+      'List, Split, and Touch billing modes — instant switch for scanners or touchscreens',
+      'Scan barcodes or search by two letters — finds products instantly with thumbnails',
+      'Keyboard-first billing with simple shortcut keys (F1 to F10) and ⌘K quick search',
+      'Works smoothly in both English and Malayalam with Global Dark & Light mode',
       'Keeps billing even when the internet goes down; syncs automatically later',
       'Unique, sequential bill numbers across every counter',
       'Hold a bill while a shopper keeps choosing, and resume in one tap',
-      'Change rates, apply line discounts, or discount the whole bill',
+      'Quantity steppers (−/+), row discount chips, or whole-bill discounts',
       'Returns and exchanges linked cleanly to the original bill',
       'Open counter, cash in/out, and night cash count with short or extra shown',
       'Direct weighing-scale and customer display support at the counter',
-      'Optional spoken bill confirmation at checkout',
+      'Optional spoken bill confirmation and clean digital receipt ticket preview',
     ],
   },
   {
@@ -26,6 +26,7 @@ const FEATURE_GROUPS = [
     title: 'Payments, offers & loyalty',
     items: [
       'Accept cash, UPI, card, or split payments on the same bill',
+      'Smart Indian cash note buttons (₹100 / ₹200 / ₹500 / ₹2,000 / Exact)',
       'Live UPI QR code on screen showing the exact amount to pay',
       'Shows exact change to return to the customer',
       'Full or part credit sales tracked straight to the customer account',
@@ -72,10 +73,11 @@ const FEATURE_GROUPS = [
     title: 'Reports, owner view & safety',
     items: [
       '29 ready reports covering sales, stock, buying, dues, GST, and accounts',
-      'Interactive charts, comparisons, and busy-hours heatmap',
-      'Drill straight down from any chart bar to the exact bills behind it',
+      'Deep Statistical Analysis (6 modules): Market Basket, RFM Churn, ABC–XYZ Stock, Demand Forecast, Anomaly Audit & Margin Breakdown',
+      'Smart Reorder AI forecasting (7-day & 30-day demand predictions from real bills)',
+      'Interactive charts, busy-hours heatmap, and drill-down straight to the bills behind any bar',
       'Save favourite chart views, print cleanly, or export to Excel',
-      'Ask plain questions in English or Malayalam and verify directly in the report',
+      'Ask AI in plain English or Malayalam — supports online APIs or offline local AI (Ollama)',
       'Live sales view for your phone with automatic refresh and branch filter',
       '5 clear login types: Cashier, Stock keeper, Accountant, Manager, and Owner',
       'Staff commission rates, earned totals, and payout tracking',
@@ -88,14 +90,15 @@ const FEATURE_GROUPS = [
     num: '06',
     title: 'Online selling & extras',
     items: [
+      'Guided 6-step onboarding wizard with a 14-day free trial or licence key activation',
       'Built-in counter QR Catalogue — shoppers browse live stock on their phone and send carts straight to Held Bills',
       'Connect Shopify or WooCommerce with shared stock across shop and website',
       'Optional free built-in online store and drag-and-drop website pages',
       'Courier booking and shipping labels from the order screen',
       'Optional WhatsApp bills, dues reminders, and festival-offer campaigns (opt-in only)',
-      'Runs on both Mac and Windows desktops — works offline with no forced cloud lock-in',
-      'Each shop gets its own private database and licence key',
-      'Works with your own data — customer details stay private inside your shop',
+      'Runs natively on Mac and Windows desktops with crisp Light & Dark mode and offline-first speed',
+      'Each shop gets its own private database, Installation ID, and tamper-resistant licence (online or offline renewal code)',
+      'Old bills and GST reports always stay readable even if a licence expires',
     ],
   },
 ];
@@ -217,6 +220,57 @@ export default function Pos() {
               </figcaption>
             </figure>
           ))}
+        </div>
+      </section>
+
+      {/* Transparent Pricing */}
+      <section className="border-t border-[var(--line)] bg-white py-20 sm:py-24">
+        <div className="max-w-[1440px] mx-auto px-[var(--gutter)]">
+          <div className="max-w-[780px] mb-12">
+            <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-mute mb-3">
+              Simple pricing · 14-day free trial
+            </div>
+            <h2 className="mg-disp text-[clamp(2.2rem,4.6vw,4rem)] leading-[1.02]">
+              Pick the plan that fits your shop.
+            </h2>
+            <p className="text-[15.5px] text-mute mt-3 leading-relaxed">
+              Every plan starts with a guided 6-step setup and a 14-day free trial. Prices exclude 18% GST. Third-party AI API &amp; WhatsApp credits are billed separately.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="rounded-2xl border border-[var(--line-strong)] bg-paper p-7 flex flex-col">
+              <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-mute mb-2">Starter · 1 counter</div>
+              <div className="text-[32px] font-bold tracking-tight">₹7,999<span className="text-[15px] font-normal text-mute"> / yr</span></div>
+              <p className="text-[14px] text-mute mt-3 mb-6 leading-relaxed">Fast billing, UPI/Cash/Card, returns, shifts, barcode labels, stock, GST reports &amp; Dark/Light mode.</p>
+              <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noreferrer" className="mt-auto inline-flex justify-center items-center gap-2 px-4 py-2.5 rounded-full border border-[var(--line-strong)] text-[14px] font-medium hover:bg-ink hover:text-paper transition-colors">Start free trial</a>
+            </div>
+
+            <div className="rounded-2xl border border-[var(--line-strong)] bg-paper p-7 flex flex-col">
+              <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-mute mb-2">Pro · Up to 2 counters</div>
+              <div className="text-[32px] font-bold tracking-tight">₹14,999<span className="text-[15px] font-normal text-mute"> / yr</span></div>
+              <p className="text-[14px] text-mute mt-3 mb-6 leading-relaxed">Everything in Starter plus full Accounting, Tally export, offers, loyalty, commissions, QR Catalogue &amp; Smart Reorder.</p>
+              <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noreferrer" className="mt-auto inline-flex justify-center items-center gap-2 px-4 py-2.5 rounded-full border border-[var(--line-strong)] text-[14px] font-medium hover:bg-ink hover:text-paper transition-colors">Book a demo</a>
+            </div>
+
+            <div className="rounded-2xl border-2 border-ink bg-ink text-paper p-7 flex flex-col shadow-[0_20px_50px_-24px_rgba(14,14,14,0.45)]">
+              <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-yellow mb-2">Complete Setup · Most popular</div>
+              <div className="text-[32px] font-bold tracking-tight">₹65,000<span className="text-[14px] font-normal text-mute-dark"> setup</span></div>
+              <div className="text-[14px] text-yellow font-medium mt-1">then ₹1,500/mo or ₹15,000/yr</div>
+              <p className="text-[14px] text-mute-dark mt-3 mb-6 leading-relaxed">Full Business AI suite (up to 5 counters), Mac/Windows install, printer &amp; scanner setup, Excel import &amp; staff training.</p>
+              <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noreferrer" className="mt-auto inline-flex justify-center items-center gap-2 px-4 py-2.5 rounded-full bg-paper text-ink text-[14px] font-semibold hover:bg-yellow transition-colors">Get started <ArrowRight className="w-4 h-4" /></a>
+            </div>
+
+            <div className="rounded-2xl border border-[var(--line-strong)] bg-paper p-7 flex flex-col">
+              <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-mute mb-2">Business AI · Up to 5 counters</div>
+              <div className="text-[32px] font-bold tracking-tight">₹27,999<span className="text-[15px] font-normal text-mute"> / yr</span></div>
+              <p className="text-[14px] text-mute mt-3 mb-6 leading-relaxed">Everything in Pro plus multi-outlet live sales, 6-module Deep Statistical Analysis, Ask AI + Voice &amp; automations.</p>
+              <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noreferrer" className="mt-auto inline-flex justify-center items-center gap-2 px-4 py-2.5 rounded-full border border-[var(--line-strong)] text-[14px] font-medium hover:bg-ink hover:text-paper transition-colors">Talk to sales</a>
+            </div>
+          </div>
+          <p className="text-[13.5px] text-mute mt-6">
+            Running multiple branches or need custom branding &amp; hardware bundles? Ask about our <b>Lifetime Enterprise</b> package starting at ₹1,50,000 + optional annual AMC.
+          </p>
         </div>
       </section>
 
