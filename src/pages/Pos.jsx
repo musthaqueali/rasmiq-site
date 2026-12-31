@@ -96,7 +96,7 @@ const FEATURE_GROUPS = [
       'Optional free built-in online store and drag-and-drop website pages',
       'Courier booking and shipping labels from the order screen',
       'Optional WhatsApp bills, dues reminders, and festival-offer campaigns (opt-in only)',
-      'Runs natively on Mac and Windows desktops with crisp Light & Dark mode and offline-first speed',
+      'Runs on Cloud (any browser), Mac, Windows, Android & iPhone with crisp Light & Dark mode and offline-first speed',
       'Each shop gets its own private database, Installation ID, and tamper-resistant licence (online or offline renewal code)',
       'Old bills and GST reports always stay readable even if a licence expires',
     ],
@@ -118,7 +118,7 @@ export default function Pos() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
             <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-mute">
-              RASMIQ POS · Mac &amp; Windows
+              RASMIQ POS · Cloud, Mac, Windows &amp; Mobile
             </div>
             <h1 className="mg-disp text-[clamp(2.4rem,4.2vw,4.1rem)] leading-[1.02]">
               Your whole shop in one simple app.
@@ -131,19 +131,25 @@ export default function Pos() {
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <a
+                href="https://pos.rasmiq.com"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-ink text-paper font-medium text-[15px] hover:bg-pink hover:text-white transition-colors"
+              >
+                Start 14-day free trial <ArrowRight className="w-4 h-4" />
+              </a>
+              <a
+                href="https://pos.rasmiq.com/download"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[var(--line-strong)] text-ink font-medium text-[15px] hover:bg-paper-2 transition-colors"
+              >
+                Download app
+              </a>
+              <a
                 href={SOCIAL_LINKS.whatsapp}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-ink text-paper font-medium text-[15px] hover:bg-pink hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-3 text-ink/80 hover:text-pink font-medium text-[14.5px] underline underline-offset-4 transition-colors"
               >
-                Book a free demo <ArrowRight className="w-4 h-4" />
+                Book a free demo
               </a>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[var(--line-strong)] text-ink font-medium text-[15px] hover:bg-paper-2 transition-colors"
-              >
-                Ask a question
-              </Link>
             </div>
           </div>
 
@@ -332,7 +338,19 @@ export default function Pos() {
               </p>
             </div>
           </div>
-          <div className="mt-10">
+          <div className="mt-10 flex flex-wrap gap-3">
+            <a
+              href="https://pos.rasmiq.com"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-yellow text-ink font-semibold text-[15px] hover:bg-paper transition-colors"
+            >
+              Start 14-day free trial <ArrowRight className="w-4 h-4" />
+            </a>
+            <a
+              href="https://pos.rasmiq.com/download"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-paper/30 text-paper font-semibold text-[15px] hover:bg-white/10 transition-colors"
+            >
+              Download app
+            </a>
             <a
               href={SOCIAL_LINKS.whatsapp}
               target="_blank"

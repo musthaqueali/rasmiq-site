@@ -84,24 +84,30 @@ export default function Home() {
           <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-5 space-y-5">
               <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-mute">
-                RASMIQ POS · Mac &amp; Windows
+                RASMIQ POS · Cloud, Mac, Windows &amp; Mobile
               </div>
               <p className="text-[18px] sm:text-[21px] text-ink leading-[1.45] max-w-[460px] font-medium">
                 Make a bill — your stock, cash, GST, accounts, and reports update by themselves. Simple, fast, and made for everyday shop owners in English &amp; Malayalam.
               </p>
               <div className="flex flex-wrap items-center gap-3">
-                <Link
-                  to="/pos"
+                <a
+                  href="https://pos.rasmiq.com"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-ink text-paper font-medium text-[15px] hover:bg-pink hover:text-white transition-colors"
                 >
-                  <span>See all POS features</span>
+                  <span>Start 14-day free trial</span>
                   <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/contact"
+                </a>
+                <a
+                  href="https://pos.rasmiq.com/download"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[var(--line-strong)] text-ink font-medium text-[15px] hover:bg-paper-2 transition-colors"
                 >
-                  Book a free demo
+                  Download app
+                </a>
+                <Link
+                  to="/pos"
+                  className="inline-flex items-center gap-1.5 px-2 py-2 text-ink/80 hover:text-pink font-medium text-[14px] underline underline-offset-4 transition-colors"
+                >
+                  See all POS features
                 </Link>
               </div>
             </div>
