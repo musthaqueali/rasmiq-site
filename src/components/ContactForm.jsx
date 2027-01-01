@@ -1,10 +1,13 @@
 import { useCallback, useState } from 'react';
-import { CONTACT, PRODUCTS, SERVICES, TURNSTILE_SITE_KEY } from '../data/site';
+import { CONTACT, ENQUIRY_URL, PRODUCTS, SERVICES, TURNSTILE_SITE_KEY } from '../data/site';
 import Turnstile from './Turnstile';
 
 export default function ContactForm({ subject = '', theme = 'dark' }) {
   const [token, setToken] = useState('');
   const [msg, setMsg] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [round, setRound] = useState(0);
+  const direct = Boolean(ENQUIRY_URL && TURNSTILE_SITE_KEY);
   const onToken = useCallback((t) => {
     setToken(t);
     if (t) setMsg('');
@@ -14,15 +17,40 @@ export default function ContactForm({ subject = '', theme = 'dark' }) {
     [],
   );
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
+    const el = e.currentTarget;
+    const how = e.nativeEvent.submitter?.value || (direct ? 'send' : 'whatsapp');
     if (TURNSTILE_SITE_KEY && !token) {
-      setMsg('Please wait for the security check to finish, then send again.');
+      setMsg('Please complete the “Verify you are human” check above, then send again.');
       return;
     }
-    const f = Object.fromEntries(new FormData(e.currentTarget));
-    const text = [`Name: ${f.name}`, f.company && `Business: ${f.company}`, `About: ${f.about}`, '', f.message].filter((x) => x !== undefined && x !== false && x !== null).join('\n');
-    if (e.nativeEvent.submitter?.value === 'email') {
+    const f = Object.fromEntries(new FormData(el));
+    if (how === 'send') {
+      setBusy(true);
+      setMsg('Sending…');
+      let error = 'network';
+      try {
+        const r = await fetch(ENQUIRY_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: f.name, company: f.company, contact: f.contact, about: f.about, message: f.message, token }),
+        });
+        error = r.ok ? '' : (await r.json()).error;
+      } catch { /* reported below */ }
+      setBusy(false);
+      setToken('');
+      setRound((n) => n + 1);
+      if (!error) el.reset();
+      setMsg(!error
+        ? 'Sent. Thank you, we reply within 24 hours.'
+        : error === 'check'
+          ? 'The security check was not accepted. Please complete it again and resend.'
+          : `We could not send your message. Please use WhatsApp, or write to ${CONTACT.email}.`);
+      return;
+    }
+    const text = [`Name: ${f.name}`, f.company && `Business: ${f.company}`, f.contact && `Reply to: ${f.contact}`, `About: ${f.about}`, '', f.message].filter((x) => x !== undefined && x !== false && x !== null).join('\n');
+    if (how === 'email') {
       window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Enquiry: ${f.about}`)}&body=${encodeURIComponent(text)}`;
       setMsg('Your email app should now be open with the message ready. Press send there.');
     } else {
@@ -34,9 +62,10 @@ export default function ContactForm({ subject = '', theme = 'dark' }) {
   return (
     <form className={`form form-${theme}`} onSubmit={submit}>
       <div className="form-two">
-        <label>Your name<input name="name" autoComplete="name" required /></label>
-        <label>Business name<input name="company" autoComplete="organization" /></label>
+        <label>Your name<input name="name" maxLength="100" autoComplete="name" required /></label>
+        <label>Business name<input name="company" maxLength="150" autoComplete="organization" /></label>
       </div>
+      {direct && <label>Phone or email<input name="contact" maxLength="150" placeholder="So we can reply" required /></label>}
       <label>
         What is this about?
         <select name="about" defaultValue={subject} required>
@@ -46,13 +75,14 @@ export default function ContactForm({ subject = '', theme = 'dark' }) {
           <option>Something else</option>
         </select>
       </label>
-      <label>Message<textarea name="message" rows="4" required /></label>
-      {TURNSTILE_SITE_KEY && <Turnstile onToken={onToken} onError={onError} theme={theme} />}
+      <label>Message<textarea name="message" rows="4" maxLength="5000" required /></label>
+      {TURNSTILE_SITE_KEY && <Turnstile onToken={onToken} onError={onError} theme={theme} round={round} />}
       <div className="form-send">
-        <button className="btn btn-main" value="whatsapp">Send on WhatsApp</button>
-        <button className="btn btn-line" value="email">Send by email</button>
+        {direct && <button className="btn btn-main" value="send" disabled={busy}>{busy ? 'Sending…' : 'Send enquiry'}</button>}
+        <button className={`btn ${direct ? 'btn-line' : 'btn-main'}`} value="whatsapp" disabled={busy}>Send on WhatsApp</button>
+        {!direct && <button className="btn btn-line" value="email">Send by email</button>}
       </div>
-      <p className="form-note" role="status">{msg || 'Your message opens in WhatsApp or your email app. This website does not store it.'}</p>
+      <p className="form-note" role="status">{msg || (direct ? 'Your enquiry is emailed to our team. This website does not store it.' : 'Your message opens in WhatsApp or your email app. This website does not store it.')}</p>
     </form>
   );
 }

@@ -34,6 +34,7 @@ jobs:
         run: npm run build
         env:
           VITE_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+          VITE_ENQUIRY_URL: ${{ vars.ENQUIRY_URL }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
