@@ -224,7 +224,7 @@
 
 /* RASMIQ AI */
 .ask { --accent: #11161c; --on-accent: #fff; --radius: 4px; font-family: var(--co); color: #11161c; }
-.ask-open { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 30; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 20px 8px 16px; border: 1px solid #ffffff70; border-radius: var(--radius); background: #11161c; color: #fff; font-weight: 600; box-shadow: 0 8px 24px #11161c47; }
+.ask-open { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 30; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 1px solid #ffffff70; border-radius: 50%; background: #11161c; color: #fff; font-weight: 600; box-shadow: 0 8px 24px #11161c47; }
 .ask-open:hover { background: #2a333d; }
 .ask-icon { width: 30px; height: 30px; fill: currentColor; flex: none; } .ask-icon rect { fill: var(--pos); } .ask-open:hover circle, .ask-icon.busy circle { animation: dot .9s ease-in-out infinite alternate; }
 @keyframes dot { to { opacity: .2; } }
@@ -245,3 +245,4 @@
   .foot .mark-stop { margin-bottom: 72px; }
 }
 @media (max-width: 560px) { .ai-cards { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 801px) { .scenes .scene-play { margin-right: 64px; } }

@@ -128,8 +128,8 @@ export default function Ask() {
   const starters = STARTERS[pathname.split('/')[1]] || STARTERS.home;
   return (
     <div className="ask">
-      <button ref={launcher} className="ask-open" onClick={open ? hide : show} aria-expanded={open} aria-controls="ask-panel">
-        <AskIcon /><span>{open ? 'Close' : 'RASMIQ AI'}</span>
+      <button ref={launcher} className="ask-open" onClick={open ? hide : show} aria-expanded={open} aria-controls="ask-panel" aria-label={open ? 'Close RASMIQ AI' : 'Ask RASMIQ AI'} title="RASMIQ AI">
+        <AskIcon />
       </button>
       <section id="ask-panel" className="ask-panel" role="dialog" aria-label="RASMIQ AI" hidden={!open} onKeyDown={(e) => e.key === 'Escape' && hide()}>
         <header><AskIcon busy={waiting} /><h2>RASMIQ AI</h2><button onClick={hide}>Close</button></header>
