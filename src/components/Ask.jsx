@@ -24,18 +24,33 @@ const STARTERS = {
 
 /* Answers may link only to our own pages and contact addresses. Anything else stays plain text. */
 const LINK = /\[([^\]\n]{1,80})\]\((\/[a-z0-9/#-]*|https:\/\/pos\.rasmiq\.com[a-z0-9/-]*|https:\/\/wa\.me\/917012318459|https:\/\/www\.(?:linkedin|instagram)\.com\/[\w/-]+|tel:\+917012318459|mailto:support@rasmiq\.com)\)/g;
-function Answer({ text, onGo }) {
-  const t = text.replace(/\*\*/g, '');
+function Line({ text, onGo }) {
+  const bold = (t, k) => t.split(/\*\*(.+?)\*\*/g).map((x, i) => (i % 2 ? <strong key={`${k}-${i}`}>{x}</strong> : x.replace(/\*\*/g, '')));
   const out = [];
   let at = 0;
-  for (const m of t.matchAll(LINK)) {
-    out.push(t.slice(at, m.index));
+  for (const m of text.matchAll(LINK)) {
+    out.push(bold(text.slice(at, m.index), m.index));
+    const label = m[1].replace(/\*\*/g, '');
     out.push(m[2].startsWith('/')
-      ? <Link key={m.index} to={m[2]} onClick={onGo}>{m[1]}</Link>
-      : <a key={m.index} href={m[2]}>{m[1]}</a>);
+      ? <Link key={m.index} to={m[2]} onClick={onGo}>{label}</Link>
+      : <a key={m.index} href={m[2]}>{label}</a>);
     at = m.index + m[0].length;
   }
-  return <>{out}{t.slice(at)}</>;
+  return <>{out}{bold(text.slice(at), 'end')}</>;
+}
+/* Paragraphs, "- " lists and bold words. */
+function Answer({ text, onGo }) {
+  const blocks = [];
+  for (const line of text.split('\n').map((l) => l.trim()).filter(Boolean)) {
+    const item = line.match(/^[-*•]\s+(.*)/);
+    const prev = blocks[blocks.length - 1];
+    if (!item) blocks.push(line);
+    else if (Array.isArray(prev)) prev.push(item[1]);
+    else blocks.push([item[1]]);
+  }
+  return blocks.map((b, i) => (Array.isArray(b)
+    ? <ul key={i}>{b.map((l, n) => <li key={n}><Line text={l} onGo={onGo} /></li>)}</ul>
+    : <p key={i}><Line text={b} onGo={onGo} /></p>));
 }
 
 const ERRORS = {
@@ -132,14 +147,14 @@ export default function Ask() {
         <AskIcon />
       </button>
       <section id="ask-panel" className="ask-panel" role="dialog" aria-label="RASMIQ AI" hidden={!open} onKeyDown={(e) => e.key === 'Escape' && hide()}>
-        <header><AskIcon busy={waiting} /><h2>RASMIQ AI</h2><button onClick={hide}>Close</button></header>
+        <header><AskIcon busy={waiting} /><h2>RASMIQ AI</h2><button onClick={hide} aria-label="Close chat"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" /></svg></button></header>
         <div className="ask-log" ref={log} role="log" aria-live="polite" tabIndex="0" aria-label="Conversation">
-          <p className="ask-a">Ask about our products, prices or services, or how AI could help your business. You can write in your own language.</p>
+          <div className="ask-a"><p className="ask-hello">What would you like to know?</p><p>Ask about products, prices or how AI can help your business. Any language is fine.</p></div>
           {!talk.length && <div className="ask-starters">{starters.map((s) => <button key={s} onClick={() => ask(s)}>{s}</button>)}</div>}
           {talk.map((x, i) => (
             <div key={i}>
               <p className="ask-q">{x.q}</p>
-              {x.a && <p className="ask-a"><Answer text={x.a} onGo={() => window.innerWidth < 800 && setOpen(false)} /></p>}
+              {x.a && <div className="ask-a"><Answer text={x.a} onGo={() => window.innerWidth < 800 && setOpen(false)} /></div>}
               {x.error && <p className="ask-a ask-error">{x.error} <a href={CONTACT.whatsapp}>WhatsApp</a></p>}
               {!x.a && !x.error && <p className="ask-a ask-wait">{session.current || token || sending.current ? 'Looking through our website…' : 'One moment. If a “Verify you are human” box shows below, please tick it.'}</p>}
             </div>
@@ -149,9 +164,9 @@ export default function Ask() {
         <form onSubmit={(e) => { e.preventDefault(); ask(text); }}>
           <label className="skip" htmlFor="ask-text">Your question</label>
           <input id="ask-text" ref={input} value={text} onChange={(e) => setText(e.target.value)} maxLength="600" placeholder="Type your question" autoComplete="off" enterKeyHint="send" />
-          <button className="btn btn-main" disabled={waiting || !text.trim()}>Ask</button>
+          <button aria-label="Send question" disabled={waiting || !text.trim()}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" /></svg></button>
         </form>
-        <p className="ask-note">Answers are written by AI (Google Gemini) and can be wrong. Please don’t enter personal, medical or payment details.</p>
+        <p className="ask-note">AI answers (Google Gemini) can be wrong. Please don’t share personal, medical or payment details.</p>
       </section>
     </div>
   );
