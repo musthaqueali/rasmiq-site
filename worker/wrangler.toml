@@ -7,7 +7,6 @@ workers_dev = true
 SITE_ORIGIN = "https://rasmiq.com"
 SITE_HOST = "rasmiq.com"
 MAIL_FROM = "RASMIQ website <onboarding@resend.dev>"
-MAIL_TO = "support@rasmiq.com"
 
 [observability]
 enabled = true

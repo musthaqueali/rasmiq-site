@@ -1,6 +1,7 @@
 /* Receives an enquiry from rasmiq.com, asks Cloudflare whether the visitor's check
    is genuine, and only then emails it. Runs as a Cloudflare Worker.
-   Secrets (set in Cloudflare, never in this repository): TURNSTILE_SECRET_KEY, RESEND_API_KEY */
+   Secrets (set in Cloudflare, never in this repository): TURNSTILE_SECRET_KEY, RESEND_API_KEY, MAIL_TO.
+   MAIL_TO must be the address of the Resend account until rasmiq.com is verified there. */
 const VERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const LIMITS = { name: 100, company: 150, contact: 150, about: 80, message: 5000 };
 const REQUIRED = ['name', 'contact', 'about', 'message'];
