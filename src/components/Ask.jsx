@@ -141,7 +141,7 @@ export default function Ask() {
               <p className="ask-q">{x.q}</p>
               {x.a && <p className="ask-a"><Answer text={x.a} onGo={() => window.innerWidth < 800 && setOpen(false)} /></p>}
               {x.error && <p className="ask-a ask-error">{x.error} <a href={CONTACT.whatsapp}>WhatsApp</a></p>}
-              {!x.a && !x.error && <p className="ask-a ask-wait">Looking through our website…</p>}
+              {!x.a && !x.error && <p className="ask-a ask-wait">{session.current || token || sending.current ? 'Looking through our website…' : 'One moment. If a “Verify you are human” box shows below, please tick it.'}</p>}
             </div>
           ))}
         </div>
