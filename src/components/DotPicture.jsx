@@ -5,10 +5,19 @@ const FRAG = `
 precision highp float;
 uniform sampler2D a, b;
 uniform vec2 res, spanA, spanB, midA, midB;
-uniform float mixv, cell, reach;
+uniform float mixv, cell, reach, shape, ink, top;
+uniform vec3 ground;
 uniform vec3 pts[4];
 vec3 look(sampler2D s, vec2 px, vec2 span, vec2 c) {
   return texture2D(s, c + vec2(px.x / res.x - .5, .5 - px.y / res.y) * span).rgb;
+}
+/* 0 round, 1 square, 2 diamond, 3 plus */
+float far(vec2 d) {
+  d = abs(d);
+  if (shape < .5) return length(d);
+  if (shape < 1.5) return max(d.x, d.y) * 1.12;
+  if (shape < 2.5) return (d.x + d.y) * .8;
+  return max(max(d.x, d.y) * .9, min(d.x, d.y) * 2.6);
 }
 void main() {
   vec2 px = gl_FragCoord.xy;
@@ -22,12 +31,14 @@ void main() {
   for (int i = 0; i < 4; i++) clear = max(clear, pts[i].z * (1. - smoothstep(.3, 1., distance(mid, pts[i].xy) / reach)));
   clear *= swap;
   float light = dot(tone, vec3(.3, .59, .11));
-  float r = cell * (mix(.12, .5, pow(light, .55)) + clear * .6) * swap;
-  float dotv = 1. - smoothstep(r - 1., r + .6, distance(px, mid));
+  light = mix(light, 1. - light, ink);
+  float r = cell * (mix(.12, .5, pow(light, .55)) + clear * (shape > 2.5 ? 1.2 : .7)) * swap;
+  float dotv = 1. - smoothstep(r - 1., r + .6, far(px - mid));
   vec3 col = mix(tone * 1.15 + .02, real, smoothstep(.1, .8, clear));
   float shade = mix(.42, 1., smoothstep(0., .62, px.x / res.x));
-  shade *= mix(.16, .9, smoothstep(.12, .62, px.y / res.y)) * mix(1., .3, smoothstep(.84, .95, px.y / res.y));
-  gl_FragColor = vec4(mix(vec3(.035, .043, .055), col * mix(shade, 1., clear * .12), dotv), 1.);
+  shade *= mix(.16, .9, smoothstep(.12, .62, px.y / res.y)) * mix(1., mix(1., .3, smoothstep(.84, .95, px.y / res.y)), top);
+  shade *= mix(smoothstep(.02 + .14 * ink, .46 + .12 * ink, px.y / res.y) * mix(1., mix(.55, 1., smoothstep(.1, .55, px.x / res.x)), ink), 1., top);
+  gl_FragColor = vec4(mix(ground, col, dotv * mix(shade, 1., clear * .12 * top)), 1.);
 }`;
 
 const loadImage = (src) => new Promise((ok, no) => {
@@ -39,7 +50,9 @@ const loadImage = (src) => new Promise((ok, no) => {
 
 /* A photograph drawn as dots. Near the cursor the dots grow until the real picture shows.
    Changing `index` turns one picture into the next. Draws only when something moves. */
-export default function DotPicture({ photos, index }) {
+const STAGE = { ground: [0.035, 0.043, 0.055], shape: 0, ink: 0, top: 1 };
+
+export default function DotPicture({ photos, index = 0, style = STAGE }) {
   const ref = useRef(null);
   const api = useRef(null);
   const [plain, setPlain] = useState(false);
@@ -74,6 +87,10 @@ export default function DotPicture({ photos, index }) {
     const loc = { res: u('res'), spanA: u('spanA'), spanB: u('spanB'), midA: u('midA'), midB: u('midB'), mixv: u('mixv'), cell: u('cell'), reach: u('reach'), pts: u('pts') };
     gl.uniform1i(u('a'), 0);
     gl.uniform1i(u('b'), 1);
+    gl.uniform3fv(u('ground'), style.ground);
+    gl.uniform1f(u('shape'), style.shape);
+    gl.uniform1f(u('ink'), style.ink);
+    gl.uniform1f(u('top'), style.top);
 
     const pics = [];
     let dpr = 1;
@@ -100,7 +117,7 @@ export default function DotPicture({ photos, index }) {
     const frame = (i) => {
       const { w, h } = pics[i].ready;
       const wide = canvas.clientWidth > 800;
-      const k = Math.max(canvas.width / w, canvas.height / h) * (wide ? 1.3 : 1);
+      const k = Math.max(canvas.width / w, canvas.height / h) * (wide ? 1.3 : photos[i].phoneZoom || 1);
       const span = [canvas.width / (w * k), canvas.height / (h * k)];
       const spot = wide ? [0.7, 0.36] : [0.5, 0.28];
       const mid = span.map((v, n) => Math.min(Math.max(photos[i].focus[n] - (spot[n] - 0.5) * v, v / 2), 1 - v / 2));
@@ -198,7 +215,7 @@ export default function DotPicture({ photos, index }) {
       stage.removeEventListener('pointermove', move);
       stage.removeEventListener('pointerleave', leave);
     };
-  }, [photos]);
+  }, [photos, style]);
 
   useEffect(() => { api.current?.(index); }, [index]);
 

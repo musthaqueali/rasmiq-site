@@ -3,7 +3,9 @@ import { PRODUCTS } from '../data/site';
 import { getProject } from '../data/projects';
 import ContactForm from './ContactForm';
 import { Footer } from './Company';
+import DotPicture from './DotPicture';
 import Logo from './Logo';
+import { PHOTOS } from '../data/photos';
 
 /* Frame shared by the four product sites. Each one brings its own theme class. */
 export default function ProductSite({ id, links, action, children, contactTitle, contactText }) {
@@ -39,6 +41,24 @@ export default function ProductSite({ id, links, action, children, contactTitle,
       </section>
       <Footer />
     </div>
+  );
+}
+
+/* ground matches --hero in products.css. shape: 1 square, 0 round, 2 diamond, 3 plus.
+   ink 1 prints the dark parts of the photograph, 0 the light parts. */
+const HEROES = {
+  pos: { photos: [PHOTOS.shop], style: { ground: [1, 0.31, 0.122], shape: 1, ink: 1, top: 0 } },
+  dine: { photos: [PHOTOS.line], style: { ground: [0.086, 0.31, 0.169], shape: 0, ink: 0, top: 0 } },
+  stay: { photos: [PHOTOS.lakeside], style: { ground: [0.078, 0.129, 0.239], shape: 2, ink: 0, top: 0 } },
+  health: { photos: [PHOTOS.consult], style: { ground: [0.906, 0.898, 0.965], shape: 3, ink: 1, top: 0 } },
+};
+
+export function ProductHero({ id, children }) {
+  return (
+    <section className="phero">
+      <DotPicture {...HEROES[id]} />
+      <div className="wrap">{children}</div>
+    </section>
   );
 }
 

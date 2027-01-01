@@ -1,6 +1,6 @@
 import Photo from '../components/Photo';
 import { useState } from 'react';
-import ProductSite, { Features, Scenario } from '../components/ProductSite';
+import ProductSite, { ProductHero, Features, Scenario } from '../components/ProductSite';
 
 const STOPS = [
   ['Reception', 'Asha is registered and given token 14.', 'Registration', 100],
@@ -51,13 +51,11 @@ export default function Health() {
       contactTitle="Help shape RASMIQ Health."
       contactText="Health is in development. If you run a clinic or hospital, tell us which desk has the longest queue. We would like to start there."
     >
-      <section className="phero">
-        <div className="wrap">
-          <h1>One patient, one record, every department</h1>
-          <div className="phero-side"><p className="lead">RASMIQ Health connects reception, doctors, lab, pharmacy, wards and billing in clinics and hospitals. Coming soon.</p></div>
-          <Visit />
-        </div>
-      </section>
+      <ProductHero id="health">
+        <h1>One patient, one record, every department</h1>
+        <div className="phero-side"><p className="lead">RASMIQ Health connects reception, doctors, lab, pharmacy, wards and billing in clinics and hospitals. Coming soon.</p></div>
+        <Visit />
+      </ProductHero>
       <Photo name="hospital" className="photo-band" alt="A surgeon at work under a theatre light" />
       <Features
         title="What we are building"

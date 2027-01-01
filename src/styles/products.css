@@ -17,6 +17,7 @@
 .phero { background: var(--hero); color: var(--hero-fg); padding-block: clamp(36px, 5vw, 76px) clamp(56px, 7vw, 100px); }
 .phero .wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px) clamp(32px, 5vw, 80px); align-items: end; }
 .phero .lead { color: inherit; } .phero .wrap > :last-child { grid-column: 1 / -1; }
+.phero { position: relative; overflow: hidden; --pic: clamp(540px, 80svh, 800px); padding-top: 0; } .phero .stage-pic { height: var(--pic); bottom: auto; } .phero > .wrap { position: relative; grid-template-rows: calc(var(--pic) - 70px) auto; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .demo-note { font-size: 15px; grid-column: 1 / -1; opacity: .85; }
 

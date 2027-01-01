@@ -1,6 +1,6 @@
 import Photo from '../components/Photo';
 import { useState } from 'react';
-import ProductSite, { Features, Scenario } from '../components/ProductSite';
+import ProductSite, { ProductHero, Features, Scenario } from '../components/ProductSite';
 
 const ROOMS = [['101', 'Garden'], ['102', 'Garden'], ['201', 'Lake view'], ['202', 'Lake view'], ['203', 'Family'], ['301', 'Suite']];
 const DAYS = ['Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu'];
@@ -50,13 +50,11 @@ export default function Stay() {
       contactTitle="Tell us about your rooms."
       contactText="Stay is in development. What you tell us now, such as how you take bookings and who cleans the rooms, helps decide what comes first."
     >
-      <section className="phero">
-        <div className="wrap">
-          <h1>Know every room before the guest asks</h1>
-          <div className="phero-side"><p className="lead">RASMIQ Stay keeps bookings, housekeeping and guest bills together for hotels, lodges and homestays. Coming soon.</p></div>
-          <Calendar />
-        </div>
-      </section>
+      <ProductHero id="stay">
+        <h1>Know every room before the guest asks</h1>
+        <div className="phero-side"><p className="lead">RASMIQ Stay keeps bookings, housekeeping and guest bills together for hotels, lodges and homestays. Coming soon.</p></div>
+        <Calendar />
+      </ProductHero>
       <Photo name="hotel" className="photo-band" alt="A hotel reception desk in warm light" />
       <Features
         title="What we are building"

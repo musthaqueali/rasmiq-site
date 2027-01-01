@@ -51,7 +51,7 @@ export default function HoverDots() {
       }
     };
     const move = (e) => {
-      if (e.target.closest?.('.stage')) return; // the opening picture has its own dots
+      if (e.target.closest?.('.stage, .phero')) return; // these pictures have their own dots
       const last = trail[trail.length - 1];
       if (last && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 10) return;
       trail.push({ x: e.clientX, y: e.clientY, t: performance.now() });

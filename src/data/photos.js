@@ -8,8 +8,8 @@ export const PHOTOS = {
   hospital: { src: '/photos/hospital.webp', id: '1571772996211-2f02c9727629', focus: [0.47, 0.32] },
   ledger: { src: '/photos/ledger.webp', id: '1747246680560-b4a84a925603' },
   pass: { src: '/photos/pass.webp', id: '1640583342012-4622f31b650d' },
-  line: { src: '/photos/line.webp', id: '1721637713270-5470ea1d6389' },
-  lakeside: { src: '/photos/lakeside.webp', id: '1766483683187-28ccf8662268' },
-  consult: { src: '/photos/consult.webp', id: '1758691463000-08b98131daf3' },
+  line: { src: '/photos/line.webp', id: '1721637713270-5470ea1d6389', focus: [0.49, 0.55], phoneZoom: 1.4 },
+  lakeside: { src: '/photos/lakeside.webp', id: '1766483683187-28ccf8662268', focus: [0.42, 0.52] },
+  consult: { src: '/photos/consult.webp', id: '1758691463000-08b98131daf3', focus: [0.78, 0.27] },
   tailor: { src: '/photos/tailor.webp', id: '1780504863009-5fad6e8e91f8' },
 };

@@ -1,6 +1,6 @@
 import Photo from '../components/Photo';
 import { useState } from 'react';
-import ProductSite, { Features, Scenario } from '../components/ProductSite';
+import ProductSite, { ProductHero, Features, Scenario } from '../components/ProductSite';
 
 const STATES = ['Free', 'Seated', 'In the kitchen', 'Served', 'Bill asked'];
 const NEXT = ['Seat guests', 'Send order to kitchen', 'Mark as served', 'Ask for bill', 'Take payment'];
@@ -49,13 +49,11 @@ export default function Dine() {
       contactTitle="Be among the first restaurants on Dine."
       contactText="Dine is being finished now. Tell us about your restaurant and we will contact you when it is ready to try."
     >
-      <section className="phero">
-        <div className="wrap">
-          <h1>Keep the floor and the kitchen in step</h1>
-          <div className="phero-side"><p className="lead">RASMIQ Dine runs the floor, the kitchen and the cash counter of a restaurant, café, bakery or cloud kitchen. Coming soon.</p></div>
-          <Floor />
-        </div>
-      </section>
+      <ProductHero id="dine">
+        <h1>Keep the floor and the kitchen in step</h1>
+        <div className="phero-side"><p className="lead">RASMIQ Dine runs the floor, the kitchen and the cash counter of a restaurant, café, bakery or cloud kitchen. Coming soon.</p></div>
+        <Floor />
+      </ProductHero>
       <Photo name="pass" className="photo-band" alt="A cook at the stove with an order screen above the pass" />
       <Features
         title="What Dine covers"

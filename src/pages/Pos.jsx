@@ -1,6 +1,5 @@
-import Photo from '../components/Photo';
 import { useState } from 'react';
-import ProductSite, { Features, Scenario } from '../components/ProductSite';
+import ProductSite, { ProductHero, Features, Scenario } from '../components/ProductSite';
 import { POS_APP, POS_DOWNLOAD } from '../data/site';
 
 /* Prices include GST, the way a shop label does. */
@@ -67,17 +66,14 @@ export default function Pos() {
       contactTitle="See it with your own products."
       contactText="Ask for a demo and we will show you billing, stock and GST using items from your shop."
     >
-      <section className="phero">
-        <div className="wrap">
-          <h1>Make the bill. The rest is done.</h1>
-          <div className="phero-side">
-            <p className="lead">Stock, cash, GST and accounts update the moment you take payment. For clothing, footwear, gifts, general stores and wholesale.</p>
-            <p className="acts"><a className="btn btn-main" href={POS_APP}>Start 14-day free trial</a><a className="btn btn-line" href={POS_DOWNLOAD}>Download the app</a></p>
-          </div>
-          <Till />
+      <ProductHero id="pos">
+        <h1>Make the bill. The rest is done.</h1>
+        <div className="phero-side">
+          <p className="lead">Stock, cash, GST and accounts update the moment you take payment. For clothing, footwear, gifts, general stores and wholesale.</p>
+          <p className="acts"><a className="btn btn-main" href={POS_APP}>Start 14-day free trial</a><a className="btn btn-line" href={POS_DOWNLOAD}>Download the app</a></p>
         </div>
-      </section>
-      <Photo name="shop" className="photo-band" alt="A textile stall packed with folded and hanging cloth" />
+        <Till />
+      </ProductHero>
       <section className="shots">
         <div className="wrap">
           {[['billing', 'Counter billing'], ['products', 'Products with photos and prices'], ['reports', 'Reports'], ['online', 'Website orders beside shop sales']].map(([f, c]) => (
