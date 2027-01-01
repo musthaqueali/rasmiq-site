@@ -1,10 +1,26 @@
+import { ask } from './ask.js';
+
 /* Receives an enquiry from rasmiq.com, asks Cloudflare whether the visitor's check
-   is genuine, and only then emails it. Runs as a Cloudflare Worker.
+   is genuine, and only then emails it. Questions to RASMIQ AI arrive at /ask and go to ask.js.
+   Runs as a Cloudflare Worker.
    Secrets (set in Cloudflare, never in this repository): TURNSTILE_SECRET_KEY, RESEND_API_KEY, MAIL_TO.
    MAIL_TO must be the address of the Resend account until rasmiq.com is verified there. */
 const VERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const LIMITS = { name: 100, company: 150, contact: 150, about: 80, message: 5000 };
 const REQUIRED = ['name', 'contact', 'about', 'message'];
+
+/* True when Cloudflare confirms this pass came from a visitor on our own site. */
+async function verify(token, request, env) {
+  if (typeof token !== 'string' || !token || token.length > 2048) return false;
+  const checked = await fetch(VERIFY, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ secret: env.TURNSTILE_SECRET_KEY, response: token, remoteip: request.headers.get('CF-Connecting-IP') || undefined }),
+  }).then((r) => r.json());
+  if (checked.success && checked.hostname === env.SITE_HOST) return true;
+  console.log('check refused', checked['error-codes'], checked.hostname);
+  return false;
+}
 
 const line = (s) => s.replace(/[\r\n\t]+/g, ' ').trim();
 
@@ -17,7 +33,7 @@ export default {
       'Access-Control-Allow-Origin': env.SITE_ORIGIN,
       Vary: 'Origin',
     };
-    const reply = (status, error) => new Response(JSON.stringify(error ? { ok: false, error } : { ok: true }), { status, headers });
+    const reply = (status, error, more) => new Response(JSON.stringify({ ...(error ? { ok: false, error } : { ok: true }), ...more }), { status, headers });
 
     if (!allowed) return reply(403, 'origin');
     if (request.method === 'OPTIONS') {
@@ -33,25 +49,23 @@ export default {
     } catch {
       return reply(400, 'format');
     }
+    if (new URL(request.url).pathname === '/ask') {
+      try {
+        return await ask(body || {}, request, env, reply, (token) => verify(token, request, env));
+      } catch (e) {
+        console.log('ask failed', e.message);
+        return reply(502, 'model');
+      }
+    }
+
     const form = {};
     for (const [key, max] of Object.entries(LIMITS)) {
       const value = typeof body?.[key] === 'string' ? body[key].trim() : '';
       if (value.length > max || (!value && REQUIRED.includes(key))) return reply(400, key);
       form[key] = key === 'message' ? value : line(value);
     }
-    const token = body.token;
-    if (typeof token !== 'string' || !token || token.length > 2048) return reply(403, 'check');
-
     try {
-      const checked = await fetch(VERIFY, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ secret: env.TURNSTILE_SECRET_KEY, response: token, remoteip: request.headers.get('CF-Connecting-IP') || undefined }),
-      }).then((r) => r.json());
-      if (!checked.success || checked.hostname !== env.SITE_HOST) {
-        console.log('check refused', checked['error-codes'], checked.hostname);
-        return reply(403, 'check');
-      }
+      if (!(await verify(body.token, request, env))) return reply(403, 'check');
 
       const isEmail = /^[^\s@<>,]+@[^\s@<>,]+\.[^\s@<>,]+$/.test(form.contact);
       const sent = await fetch('https://api.resend.com/emails', {

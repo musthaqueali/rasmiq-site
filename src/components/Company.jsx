@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { CONTACT, PRODUCTS } from '../data/site';
 import Logo from './Logo';
+import Wordmark from './Wordmark';
 
 export function Status({ live }) {
   return <span className={`status ${live ? 'live' : ''}`}>{live ? 'Available now' : 'Coming soon'}</span>;
@@ -53,6 +54,7 @@ function Header() {
             </div>
           </details>
           <NavLink to="/works">Work</NavLink>
+          <NavLink to="/ai">AI</NavLink>
           <NavLink to="/services">Services</NavLink>
           <NavLink to="/about">About</NavLink>
           <Link to="/contact" className="btn btn-main">Contact us</Link>
@@ -77,6 +79,7 @@ export function Footer() {
         <nav aria-label="Company">
           <h2>Company</h2>
           <Link to="/works">Work</Link>
+          <Link to="/ai">AI examples</Link>
           <Link to="/services">Services</Link>
           <Link to="/about">About</Link>
           <Link to="/contact">Contact</Link>
@@ -85,11 +88,20 @@ export function Footer() {
           <h2>Contact</h2>
           <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
           <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-          <a href={CONTACT.linkedin}>LinkedIn</a>
-          <a href={CONTACT.instagram}>Instagram</a>
         </div>
       </div>
-      <p className="wrap foot-end">© {new Date().getFullYear()} RASMIQ</p>
+      <div className="wrap foot-end">
+        <span>© {new Date().getFullYear()} RASMIQ</span>
+        <div className="social">
+          <a href={CONTACT.linkedin} aria-label="RASMIQ on LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM2.9 9.9h4.2V21H2.9V9.9Zm6.7 0h4v1.6c.6-1 1.9-1.9 3.8-1.9 3.3 0 4.6 2 4.6 5.3V21h-4.2v-5.5c0-1.5-.4-2.5-1.8-2.5-1.6 0-2.2 1.2-2.2 2.7V21H9.6V9.9Z" /></svg>
+          </a>
+          <a href={CONTACT.instagram} aria-label="RASMIQ on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9"><rect x="3" y="3" width="18" height="18" rx="5.2" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none" /></svg>
+          </a>
+        </div>
+      </div>
+      <Wordmark />
     </footer>
   );
 }

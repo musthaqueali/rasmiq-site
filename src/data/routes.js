@@ -1,3 +1,4 @@
+import { AI_EXAMPLES } from './ai.js';
 import { PROJECTS } from './projects.js';
 
 /* Title and description for every page. Also read by scripts/pages.mjs at build time. */
@@ -11,5 +12,7 @@ export const ROUTES = {
   '/services': ['Services | RASMIQ', 'AI and automation, company websites, online stores, apps, internal systems, brand design and monthly care.'],
   '/about': ['About | RASMIQ', 'RASMIQ makes business software and delivers digital projects for clients in India and abroad.'],
   '/contact': ['Contact | RASMIQ', 'Call, WhatsApp or email RASMIQ. We reply within 24 hours.'],
+  '/ai': ['AI for shops, restaurants, hotels, clinics and online stores | RASMIQ', 'Eight worked examples of AI in daily business: reorder lists, prep plans, guest messages, appointments, Shopify routines, carts, returns and listings.'],
+  ...Object.fromEntries(AI_EXAMPLES.map((e) => [`/ai/${e.slug}`, [`${e.title} | RASMIQ`, e.short]])),
   ...Object.fromEntries(PROJECTS.map((p) => [`/projects/${p.slug}`, [`${p.title} | RASMIQ work`, p.short]])),
 };

@@ -1,6 +1,7 @@
 import { Link, NavLink } from 'react-router-dom';
 import { PRODUCTS } from '../data/site';
 import { getProject } from '../data/projects';
+import { exampleFor } from '../data/ai';
 import ContactForm from './ContactForm';
 import { Footer } from './Company';
 import DotPicture from './DotPicture';
@@ -10,6 +11,7 @@ import { PHOTOS } from '../data/photos';
 /* Frame shared by the four product sites. Each one brings its own theme class. */
 export default function ProductSite({ id, links, action, children, contactTitle, contactText }) {
   const product = PRODUCTS.find((p) => p.id === id);
+  const ai = exampleFor(id);
   return (
     <div className={`product ${id}`}>
       <div className="switch">
@@ -29,7 +31,15 @@ export default function ProductSite({ id, links, action, children, contactTitle,
           <a className="btn btn-main" href={action[0]}>{action[1]}</a>
         </div>
       </header>
-      <main id="main">{children}</main>
+      <main id="main">
+        {children}
+        <section className="pai">
+          <div className="wrap split">
+            <div><h2>{ai.title}</h2></div>
+            <div><p className="lead">{ai.short}</p><p className="acts"><Link className="btn btn-main" to={`/ai/${ai.slug}`}>See how AI helps</Link></p></div>
+          </div>
+        </section>
+      </main>
       <section className="pcontact" id="talk">
         <div className="wrap split">
           <div>

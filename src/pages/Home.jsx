@@ -5,6 +5,8 @@ import Stage from '../components/Stage';
 import { PHOTOS } from '../data/photos';
 import ContactForm from '../components/ContactForm';
 import { Status } from '../components/Company';
+import { AiCards } from './Ai';
+import { AI_EXAMPLES } from '../data/ai';
 import { MAP_COLUMNS, PROJECTS } from '../data/projects';
 import { CONTACT, POS_APP, PRODUCTS, SERVICES } from '../data/site';
 
@@ -119,6 +121,11 @@ export default function Home() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="wrap band" aria-labelledby="ai-h">
+        <div className="section-head"><h2 id="ai-h">What AI could do in your business</h2><div><p className="lead">Worked examples with a sum you can do yourself. They show what we can build, not client results.</p><p className="acts"><Link className="btn btn-line" to="/ai">See all eight</Link></p></div></div>
+        <AiCards list={['shop-reorder-list', 'shopify-daily-routine', 'restaurant-prep-plan', 'cash-on-delivery-returns'].map((s) => AI_EXAMPLES.find((e) => e.slug === s))} />
       </section>
 
       <section className="wrap band" aria-labelledby="services-h">

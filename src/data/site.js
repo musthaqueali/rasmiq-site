@@ -18,6 +18,9 @@ export const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || '';
    Without it the form opens WhatsApp or email on the visitor's device instead. */
 export const ENQUIRY_URL = import.meta.env.VITE_ENQUIRY_URL || '';
 
+/* RASMIQ AI. Repository variable ASSISTANT = on, once the Worker has its GEMINI_API_KEY. */
+export const ASSISTANT = Boolean(import.meta.env.VITE_ASSISTANT === 'on' && ENQUIRY_URL && TURNSTILE_SITE_KEY);
+
 export const PRODUCTS = [
   { id: 'pos', name: 'POS', place: 'Shop', live: true, line: 'Billing, stock, GST and accounts for retail and wholesale.' },
   { id: 'dine', name: 'Dine', place: 'Restaurant', live: false, line: 'Tables, kitchen tickets and bills for restaurants, cafés and bakeries.' },

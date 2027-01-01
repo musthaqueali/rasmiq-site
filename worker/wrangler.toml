@@ -6,7 +6,20 @@ workers_dev = true
 [vars]
 SITE_ORIGIN = "https://rasmiq.com"
 SITE_HOST = "rasmiq.com"
+POS_ORIGIN = "https://pos.rasmiq.com"
+ASK_MODEL = "gemini-3.5-flash-lite"
 MAIL_FROM = "RASMIQ website <onboarding@resend.dev>"
 
 [observability]
 enabled = true
+
+# Questions to RASMIQ AI: each visitor, then everyone together, per minute
+[[ratelimits]]
+name = "ASK_VISITOR"
+namespace_id = "7101"
+simple = { limit = 8, period = 60 }
+
+[[ratelimits]]
+name = "ASK_ALL"
+namespace_id = "7102"
+simple = { limit = 60, period = 60 }

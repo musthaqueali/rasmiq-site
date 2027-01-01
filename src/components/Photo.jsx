@@ -17,7 +17,7 @@ export default function Photo({ name, alt = '', className = '' }) {
   }, []);
   return (
     <figure ref={box} className={`photo ${seen ? 'seen' : ''} ${className}`}>
-      <img src={PHOTOS[name].src} alt={alt} loading="lazy" />
+      <img src={PHOTOS[name].src} alt={alt} loading="lazy" style={{ objectPosition: PHOTOS[name].at }} />
       <span className="veil" aria-hidden="true" />
     </figure>
   );

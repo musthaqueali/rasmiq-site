@@ -11,5 +11,10 @@ export const PHOTOS = {
   line: { src: '/photos/line.webp', id: '1721637713270-5470ea1d6389', focus: [0.49, 0.55], phoneZoom: 1.4 },
   lakeside: { src: '/photos/lakeside.webp', id: '1766483683187-28ccf8662268', focus: [0.42, 0.52] },
   consult: { src: '/photos/consult.webp', id: '1758691463000-08b98131daf3', focus: [0.78, 0.27] },
+  /* Stills from Pexels films, free to use. Original: https://www.pexels.com/video/<id>/ */
+  'parcel-clothes': { src: '/photos/parcel-clothes.webp', id: '7288141', at: '50% 20%' },
+  'parcel-check': { src: '/photos/parcel-check.webp', id: '7855139', at: '50% 85%' },
+  'parcel-wrap': { src: '/photos/parcel-wrap.webp', id: '7855152' },
+  'parcel-desk': { src: '/photos/parcel-desk.webp', id: '7287308', at: '50% 15%' },
   tailor: { src: '/photos/tailor.webp', id: '1780504863009-5fad6e8e91f8' },
 };

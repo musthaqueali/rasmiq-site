@@ -9,6 +9,9 @@ import Dine from './pages/Dine';
 import Stay from './pages/Stay';
 import Health from './pages/Health';
 import HoverDots from './components/HoverDots';
+import Ask from './components/Ask';
+import { Ai, AiExample } from './pages/Ai';
+import { ASSISTANT } from './data/site';
 import { ROUTES } from './data/routes';
 
 function PageChange() {
@@ -39,6 +42,8 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/works" element={<Work />} />
           <Route path="/projects/:slug" element={<Project />} />
+          <Route path="/ai" element={<Ai />} />
+          <Route path="/ai/:slug" element={<AiExample />} />
           <Route path="/services" element={<Services />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
@@ -56,6 +61,7 @@ export default function App() {
         <Route path="/career" element={go('/about#careers')} />
         <Route path="*" element={go('/')} />
       </Routes>
+      {ASSISTANT && <Ask />}
     </>
   );
 }

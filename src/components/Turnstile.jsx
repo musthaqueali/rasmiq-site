@@ -18,7 +18,7 @@ const load = () =>
   }));
 
 /* Cloudflare Turnstile. onToken gets a token on success, '' when it expires or fails. */
-export default function Turnstile({ onToken, onError, theme = 'dark', round = 0 }) {
+export default function Turnstile({ onToken, onError, theme = 'dark', round = 0, appearance = 'always' }) {
   const box = useRef(null);
   useEffect(() => {
     let id;
@@ -29,6 +29,7 @@ export default function Turnstile({ onToken, onError, theme = 'dark', round = 0 
         id = ts.render(box.current, {
           sitekey: TURNSTILE_SITE_KEY,
           theme,
+          appearance,
           callback: onToken,
           'expired-callback': () => onToken(''),
           'error-callback': () => {
@@ -42,6 +43,6 @@ export default function Turnstile({ onToken, onError, theme = 'dark', round = 0 
       gone = true;
       if (id !== undefined) window.turnstile?.remove(id);
     };
-  }, [onToken, onError, theme, round]); // a new round gives a fresh check, because each pass works once
+  }, [onToken, onError, theme, round, appearance]); // a new round gives a fresh check, because each pass works once
   return <div className="turnstile" ref={box} />;
 }
