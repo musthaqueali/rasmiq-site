@@ -1,3 +1,4 @@
+import Photo from '../components/Photo';
 import { useState } from 'react';
 import ProductSite, { Features, Scenario } from '../components/ProductSite';
 
@@ -57,6 +58,7 @@ export default function Health() {
           <Visit />
         </div>
       </section>
+      <Photo name="hospital" className="photo-band" alt="A surgeon at work under a theatre light" />
       <Features
         title="What we are building"
         text="Seven workspaces that share the same patient record."

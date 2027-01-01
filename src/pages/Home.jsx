@@ -1,9 +1,14 @@
 import { Link } from 'react-router-dom';
 import DayBoard from '../components/DayBoard';
+import Photo from '../components/Photo';
+import Stage from '../components/Stage';
+import { PHOTOS } from '../data/photos';
 import ContactForm from '../components/ContactForm';
 import { Status } from '../components/Company';
 import { MAP_COLUMNS, PROJECTS } from '../data/projects';
-import { CONTACT, PRODUCTS, SERVICES } from '../data/site';
+import { CONTACT, POS_APP, PRODUCTS, SERVICES } from '../data/site';
+
+const DOOR_PHOTO = { pos: 'shop', dine: 'line', stay: 'lakeside', health: 'consult' };
 
 export function WorkMap() {
   return (
@@ -30,15 +35,24 @@ export default function Home() {
   const [first, ...rest] = PROJECTS;
   return (
     <>
-      <section className="hero">
-        <div className="wrap hero-in">
-          <h1>Software for businesses that open every day.</h1>
-          <p className="lead">RASMIQ makes the system behind the counter, the kitchen, the front desk and the ward. We also build websites, stores and apps for companies.</p>
+      <Stage />
+
+      <section className="why" aria-labelledby="why-h">
+        <div className="wrap why-top">
+          <h2 id="why-h">Good businesses still run on a notebook and one person’s memory.</h2>
+          <Photo name="ledger" alt="An older man at his shop table, writing in a notebook" />
         </div>
-        <div className="wrap"><DayBoard /></div>
+        <div className="wrap why-list">
+          <p className="lead">We move that knowledge into software the whole team can use. Then AI takes the slow parts.</p>
+          <ol>
+            <li><h3>Ask, and get the answer</h3><p>RASMIQ POS has Ask AI in its menu. The owner types a question about the business instead of searching through reports.</p></li>
+            <li><h3>Hand over repeated work</h3><p>Order messages, payment reminders, invoices and data entry run on their own. Your team steps in only when a person is needed.</p></li>
+            <li><h3>Put old records in order</h3><p>Loose photos, price lists and spreadsheets become one clean catalogue that your shop, website and app can share.</p></li>
+          </ol>
+        </div>
       </section>
 
-      <section className="doors" aria-labelledby="products-h">
+      <section className="doors" id="products" aria-labelledby="products-h">
         <div className="wrap section-head">
           <h2 id="products-h">Four products, each built for one kind of business</h2>
           <p className="lead">A shop never sees kitchen screens, and a hospital never sees discount coupons. Every product has its own site.</p>
@@ -46,12 +60,30 @@ export default function Home() {
         <div className="door-row">
           {PRODUCTS.map((p) => (
             <Link to={`/${p.id}`} key={p.id} className={`door door-${p.id}`}>
+              <img src={PHOTOS[DOOR_PHOTO[p.id]].src} alt="" loading="lazy" />
+              <span className="veil" aria-hidden="true" />
               <Status live={p.live} />
               <span className="door-name">{p.name}</span>
               <span className="door-line">{p.line}</span>
               <span className="door-go">Visit RASMIQ {p.name}</span>
             </Link>
           ))}
+        </div>
+      </section>
+
+      <section className="wrap band" aria-labelledby="day-h">
+        <h2 id="day-h" className="day-title">One ordinary day, four businesses</h2>
+        <DayBoard />
+      </section>
+
+      <section className="ready" aria-labelledby="ready-h">
+        <div className="wrap ready-in">
+          <div>
+            <h2 id="ready-h">RASMIQ POS is ready for your counter today.</h2>
+            <p>Billing, stock, GST and accounts in one place. It keeps working when the internet does not.</p>
+            <p className="acts"><a className="btn btn-main" href={POS_APP}>Start 14-day free trial</a><Link className="btn btn-line" to="/pos">See how it works</Link></p>
+          </div>
+          <img src="/assets/pos-billing.webp" alt="The RASMIQ POS billing screen" loading="lazy" />
         </div>
       </section>
 

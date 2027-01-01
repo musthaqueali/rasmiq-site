@@ -9,12 +9,19 @@ export function Status({ live }) {
 
 function Header() {
   const [open, setOpen] = useState(false);
+  const [top, setTop] = useState(true);
   const menu = useRef(null);
   const { pathname } = useLocation();
   useEffect(() => {
     setOpen(false);
     if (menu.current) menu.current.open = false;
   }, [pathname]);
+  useEffect(() => {
+    const check = () => setTop(window.scrollY < 40);
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    return () => window.removeEventListener('scroll', check);
+  }, []);
   useEffect(() => {
     const close = (e) => {
       if (menu.current?.open && (e.key === 'Escape' || (e.type === 'click' && !menu.current.contains(e.target)))) menu.current.open = false;
@@ -28,7 +35,7 @@ function Header() {
   }, []);
 
   return (
-    <header className="head">
+    <header className={`head ${pathname === '/' && top && !open ? 'head-over' : ''}`}>
       <div className="wrap head-in">
         <Link to="/" aria-label="RASMIQ home"><Logo /></Link>
         <button className="head-menu" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>

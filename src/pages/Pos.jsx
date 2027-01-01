@@ -1,3 +1,4 @@
+import Photo from '../components/Photo';
 import { useState } from 'react';
 import ProductSite, { Features, Scenario } from '../components/ProductSite';
 import { POS_APP, POS_DOWNLOAD } from '../data/site';
@@ -53,8 +54,8 @@ const GROUPS = [
 const PLANS = [
   ['Starter', '₹7,999', 'a year', '1 counter', 'Billing, returns, barcode labels, stock and GST reports.'],
   ['Pro', '₹14,999', 'a year', 'Up to 2 counters', 'Everything in Starter, with full accounts, Tally export, offers, loyalty, commission and the QR catalogue.'],
-  ['Business', '₹27,999', 'a year', 'Up to 5 counters', 'Everything in Pro, with live sales across outlets and detailed sales and stock analysis.'],
-  ['Complete setup', '₹65,000', 'once', 'Up to 5 counters', 'The Business plan installed for you: printers, scanners, product import and staff training. Then ₹1,500 a month or ₹15,000 a year.'],
+  ['Business AI', '₹27,999', 'a year', 'Up to 5 counters', 'Everything in Pro, with Ask AI, live sales across outlets and detailed sales and stock analysis.'],
+  ['Complete setup', '₹65,000', 'once', 'Up to 5 counters', 'The Business AI plan installed for you: printers, scanners, product import and staff training. Then ₹1,500 a month or ₹15,000 a year.'],
 ];
 
 export default function Pos() {
@@ -76,6 +77,7 @@ export default function Pos() {
           <Till />
         </div>
       </section>
+      <Photo name="shop" className="photo-band" alt="A textile stall packed with folded and hanging cloth" />
       <section className="shots">
         <div className="wrap">
           {[['billing', 'Counter billing'], ['products', 'Products with photos and prices'], ['reports', 'Reports'], ['online', 'Website orders beside shop sales']].map(([f, c]) => (

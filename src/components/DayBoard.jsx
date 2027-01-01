@@ -40,7 +40,7 @@ export default function DayBoard() {
     <div className="day" style={{ '--t': t / 1440 }}>
       <div className="day-top">
         <output className="day-clock" htmlFor="day-range">{clock(t)}</output>
-        <p>One ordinary day in four businesses. Drag the line to any hour.</p>
+        <p>Drag the line to any hour and see what each one is doing.</p>
       </div>
 
       <div className="day-grid">

@@ -1,3 +1,4 @@
+import Photo from '../components/Photo';
 import { useState } from 'react';
 import ProductSite, { Features, Scenario } from '../components/ProductSite';
 
@@ -55,6 +56,7 @@ export default function Dine() {
           <Floor />
         </div>
       </section>
+      <Photo name="pass" className="photo-band" alt="A cook at the stove with an order screen above the pass" />
       <Features
         title="What Dine covers"
         text="Dine works offline, like POS, and prints on the same thermal printers."

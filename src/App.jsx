@@ -8,6 +8,7 @@ import Pos from './pages/Pos';
 import Dine from './pages/Dine';
 import Stay from './pages/Stay';
 import Health from './pages/Health';
+import HoverDots from './components/HoverDots';
 import { ROUTES } from './data/routes';
 
 function PageChange() {
@@ -32,6 +33,7 @@ export default function App() {
     <>
       <a className="skip" href="#main">Skip to content</a>
       <PageChange />
+      <HoverDots />
       <Routes>
         <Route element={<Company />}>
           <Route path="/" element={<Home />} />

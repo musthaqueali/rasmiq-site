@@ -1,3 +1,4 @@
+import Photo from '../components/Photo';
 import { useState } from 'react';
 import ProductSite, { Features, Scenario } from '../components/ProductSite';
 
@@ -56,6 +57,7 @@ export default function Stay() {
           <Calendar />
         </div>
       </section>
+      <Photo name="hotel" className="photo-band" alt="A hotel reception desk in warm light" />
       <Features
         title="What we are building"
         text="Stay is at an early stage. This is the plan for the first release."
