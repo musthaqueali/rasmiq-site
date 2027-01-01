@@ -1,0 +1,15 @@
+import { PROJECTS } from './projects.js';
+
+/* Title and description for every page. Also read by scripts/pages.mjs at build time. */
+export const ROUTES = {
+  '/': ['RASMIQ | Business software for shops, restaurants, hotels and hospitals', 'RASMIQ builds billing and operations software for shops, restaurants, hotels and hospitals, and designs websites, online stores, apps and internal systems.'],
+  '/pos': ['RASMIQ POS | Billing, stock, GST and accounts for shops', 'Shop billing software for Indian retail and wholesale. Works offline, in English and Malayalam. 14-day free trial.'],
+  '/dine': ['RASMIQ Dine | Restaurant tables, kitchen and billing', 'Coming soon: tables, kitchen tickets, recipes and bills for restaurants, cafés, bakeries and cloud kitchens.'],
+  '/stay': ['RASMIQ Stay | Rooms, housekeeping and guest bills', 'Coming soon: room calendar, check-in, housekeeping and guest billing for hotels, lodges and homestays.'],
+  '/health': ['RASMIQ Health | Clinic and hospital management', 'Coming soon: patients, appointments, wards, lab, pharmacy and invoices for clinics and hospitals.'],
+  '/works': ['Work | RASMIQ', 'Case studies from RASMIQ in retail, food, export, distribution and software.'],
+  '/services': ['Services | RASMIQ', 'Company websites, online stores, apps, internal systems, brand design and monthly care.'],
+  '/about': ['About | RASMIQ', 'RASMIQ makes business software and delivers digital projects for clients in India and abroad.'],
+  '/contact': ['Contact | RASMIQ', 'Call, WhatsApp or email RASMIQ. We reply within 24 hours.'],
+  ...Object.fromEntries(PROJECTS.map((p) => [`/projects/${p.slug}`, [`${p.title} | RASMIQ work`, p.short]])),
+};

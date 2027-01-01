@@ -1,60 +1,59 @@
 import { useEffect } from 'react';
-import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
-import { MotionConfig } from 'framer-motion';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import FloatingTrigger from './components/FloatingTrigger';
-import { CustomCursor } from './components/GremlinMarks';
-import { ScrollProgress } from './components/Motion';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import Company from './components/Company';
 import Home from './pages/Home';
+import { Work, Project } from './pages/Work';
+import { About, Contact, Services } from './pages/CompanyPages';
 import Pos from './pages/Pos';
-import ServicesHub from './pages/ServicesHub';
-import ServiceDetail from './pages/ServiceDetail';
-import Work from './pages/Work';
-import ProjectDetail from './pages/ProjectDetail';
-import Industries from './pages/Industries';
-import About from './pages/About';
-import Blog from './pages/Blog';
-import Career from './pages/Career';
-import Contact from './pages/Contact';
+import Dine from './pages/Dine';
+import Stay from './pages/Stay';
+import Health from './pages/Health';
+import { ROUTES } from './data/routes';
 
-function ScrollTop() {
-  const { pathname } = useLocation();
+function PageChange() {
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [pathname]);
+    const page = ROUTES[pathname.replace(/\/$/, '') || '/'];
+    if (page) {
+      document.title = page[0];
+      document.querySelector('meta[name="description"]')?.setAttribute('content', page[1]);
+    }
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname, hash]);
   return null;
 }
 
+const go = (to) => <Navigate to={to} replace />;
+
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-paper text-ink relative">
-        <ScrollProgress />
-        <CustomCursor />
-        <ScrollTop />
-        <Navbar />
-        <main className="flex-1">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/pos" element={<Pos />} />
-            <Route path="/services" element={<ServicesHub />} />
-            <Route path="/services/:slug" element={<ServiceDetail />} />
-            <Route path="/works" element={<Work />} />
-            <Route path="/work" element={<Navigate to="/works" replace />} />
-            <Route path="/projects/:slug" element={<ProjectDetail />} />
-            <Route path="/work/:slug" element={<ProjectDetail />} />
-            <Route path="/industries" element={<Industries />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/career" element={<Career />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </main>
-        <Footer />
-        <FloatingTrigger />
-      </div>
-    </MotionConfig>
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <PageChange />
+      <Routes>
+        <Route element={<Company />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/works" element={<Work />} />
+          <Route path="/projects/:slug" element={<Project />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+        </Route>
+        <Route path="/pos" element={<Pos />} />
+        <Route path="/dine" element={<Dine />} />
+        <Route path="/stay" element={<Stay />} />
+        <Route path="/health" element={<Health />} />
+        {/* Addresses from the previous site */}
+        <Route path="/services/:slug" element={go('/services')} />
+        <Route path="/work" element={go('/works')} />
+        <Route path="/work/:slug" element={go('/works')} />
+        <Route path="/industries" element={go('/works')} />
+        <Route path="/blog" element={go('/works')} />
+        <Route path="/career" element={go('/about#careers')} />
+        <Route path="*" element={go('/')} />
+      </Routes>
+    </>
   );
 }

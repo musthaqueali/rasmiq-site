@@ -32,9 +32,8 @@ jobs:
 
       - name: Build
         run: npm run build
-
-      - name: Add SPA fallback for client routes
-        run: cp dist/index.html dist/404.html
+        env:
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

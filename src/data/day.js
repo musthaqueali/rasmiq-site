@@ -1,0 +1,40 @@
+/* One ordinary day in four businesses. [start hour, end hour, label, what is happening] */
+export const DAY = {
+  pos: [
+    [0, 9.5, 'Closed', 'The shop is shut. Yesterday’s accounts are already done.'],
+    [9.5, 10.5, 'Open', 'The cashier counts the opening cash and opens the counter.'],
+    [10.5, 13, 'Billing', 'Items are scanned, paid by UPI and taken off stock in one step.'],
+    [13, 15, 'Stock in', 'A supplier delivery arrives. Labels are printed before it reaches the shelf.'],
+    [15, 20.5, 'Evening rush', 'Two counters bill at once. One customer’s bill is held while she picks a size.'],
+    [20.5, 21.5, 'Cash', 'The drawer is counted. The owner sees the day’s total on a phone.'],
+    [21.5, 24, 'Closed', 'The shop is shut. GST figures for the day are ready for the accountant.'],
+  ],
+  dine: [
+    [0, 6, 'Closed', 'The kitchen is dark. Tomorrow’s prep list is set.'],
+    [6, 7.5, 'Prep', 'Vegetables are weighed in and the day’s menu is set.'],
+    [7.5, 11, 'Breakfast', 'Waiters send orders from the table. Each station sees only its own dishes.'],
+    [11, 12.5, 'Prep', 'The lunch menu goes live. One dish is marked sold out before anyone orders it.'],
+    [12.5, 15.5, 'Lunch', 'Table 6 asks to split the bill three ways. It takes one tap.'],
+    [15.5, 19, 'Tea and snacks', 'Parcel orders and tables share the same kitchen screen.'],
+    [19, 23, 'Dinner', 'Starters go out first. The main course waits until the table is ready.'],
+    [23, 24, 'Close', 'Sales, wastage and tips are settled before the lights go off.'],
+  ],
+  stay: [
+    [0, 6, 'Night desk', 'A late guest checks in against a booking made this morning.'],
+    [6, 10, 'Breakfast', 'Room-service tea is added to the bill for room 204.'],
+    [10, 12, 'Check-out', 'Six guests leave. Each bill is ready before they reach the desk.'],
+    [12, 14, 'Cleaning', 'Rooms turn from “to clean” to “ready” as staff finish them.'],
+    [14, 18, 'Check-in', 'The desk gives out only rooms that are marked ready.'],
+    [18, 22, 'Evening', 'A family extends by a night. The room calendar moves the next booking.'],
+    [22, 24, 'Night desk', 'The day is closed and tomorrow’s arrivals are listed.'],
+  ],
+  health: [
+    [0, 7, 'Night ward', 'The ward list shows who is in which bed and what is due next.'],
+    [7, 9, 'Lab', 'Morning samples are collected and matched to each patient.'],
+    [9, 13, 'Outpatients', 'Patients are called by token. The doctor sees past visits first.'],
+    [13, 15, 'Pharmacy', 'Prescriptions arrive at the pharmacy before the patient does.'],
+    [15, 17, 'Discharge', 'Room, lab and medicine charges are already on one invoice.'],
+    [17, 20, 'Evening clinic', 'Evening appointments begin. Follow-up visits are booked at the desk.'],
+    [20, 24, 'Night ward', 'The night nurse takes over with the same list the day nurse used.'],
+  ],
+};
