@@ -31,7 +31,7 @@
 .day-grid { position: relative; }
 .day-lanes { position: relative; display: grid; gap: 4px; }
 .lane { display: flex; height: clamp(38px, 4.3vw, 58px); }
-.lane span { flex: none; border-right: 2px solid #fff; background: color-mix(in srgb, var(--c) 17%, #fff); display: flex; align-items: center; padding-inline: 8px 4px; overflow: hidden; transition: background-color .2s, color .2s; }
+.lane span { flex: none; border-right: 2px solid #fff; background: color-mix(in srgb, var(--c) 17%, #fff); display: flex; align-items: center; padding-inline: 8px 4px; overflow: hidden; }
 .lane em { font-style: normal; font-size: 14px; font-weight: 500; white-space: nowrap; }
 .lane .shut { background: #eceff1; color: #66717b; }
 .lane .on { background: var(--c); color: #fff; }
