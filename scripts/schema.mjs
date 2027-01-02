@@ -1,5 +1,5 @@
 /* Facts about the company and each page in the form search engines read (schema.org JSON-LD). */
-import { GUIDES, POS_FAQ } from '../src/data/guides.js';
+import { GUIDES, HOME_FAQ, POS_FAQ } from '../src/data/guides.js';
 
 export const SITE = 'https://rasmiq.com';
 const ORG = `${SITE}/#company`;
@@ -9,7 +9,7 @@ export function schema(path, [title, text], { CONTACT, SERVICES }) {
   const guide = GUIDES.find((g) => g.path === path);
   const graph = [
     {
-      '@type': ['Organization', 'ProfessionalService'], '@id': ORG, name: 'RASMIQ', url: `${SITE}/`,
+      '@type': ['Organization', 'ProfessionalService'], '@id': ORG, name: 'RASMIQ', alternateName: 'Rasmiq', url: `${SITE}/`,
       logo: `${SITE}/icon-512.png`, image: `${SITE}/share.png`,
       description: 'Software company in Vazhakkad, Malappuram, Kerala. Makes RASMIQ POS billing software and builds websites, online stores, apps and AI automation.',
       telephone: CONTACT.phone.replace(/ /g, ''), email: CONTACT.email,
@@ -25,7 +25,7 @@ export function schema(path, [title, text], { CONTACT, SERVICES }) {
       sameAs: [CONTACT.linkedin, CONTACT.instagram],
       makesOffer: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text, url: `${SITE}/services#${s.id}` } })),
     },
-    { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'RASMIQ', publisher: { '@id': ORG } },
+    { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'RASMIQ', alternateName: ['Rasmiq', 'rasmiq.com'], publisher: { '@id': ORG } },
     { '@type': 'WebPage', '@id': `${SITE}${path}#page`, url: SITE + path, name: title, description: text, inLanguage: guide?.lang || 'en', isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': ORG } },
   ];
   if (path === '/pos') {
@@ -39,6 +39,7 @@ export function schema(path, [title, text], { CONTACT, SERVICES }) {
       })),
     }, faq(POS_FAQ));
   }
+  if (path === '/') graph.push(faq(HOME_FAQ));
   if (guide) graph.push(faq(guide.faq));
   const up = path.split('/').slice(1, -1).join('/');
   if (path !== '/') {

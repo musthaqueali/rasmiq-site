@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Photo from '../components/Photo';
+import { CompanyGuides } from './Guide';
 import ContactForm from '../components/ContactForm';
 import { Status } from '../components/Company';
 import { CONTACT, PRODUCTS, ROLES, SERVICES } from '../data/site';
@@ -22,6 +23,7 @@ export function Services() {
           );
         })}
       </section>
+      <CompanyGuides title="Services in Kerala" />
       <section className="grey">
         <div className="wrap band">
           <h2>How a project runs</h2>

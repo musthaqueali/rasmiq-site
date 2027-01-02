@@ -77,7 +77,7 @@ try {
 ${['/pos', ...GUIDES.filter((g) => !g.company).map((g) => g.path), '/dine', '/stay', '/health'].map(line).join('\n')}
 
 ## Company
-${['/services', '/malappuram', '/works', '/about', '/contact'].map(line).join('\n')}
+${['/services', ...GUIDES.filter((g) => g.company).map((g) => g.path), '/works', '/about', '/contact'].map(line).join('\n')}
 
 ## AI examples (what can be built, not client results)
 ${all.filter((p) => p.startsWith('/ai')).map(line).join('\n')}

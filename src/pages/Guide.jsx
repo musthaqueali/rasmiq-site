@@ -26,6 +26,18 @@ export function MoreGuides({ except }) {
   );
 }
 
+/* Links to the company guides, used at the end of each of them and on /services. */
+export function CompanyGuides({ except, title = 'More from RASMIQ' }) {
+  return (
+    <section className="more-guides">
+      <div className="wrap">
+        <h2>{title}</h2>
+        <ul>{GUIDES.filter((g) => g.company && g.path !== except).map((g) => <li key={g.path}><Link to={g.path}>{g.h1}</Link></li>)}</ul>
+      </div>
+    </section>
+  );
+}
+
 function Body({ g }) {
   return (
     <>
@@ -74,4 +86,4 @@ export function PosGuide({ path }) {
     </ProductSite>
   );
 }
-export const CompanyGuide = ({ path }) => <Body g={getGuide(path)} />;
+export const CompanyGuide = ({ path }) => <><Body g={getGuide(path)} /><CompanyGuides except={path} /></>;

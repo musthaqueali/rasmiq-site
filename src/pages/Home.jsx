@@ -3,6 +3,8 @@ import DayBoard from '../components/DayBoard';
 import Photo from '../components/Photo';
 import Stage from '../components/Stage';
 import { PHOTOS } from '../data/photos';
+import { Faq } from './Guide';
+import { HOME_FAQ } from '../data/guides';
 import ContactForm from '../components/ContactForm';
 import { Status } from '../components/Company';
 import { AiCards } from './Ai';
@@ -134,6 +136,8 @@ export default function Home() {
           {SERVICES.map((s) => <li key={s.id}><h3><Link to={`/services#${s.id}`}>{s.title}</Link></h3><p>{s.text}</p></li>)}
         </ul>
       </section>
+
+      <Faq list={HOME_FAQ} title="About RASMIQ" />
 
       <section className="talk">
         <div className="wrap split">

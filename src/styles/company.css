@@ -263,3 +263,4 @@
 .product .faq, .product .more-guides { padding-bottom: 0 !important; } .pos .faq + .more-guides { padding-bottom: clamp(68px, 8.5vw, 124px) !important; } .product [lang='ml'] + .more-guides { padding-bottom: clamp(68px, 8.5vw, 124px) !important; }
 [lang='ml'] h1, [lang='ml'] h2, [lang='ml'] h3, a[lang='ml'] { letter-spacing: 0 !important; line-height: 1.35 !important; font-weight: 700 !important; }
 @media (max-width: 800px) { .guide-parts .split, .faq .split { gap: 20px; } }
+.company .more-guides { padding-block: clamp(56px, 7vw, 100px); } .company .services-full + .more-guides { padding-top: 0; }
