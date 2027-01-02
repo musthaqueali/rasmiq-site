@@ -266,5 +266,6 @@
 
 /* Founder's name with the LinkedIn symbol */
 .founder-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 600; text-decoration: none; } .founder-link:hover { text-decoration: underline; } .founder-link svg { width: 26px; height: 26px; fill: #0a66c2; flex: none; }
-.founder { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 40px; padding-block: 22px; margin-bottom: clamp(56px, 7vw, 100px); border-block: 1px solid var(--line); } .founder h2 { font-size: 26px; } .founder .founder-link { font-size: clamp(22px, 2.2vw, 30px); }
+.founder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 28px clamp(28px, 5vw, 80px); align-items: center; margin-bottom: clamp(56px, 7vw, 100px); } .founder img { width: 100%; height: auto; border-bottom: 1px solid var(--line); } .founder h2 { font-size: 20px; color: var(--mute); } .founder .founder-link { font-size: clamp(28px, 3vw, 44px); } .founder p { margin-top: 14px; font-size: 18px; line-height: 1.6; max-width: 38em; }
+@media (max-width: 800px) { .founder { grid-template-columns: minmax(0, 1fr); } .founder img { max-width: 300px; } }
 .profile .founder-link { min-height: 0; }

@@ -21,7 +21,7 @@ export function schema(path, [title, text], { CONTACT, FOUNDER, SERVICES }) {
         closes: '18:30',
       },
       areaServed: 'Worldwide',
-      founder: { '@type': 'Person', '@id': `${SITE}/#founder`, name: FOUNDER.name, jobTitle: FOUNDER.role, worksFor: { '@id': ORG }, sameAs: [FOUNDER.linkedin] },
+      founder: { '@type': 'Person', '@id': `${SITE}/#founder`, name: FOUNDER.name, jobTitle: FOUNDER.role, image: SITE + FOUNDER.photo, worksFor: { '@id': ORG }, sameAs: [FOUNDER.linkedin] },
       knowsLanguage: 'en',
       sameAs: [CONTACT.linkedin, CONTACT.instagram],
       makesOffer: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text, url: `${SITE}/services#${s.id}` } })),

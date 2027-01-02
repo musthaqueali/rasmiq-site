@@ -9,7 +9,9 @@ export const CONTACT = {
   instagram: 'https://www.instagram.com/rasmiq_/',
 };
 
-export const FOUNDER = { name: 'Musthaque Ali', role: 'Founder and CEO', linkedin: 'https://www.linkedin.com/in/musthaqueali/' };
+export const FOUNDER = { name: 'Musthaque Ali', role: 'Founder and CEO', linkedin: 'https://www.linkedin.com/in/musthaqueali/',
+  photo: '/photos/musthaque-ali.webp',
+  about: 'Musthaque Ali is the founder and CEO of RASMIQ. The company makes RASMIQ POS, billing software that helps shops handle bills, stock and accounts in one place, and builds websites, online stores, apps and AI automation for clients worldwide. The idea behind RASMIQ is simple: business software should use plain words, so that someone new can start on the first day.' };
 
 export const POS_APP = 'https://pos.rasmiq.com';
 export const POS_DOWNLOAD = 'https://pos.rasmiq.com/download';

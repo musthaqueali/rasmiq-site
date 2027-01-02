@@ -51,7 +51,10 @@ export function About() {
         <div><h2>Made for the person at the counter</h2><p>Our screens use plain words. Someone new should be able to make a bill on the first day.</p></div>
         <div><h2>Your records stay yours</h2><p>Every POS shop has its own private database. Old bills and GST reports stay readable even after a licence ends.</p></div>
       </section>
-      <section className="wrap founder"><h2>{FOUNDER.role}</h2><Founder /></section>
+      <section className="wrap founder">
+        <img src={FOUNDER.photo} alt={`${FOUNDER.name}, ${FOUNDER.role} of RASMIQ`} width="800" height="800" loading="lazy" />
+        <div><h2>{FOUNDER.role}</h2><Founder /><p>{FOUNDER.about}</p></div>
+      </section>
       <section className="grey"><div className="wrap band">
         <h2>Products</h2>
         <ul className="about-products">{PRODUCTS.map((p) => <li key={p.id}><Link to={`/${p.id}`}>RASMIQ {p.name}</Link><p>{p.line}</p><Status live={p.live} /></li>)}</ul>
