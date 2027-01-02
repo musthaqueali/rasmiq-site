@@ -40,6 +40,8 @@ try {
     html = swap(html, /(<meta property="og:title" content=")[^"]*/, esc(title));
     html = swap(html, /(<meta property="og:description" content=")[^"]*/, esc(text));
     html = swap(html, /(<meta property="og:url" content=")[^"]*/, SITE + path);
+    // Links to the POS pages show the POS poster when shared on WhatsApp.
+    if (/^\/pos(\/|$)/.test(path)) html = swap(html, /(<meta property="og:image" content=")[^"]*/, `${SITE}/share-pos.jpg`);
     html = swap(html, /(<link rel="canonical" href=")[^"]*/, SITE + path);
     html = swap(html, /(<html lang=")[^"]*/, GUIDES.find((g) => g.path === path)?.lang || 'en');
     html = html.replace('</head>', () => `<script type="application/ld+json">${schema(path, [title, text], { CONTACT, SERVICES })}</script>\n  </head>`);
