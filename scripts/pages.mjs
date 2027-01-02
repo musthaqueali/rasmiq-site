@@ -35,8 +35,8 @@ globalThis.window = { matchMedia: () => ({ matches: true }), innerWidth: 1200 };
 const base = await readFile('dist/index.html', 'utf8');
 const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' });
 try {
-  const { renderPage, CONTACT, SERVICES } = await vite.ssrLoadModule('/scripts/render.jsx');
-  const known = [`Contact: phone and WhatsApp ${CONTACT.phone}, email ${CONTACT.email}, address ${CONTACT.address}, open ${CONTACT.hours}, LinkedIn ${CONTACT.linkedin}, Instagram ${CONTACT.instagram}`];
+  const { renderPage, CONTACT, FOUNDER, SERVICES } = await vite.ssrLoadModule('/scripts/render.jsx');
+  const known = [`${FOUNDER.role} of RASMIQ: ${FOUNDER.name}, LinkedIn ${FOUNDER.linkedin}`, `Contact: phone and WhatsApp ${CONTACT.phone}, email ${CONTACT.email}, address ${CONTACT.address}, open ${CONTACT.hours}, LinkedIn ${CONTACT.linkedin}, Instagram ${CONTACT.instagram}`];
   for (const [path, [title, text]] of Object.entries(ROUTES)) {
     const dom = parse(renderPage(path).replace(/></g, '> <').replace(/<small/g, ' <small'));
     dom.querySelectorAll('.ask').forEach((n) => n.remove());
@@ -51,7 +51,7 @@ try {
     if (/^\/pos(\/|$)/.test(path)) html = swap(html, /(<meta property="og:image" content=")[^"]*/, `${SITE}/share-pos.jpg`);
     html = swap(html, /(<link rel="canonical" href=")[^"]*/, SITE + path);
     html = swap(html, /(<html lang=")[^"]*/, GUIDES.find((g) => g.path === path)?.lang || 'en');
-    html = html.replace('</head>', () => `<script type="application/ld+json">${schema(path, [title, text], { CONTACT, SERVICES })}</script>\n  </head>`);
+    html = html.replace('</head>', () => `<script type="application/ld+json">${schema(path, [title, text], { CONTACT, FOUNDER, SERVICES })}</script>\n  </head>`);
     html = html.replace('<div id="root"></div>', () => `<div id="root">${dom.toString()}</div>`);
     if (!html.includes('<h1')) throw new Error(`${path} was written without its text`);
     await put(path === '/' ? '/index.html' : `${path}.html`, html);
@@ -75,6 +75,7 @@ try {
 
 > Software company working with clients worldwide. Makes RASMIQ POS, billing software for shops, and builds websites, Shopify stores, apps, internal systems and AI automation.
 
+- ${FOUNDER.role}: ${FOUNDER.name} (${FOUNDER.linkedin})
 - Phone and WhatsApp: ${CONTACT.phone}
 - Email: ${CONTACT.email}
 - Address: ${CONTACT.address}

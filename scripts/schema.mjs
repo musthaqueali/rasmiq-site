@@ -5,7 +5,7 @@ export const SITE = 'https://rasmiq.com';
 const ORG = `${SITE}/#company`;
 const faq = (list) => ({ '@type': 'FAQPage', mainEntity: list.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 
-export function schema(path, [title, text], { CONTACT, SERVICES }) {
+export function schema(path, [title, text], { CONTACT, FOUNDER, SERVICES }) {
   const guide = GUIDES.find((g) => g.path === path);
   const graph = [
     {
@@ -21,6 +21,7 @@ export function schema(path, [title, text], { CONTACT, SERVICES }) {
         closes: '18:30',
       },
       areaServed: 'Worldwide',
+      founder: { '@type': 'Person', '@id': `${SITE}/#founder`, name: FOUNDER.name, jobTitle: FOUNDER.role, worksFor: { '@id': ORG }, sameAs: [FOUNDER.linkedin] },
       knowsLanguage: 'en',
       sameAs: [CONTACT.linkedin, CONTACT.instagram],
       makesOffer: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text, url: `${SITE}/services#${s.id}` } })),

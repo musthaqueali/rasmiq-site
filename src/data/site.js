@@ -9,6 +9,8 @@ export const CONTACT = {
   instagram: 'https://www.instagram.com/rasmiq_/',
 };
 
+export const FOUNDER = { name: 'Musthaque Ali', role: 'Founder and CEO', linkedin: 'https://www.linkedin.com/in/musthaqueali/' };
+
 export const POS_APP = 'https://pos.rasmiq.com';
 export const POS_DOWNLOAD = 'https://pos.rasmiq.com/download';
 

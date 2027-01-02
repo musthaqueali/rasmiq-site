@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom';
 import Photo from '../components/Photo';
 import { CompanyGuides } from './Guide';
 import ContactForm from '../components/ContactForm';
-import { Status } from '../components/Company';
-import { CONTACT, PRODUCTS, ROLES, SERVICES } from '../data/site';
+import { Founder, Status } from '../components/Company';
+import { CONTACT, FOUNDER, PRODUCTS, ROLES, SERVICES } from '../data/site';
 import { getProject } from '../data/projects';
 
 export function Services() {
@@ -51,6 +51,7 @@ export function About() {
         <div><h2>Made for the person at the counter</h2><p>Our screens use plain words. Someone new should be able to make a bill on the first day.</p></div>
         <div><h2>Your records stay yours</h2><p>Every POS shop has its own private database. Old bills and GST reports stay readable even after a licence ends.</p></div>
       </section>
+      <section className="wrap founder"><h2>{FOUNDER.role}</h2><Founder /></section>
       <section className="grey"><div className="wrap band">
         <h2>Products</h2>
         <ul className="about-products">{PRODUCTS.map((p) => <li key={p.id}><Link to={`/${p.id}`}>RASMIQ {p.name}</Link><p>{p.line}</p><Status live={p.live} /></li>)}</ul>

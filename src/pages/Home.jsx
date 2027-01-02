@@ -6,11 +6,11 @@ import { PHOTOS } from '../data/photos';
 import { Faq } from './Guide';
 import { HOME_FAQ } from '../data/guides';
 import ContactForm from '../components/ContactForm';
-import { Status } from '../components/Company';
+import { Founder, Status } from '../components/Company';
 import { AiCards } from './Ai';
 import { AI_EXAMPLES } from '../data/ai';
 import { MAP_COLUMNS, PROJECTS } from '../data/projects';
-import { CONTACT, POS_APP, PRODUCTS, SERVICES } from '../data/site';
+import { CONTACT, FOUNDER, POS_APP, PRODUCTS, SERVICES } from '../data/site';
 
 const DOOR_PHOTO = { pos: 'shop', dine: 'line', stay: 'lakeside', health: 'consult' };
 
@@ -97,6 +97,7 @@ export default function Home() {
           <p className="lead">We sell our own products and take on client projects. Both are done by the same people.</p>
         </div>
         <dl className="profile">
+          <div><dt>{FOUNDER.role}</dt><dd><Founder /></dd></div>
           <div><dt>Products</dt><dd>POS available now. Dine, Stay and Health coming soon.</dd></div>
           <div><dt>Client services</dt><dd>Websites, online stores, apps, internal systems, brand design and care.</dd></div>
           <div><dt>Where we work</dt><dd>Worldwide, remotely.</dd></div>
