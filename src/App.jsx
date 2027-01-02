@@ -11,6 +11,8 @@ import Health from './pages/Health';
 import HoverDots from './components/HoverDots';
 import Ask from './components/Ask';
 import { Ai, AiExample } from './pages/Ai';
+import { CompanyGuide, PosGuide } from './pages/Guide';
+import { getGuide, GUIDES } from './data/guides';
 import { ASSISTANT } from './data/site';
 import { ROUTES } from './data/routes';
 
@@ -20,6 +22,7 @@ function PageChange() {
     const page = ROUTES[pathname.replace(/\/$/, '') || '/'];
     if (page) {
       document.title = page[0];
+      document.documentElement.lang = getGuide(pathname)?.lang || 'en';
       document.querySelector('meta[name="description"]')?.setAttribute('content', page[1]);
     }
     const target = hash && document.getElementById(hash.slice(1));
@@ -45,10 +48,12 @@ export default function App() {
           <Route path="/ai" element={<Ai />} />
           <Route path="/ai/:slug" element={<AiExample />} />
           <Route path="/services" element={<Services />} />
+          {GUIDES.filter((g) => g.company).map((g) => <Route key={g.path} path={g.path} element={<CompanyGuide path={g.path} />} />)}
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
         </Route>
         <Route path="/pos" element={<Pos />} />
+        {GUIDES.filter((g) => !g.company).map((g) => <Route key={g.path} path={g.path} element={<PosGuide path={g.path} />} />)}
         <Route path="/dine" element={<Dine />} />
         <Route path="/stay" element={<Stay />} />
         <Route path="/health" element={<Health />} />

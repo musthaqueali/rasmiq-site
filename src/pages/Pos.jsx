@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import ProductSite, { ProductHero, Features, Scenario } from '../components/ProductSite';
+import { Faq, MoreGuides } from './Guide';
+import { POS_FAQ } from '../data/guides';
 import { POS_APP, POS_DOWNLOAD } from '../data/site';
 
 /* Prices include GST, the way a shop label does. */
@@ -105,6 +107,8 @@ export default function Pos() {
           <p className="not">POS does not yet cover pharmacy batch and expiry dates, gift cards or serial numbers. Restaurants, hotels and hospitals have their own RASMIQ products.</p>
         </div>
       </section>
+      <Faq list={POS_FAQ} title="Questions shop owners ask" />
+      <MoreGuides />
     </ProductSite>
   );
 }

@@ -1,18 +1,20 @@
 import { AI_EXAMPLES } from './ai.js';
+import { GUIDES } from './guides.js';
 import { PROJECTS } from './projects.js';
 
 /* Title and description for every page. Also read by scripts/pages.mjs at build time. */
 export const ROUTES = {
-  '/': ['RASMIQ | AI and software for shops, restaurants, hotels and hospitals', 'RASMIQ transforms everyday businesses with AI and software: products for shops, restaurants, hotels and hospitals, and designs websites, online stores, apps and internal systems.'],
-  '/pos': ['RASMIQ POS | Billing, stock, GST and accounts for shops', 'Shop billing software for Indian retail and wholesale. Works offline, in English and Malayalam. 14-day free trial.'],
-  '/dine': ['RASMIQ Dine | Restaurant tables, kitchen and billing', 'Coming soon: tables, kitchen tickets, recipes and bills for restaurants, cafés, bakeries and cloud kitchens.'],
-  '/stay': ['RASMIQ Stay | Rooms, housekeeping and guest bills', 'Coming soon: room calendar, check-in, housekeeping and guest billing for hotels, lodges and homestays.'],
-  '/health': ['RASMIQ Health | Clinic and hospital management', 'Coming soon: patients, appointments, wards, lab, pharmacy and invoices for clinics and hospitals.'],
+  '/': ['RASMIQ | Business software, websites and AI in Kerala', 'RASMIQ makes billing software for shops and builds websites, Shopify stores, apps and AI automation. Based in Malappuram, Kerala.'],
+  '/pos': ['Billing software for shops with GST and stock | RASMIQ POS', 'Shop billing software for Indian retail and wholesale. Works offline, in English and Malayalam. From ₹7,999 a year, with a 14-day free trial.'],
+  '/dine': ['Restaurant billing and kitchen software | RASMIQ Dine', 'Coming soon: tables, kitchen tickets, recipes and bills for restaurants, cafés, bakeries and cloud kitchens.'],
+  '/stay': ['Hotel and homestay management software | RASMIQ Stay', 'Coming soon: room calendar, check-in, housekeeping and guest billing for hotels, lodges and homestays.'],
+  '/health': ['Clinic and hospital management software | RASMIQ Health', 'Coming soon: patients, appointments, wards, lab, pharmacy and invoices for clinics and hospitals.'],
   '/works': ['Work | RASMIQ', 'Case studies from RASMIQ in retail, food, export, distribution and software.'],
-  '/services': ['Services | RASMIQ', 'AI and automation, company websites, online stores, apps, internal systems, brand design and monthly care.'],
+  '/services': ['Website, Shopify and app development in Kerala | RASMIQ', 'Company websites, Shopify stores, apps, internal systems, AI automation, brand design and monthly care from RASMIQ in Malappuram, Kerala.'],
   '/about': ['About | RASMIQ', 'RASMIQ makes business software and delivers digital projects for clients in India and abroad.'],
-  '/contact': ['Contact | RASMIQ', 'Call, WhatsApp or email RASMIQ. We reply within 24 hours.'],
-  '/ai': ['AI for shops, restaurants, hotels, clinics and online stores | RASMIQ', 'Eight worked examples of AI in daily business: reorder lists, prep plans, guest messages, appointments, Shopify routines, carts, returns and listings.'],
+  '/contact': ['Contact RASMIQ in Vazhakkad, Malappuram', 'Call or WhatsApp +91 70123 18459, or write to support@rasmiq.com. We reply within 24 hours.'],
+  '/ai': ['AI for shops, restaurants, hotels and online stores | RASMIQ', 'Eight worked examples of AI in daily business: reorder lists, prep plans, guest messages, appointments, Shopify routines, carts, returns and listings.'],
   ...Object.fromEntries(AI_EXAMPLES.map((e) => [`/ai/${e.slug}`, [`${e.title} | RASMIQ`, e.short]])),
+  ...Object.fromEntries(GUIDES.map((g) => [g.path, g.meta])),
   ...Object.fromEntries(PROJECTS.map((p) => [`/projects/${p.slug}`, [`${p.title} | RASMIQ work`, p.short]])),
 };

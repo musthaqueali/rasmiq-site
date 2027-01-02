@@ -42,7 +42,7 @@ export function About() {
   return (
     <>
       <section className="wrap page-head"><h1>A software company for working businesses</h1>
-        <p className="lead">RASMIQ makes its own business software and takes on client projects in design and development. What we learn in one goes into the other.</p></section>
+        <p className="lead">RASMIQ makes its own business software and takes on client projects in design and development. What we learn in one goes into the other. We are based in <Link to="/malappuram">Vazhakkad, Malappuram</Link>.</p></section>
       <Photo name="tailor" className="photo-band" alt="A tailor at his sewing machine in a small workshop" />
       <section className="wrap band about-rules">
         <div><h2>One product, one kind of business</h2><p>A shop, a restaurant, a hotel and a hospital run differently. We make a separate product for each, so staff see only what they use.</p></div>
@@ -70,6 +70,7 @@ export function Contact() {
         <dl className="did">
           <div><dt>Phone and WhatsApp</dt><dd><a href={CONTACT.phoneHref}>{CONTACT.phone}</a></dd></div>
           <div><dt>Email</dt><dd><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd></div>
+          <div><dt>Address</dt><dd>{CONTACT.address}</dd></div>
           <div><dt>POS free trial</dt><dd><a href="https://pos.rasmiq.com">pos.rasmiq.com</a></dd></div>
         </dl>
       </div>

@@ -3,6 +3,7 @@ export const CONTACT = {
   phoneHref: 'tel:+917012318459',
   whatsapp: 'https://wa.me/917012318459',
   email: 'support@rasmiq.com',
+  address: 'Vazhakkad, Malappuram, Kerala 673640',
   linkedin: 'https://www.linkedin.com/company/145645224/',
   instagram: 'https://www.instagram.com/rasmiq_/',
 };

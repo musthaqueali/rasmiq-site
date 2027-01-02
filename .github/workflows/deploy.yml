@@ -45,6 +45,15 @@ jobs:
         with:
           path: dist
 
+  notify:
+    runs-on: ubuntu-latest
+    needs: deploy
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tell search engines about the update
+        run: curl -sf https://rasmiq.com/sitemap.xml -o sitemap.xml && node scripts/indexnow.mjs
+
   deploy:
     environment:
       name: github-pages

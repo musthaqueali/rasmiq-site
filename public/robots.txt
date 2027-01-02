@@ -1,3 +1,6 @@
+# Every search engine and AI assistant may read this site.
+# That includes Googlebot, Bingbot, OAI-SearchBot, GPTBot, ClaudeBot and PerplexityBot.
 User-agent: *
 Allow: /
+
 Sitemap: https://rasmiq.com/sitemap.xml
