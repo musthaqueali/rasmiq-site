@@ -6,6 +6,7 @@ import { PROJECTS } from './projects.js';
 export const ROUTES = {
   '/': ['RASMIQ | Software company in Kerala: POS, websites and AI', 'RASMIQ is a software company in Malappuram, Kerala. We make RASMIQ POS billing software and build websites, Shopify stores, apps and AI.'],
   '/pos': ['Billing software for shops with GST and stock | RASMIQ POS', 'Shop billing software for Indian retail and wholesale. Works offline, in English and Malayalam. From ₹7,999 a year, with a 14-day free trial.'],
+  '/pos/guide': ['How to use RASMIQ POS, on computer and phone | RASMIQ', 'A simple guide to every feature of RASMIQ POS with pictures: billing, products, stock, GST, reports, Ask AI, settings and the phone version.'],
   '/dine': ['Restaurant billing and kitchen software | RASMIQ Dine', 'Coming soon: tables, kitchen tickets, recipes and bills for restaurants, cafés, bakeries and cloud kitchens.'],
   '/stay': ['Hotel and homestay management software | RASMIQ Stay', 'Coming soon: room calendar, check-in, housekeeping and guest billing for hotels, lodges and homestays.'],
   '/health': ['Clinic and hospital management software | RASMIQ Health', 'Coming soon: patients, appointments, wards, lab, pharmacy and invoices for clinics and hospitals.'],

@@ -20,7 +20,7 @@ export function MoreGuides({ except }) {
     <section className="more-guides">
       <div className="wrap">
         <h2>More about POS</h2>
-        <ul>{GUIDES.filter((g) => !g.company && g.path !== except).map((g) => <li key={g.path}><Link to={g.path} lang={g.lang}>{g.h1}</Link></li>)}</ul>
+        <ul>{except !== '/pos/guide' && <li><Link to="/pos/guide">How to use RASMIQ POS</Link></li>}{GUIDES.filter((g) => !g.company && g.path !== except).map((g) => <li key={g.path}><Link to={g.path} lang={g.lang}>{g.h1}</Link></li>)}</ul>
       </div>
     </section>
   );
@@ -76,7 +76,7 @@ export function PosGuide({ path }) {
   return (
     <ProductSite
       id="pos"
-      links={[['/pos#features', 'Features'], ['/pos#in-practice', 'In practice'], ['/pos#prices', 'Prices']]}
+      links={[['/pos#features', 'Features'], ['/pos/guide', 'Guide'], ['/pos#prices', 'Prices']]}
       action={[POS_APP, 'Start free trial']}
       contactTitle="See it with your own products."
       contactText="Ask for a demo and we will show you billing, stock and GST using items from your shop."

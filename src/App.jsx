@@ -5,6 +5,7 @@ import Home from './pages/Home';
 import { Work, Project } from './pages/Work';
 import { About, Contact, Services } from './pages/CompanyPages';
 import Pos from './pages/Pos';
+import PosHelp from './pages/PosHelp';
 import Dine from './pages/Dine';
 import Stay from './pages/Stay';
 import Health from './pages/Health';
@@ -53,6 +54,7 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
         </Route>
         <Route path="/pos" element={<Pos />} />
+        <Route path="/pos/guide" element={<PosHelp />} />
         {GUIDES.filter((g) => !g.company).map((g) => <Route key={g.path} path={g.path} element={<PosGuide path={g.path} />} />)}
         <Route path="/dine" element={<Dine />} />
         <Route path="/stay" element={<Stay />} />

@@ -96,3 +96,22 @@
   .floor-plan { grid-template-columns: repeat(3, 1fr); } .tbl span { font-size: 13px; } .steps li { grid-template-columns: 1fr; gap: 6px; }
   .visit li button { font-size: 12px; letter-spacing: -.02em; }
 }
+
+/* POS user guide */
+.help { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); padding-block: clamp(36px, 5vw, 72px) 0; align-items: start; }
+.help-nav { position: sticky; top: 96px; display: grid; } .help-nav a { padding-block: 8px; border-top: 1px solid var(--line); font-weight: 600; text-decoration: none; } .help-nav a:hover { color: var(--time); text-decoration: underline; }
+.help-note { background: var(--wash); padding: 16px 20px; font-size: 16px; }
+.product .help-part { padding-block: clamp(48px, 6vw, 88px) 0 !important; scroll-margin-top: 48px; }
+.help-part h2 { font-size: clamp(30px, 3.4vw, 50px); } .help-part > .lead { margin-top: 14px; max-width: 36em; }
+.help figure { margin: 0; } .help img { display: block; width: 100%; height: auto; border: 1px solid var(--line); } .help figcaption { margin-top: 10px; font-size: 16px; font-weight: 600; } .help-part > figure { margin-top: 28px; }
+.help-how { margin-top: 32px; background: #11161c; color: #fff; padding: clamp(20px, 2.6vw, 32px); } .help-how h3 { font-size: 22px; } .help-how ol { margin-top: 12px; counter-reset: n; list-style: none; padding: 0; }
+.help-how li { counter-increment: n; display: grid; grid-template-columns: 30px 1fr; padding-block: 9px; font-size: 18px; line-height: 1.4; } .help-how li::before { content: counter(n); font-weight: 800; color: #ff7a52; }
+.help-pics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 32px; align-items: start; } .help-pics.n1 { grid-template-columns: minmax(0, 1fr); } .help-pics.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.help-list { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 48px); } .help-list > div { padding-block: 14px; border-top: 1px solid var(--line); } .help-list dt { font-weight: 700; font-size: 18px; } .help-list dd { margin: 3px 0 0; color: var(--mute); font-size: 17px; line-height: 1.45; }
+.help-keys { margin-top: 32px; } .help-keys h3, .help-h3 { font-size: 22px; } .help-keys ul { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 14px; } .help-keys kbd { font: 700 15px/1 var(--font); border: 1px solid var(--fg); padding: 5px 8px; margin-right: 4px; display: inline-block; }
+.help-phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; margin-top: 28px; } .help-phones img { border-radius: 18px; }
+.help-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 18px; } .help-h3 { margin-top: 36px; } .help-h3 + .help-list { margin-top: 14px; } .help-tips { margin-top: 14px; } .help-tips li { padding-block: 10px; border-top: 1px solid var(--line); font-size: 17px; }
+.help + .more-guides { margin-top: clamp(48px, 6vw, 88px); }
+.shots .shots-more { display: block; margin-top: 32px; } .help-part + .help-note { margin-top: 48px; }
+@media (max-width: 1000px) { .help { grid-template-columns: minmax(0, 1fr); gap: 24px; } .help-nav { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; } }
+@media (max-width: 800px) { .help-list, .help-pics, .help-pics.n3, .help-two { grid-template-columns: minmax(0, 1fr); } .help-pics .small { max-width: 380px; } .help-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; } .help-nav a { padding-block: 11px; } }

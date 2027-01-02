@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import ProductSite, { ProductHero, Features, Scenario } from '../components/ProductSite';
 import { Faq, MoreGuides } from './Guide';
 import { POS_FAQ } from '../data/guides';
@@ -63,7 +64,7 @@ export default function Pos() {
   return (
     <ProductSite
       id="pos"
-      links={[['#features', 'Features'], ['#in-practice', 'In practice'], ['#prices', 'Prices']]}
+      links={[['#features', 'Features'], ['/pos/guide', 'Guide'], ['#prices', 'Prices']]}
       action={[POS_APP, 'Start free trial']}
       contactTitle="See it with your own products."
       contactText="Ask for a demo and we will show you billing, stock and GST using items from your shop."
@@ -82,8 +83,9 @@ export default function Pos() {
             <figure key={f}><img src={`/assets/pos-${f}.webp`} alt={`RASMIQ POS: ${c}`} loading="lazy" /><figcaption>{c}</figcaption></figure>
           ))}
         </div>
+        <div className="wrap shots-more"><p>Pictures show example products, people and amounts.</p><p className="acts"><Link className="btn btn-main" to="/pos/guide">See how every feature works</Link></p></div>
       </section>
-      <Features title="Everything a shop uses in a month" text="Runs in any browser and on Mac, Windows, Android and iPhone." groups={GROUPS} />
+      <Features title="Everything a shop uses in a month" text="Runs in any browser and on Mac, Windows, Android and iPhone. On a phone it opens in its own simple layout." groups={GROUPS} />
       <Scenario
         title="A Saturday at a clothing shop"
         intro="Two counters, one stock room and an owner who is out of town."

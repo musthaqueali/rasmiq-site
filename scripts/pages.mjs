@@ -76,7 +76,7 @@ try {
 - RASMIQ Dine (restaurants), Stay (hotels) and Health (clinics) are in development and not yet on sale
 
 ## Products
-${['/pos', ...GUIDES.filter((g) => !g.company).map((g) => g.path), '/dine', '/stay', '/health'].map(line).join('\n')}
+${['/pos', '/pos/guide', ...GUIDES.filter((g) => !g.company).map((g) => g.path), '/dine', '/stay', '/health'].map(line).join('\n')}
 
 ## Company
 ${['/services', ...GUIDES.filter((g) => g.company).map((g) => g.path), '/works', '/about', '/contact'].map(line).join('\n')}
