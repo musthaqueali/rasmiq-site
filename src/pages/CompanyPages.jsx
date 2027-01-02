@@ -23,7 +23,7 @@ export function Services() {
           );
         })}
       </section>
-      <CompanyGuides title="Services in Kerala" />
+      <CompanyGuides title="More about our services" />
       <section className="grey">
         <div className="wrap band">
           <h2>How a project runs</h2>
@@ -44,11 +44,11 @@ export function About() {
   return (
     <>
       <section className="wrap page-head"><h1>A software company for working businesses</h1>
-        <p className="lead">RASMIQ makes its own business software and takes on client projects in design and development. What we learn in one goes into the other. We are based in <Link to="/malappuram">Vazhakkad, Malappuram</Link>.</p></section>
+        <p className="lead">RASMIQ makes its own business software and takes on client projects in design and development. What we learn in one goes into the other. We work with clients worldwide.</p></section>
       <Photo name="tailor" className="photo-band" alt="A tailor at his sewing machine in a small workshop" />
       <section className="wrap band about-rules">
         <div><h2>One product, one kind of business</h2><p>A shop, a restaurant, a hotel and a hospital run differently. We make a separate product for each, so staff see only what they use.</p></div>
-        <div><h2>Made for the person at the counter</h2><p>Our screens use plain words, in English and Malayalam. Someone new should be able to make a bill on the first day.</p></div>
+        <div><h2>Made for the person at the counter</h2><p>Our screens use plain words. Someone new should be able to make a bill on the first day.</p></div>
         <div><h2>Your records stay yours</h2><p>Every POS shop has its own private database. Old bills and GST reports stay readable even after a licence ends.</p></div>
       </section>
       <section className="grey"><div className="wrap band">

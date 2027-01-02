@@ -4,7 +4,7 @@ import ProductSite, { ProductHero, Features, Scenario } from '../components/Prod
 
 const STATES = ['Free', 'Seated', 'In the kitchen', 'Served', 'Bill asked'];
 const NEXT = ['Seat guests', 'Send order to kitchen', 'Mark as served', 'Ask for bill', 'Take payment'];
-const MENU = [['Kerala meals', 180, 'Main kitchen'], ['Beef fry', 220, 'Main kitchen'], ['Porotta', 20, 'Tandoor'], ['Lime soda', 50, 'Bar'], ['Payasam', 80, 'Packing']];
+const MENU = [['Veg meals', 180, 'Main kitchen'], ['Beef fry', 220, 'Main kitchen'], ['Porotta', 20, 'Tandoor'], ['Lime soda', 50, 'Bar'], ['Payasam', 80, 'Packing']];
 const TABLES = [
   { n: 1, seats: 2, s: 0 }, { n: 2, seats: 2, s: 2 }, { n: 3, seats: 4, s: 3 }, { n: 4, seats: 4, s: 0 },
   { n: 5, seats: 6, s: 2, wide: true }, { n: 6, seats: 4, s: 4 }, { n: 7, seats: 2, s: 1 },

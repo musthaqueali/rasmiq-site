@@ -66,6 +66,12 @@ export default function App() {
         <Route path="/industries" element={go('/works')} />
         <Route path="/blog" element={go('/works')} />
         <Route path="/career" element={go('/about#careers')} />
+        <Route path="/pos/billing-software-kerala" element={go('/pos')} />
+        <Route path="/pos/malayalam" element={go('/pos')} />
+        <Route path="/malappuram" element={go('/about')} />
+        <Route path="/website-design-kerala" element={go('/website-design')} />
+        <Route path="/shopify-development-kerala" element={go('/shopify-development')} />
+        <Route path="/ai-automation-kerala" element={go('/ai-automation')} />
         <Route path="*" element={go('/')} />
       </Routes>
       {ASSISTANT && <Ask />}

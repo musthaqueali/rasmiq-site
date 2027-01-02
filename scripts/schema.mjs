@@ -11,7 +11,7 @@ export function schema(path, [title, text], { CONTACT, SERVICES }) {
     {
       '@type': ['Organization', 'ProfessionalService'], '@id': ORG, name: 'RASMIQ', alternateName: 'Rasmiq', url: `${SITE}/`,
       logo: `${SITE}/icon-512.png`, image: `${SITE}/share.png`,
-      description: 'Software company in Vazhakkad, Malappuram, Kerala. Makes RASMIQ POS billing software and builds websites, online stores, apps and AI automation.',
+      description: 'Software company working with clients worldwide. Makes RASMIQ POS billing software and builds websites, online stores, apps and AI automation.',
       telephone: CONTACT.phone.replace(/ /g, ''), email: CONTACT.email,
       address: { '@type': 'PostalAddress', addressLocality: 'Vazhakkad', addressRegion: 'Kerala', postalCode: '673640', addressCountry: 'IN' },
       openingHoursSpecification: {
@@ -20,8 +20,8 @@ export function schema(path, [title, text], { CONTACT, SERVICES }) {
         opens: '09:30',
         closes: '18:30',
       },
-      areaServed: ['Vazhakkad', 'Malappuram', 'Kozhikode', 'Kerala', 'India'],
-      knowsLanguage: ['en', 'ml'],
+      areaServed: 'Worldwide',
+      knowsLanguage: 'en',
       sameAs: [CONTACT.linkedin, CONTACT.instagram],
       makesOffer: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text, url: `${SITE}/services#${s.id}` } })),
     },

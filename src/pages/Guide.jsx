@@ -20,7 +20,7 @@ export function MoreGuides({ except }) {
     <section className="more-guides">
       <div className="wrap">
         <h2>More about POS</h2>
-        <ul>{except !== '/pos/guide' && <li><Link to="/pos/guide">How to use RASMIQ POS</Link></li>}{GUIDES.filter((g) => !g.company && g.path !== except).map((g) => <li key={g.path}><Link to={g.path} lang={g.lang}>{g.h1}</Link></li>)}</ul>
+        <ul>{except !== '/pos/guide' && <li><Link to="/pos/guide">How to use RASMIQ POS</Link></li>}{GUIDES.filter((g) => !g.company && g.path !== except).map((g) => <li key={g.path}><Link to={g.path}>{g.h1}</Link></li>)}</ul>
       </div>
     </section>
   );
@@ -48,7 +48,7 @@ function Body({ g }) {
           <p className="acts">
             {g.company
               ? <Link className="btn btn-main" to="/contact">Contact us</Link>
-              : <><a className="btn btn-main" href={POS_APP}>{g.lang ? 'സൗജന്യമായി തുടങ്ങാം' : 'Start 14-day free trial'}</a><Link className="btn btn-line" to="/pos#prices">{g.lang ? 'എല്ലാ വിലകളും' : 'See all prices'}</Link></>}
+              : <><a className="btn btn-main" href={POS_APP}>Start 14-day free trial</a><Link className="btn btn-line" to="/pos#prices">See all prices</Link></>}
             {g.company && <a className="btn btn-line" href={CONTACT.whatsapp}>WhatsApp</a>}
           </p>
         </div>
@@ -66,7 +66,7 @@ function Body({ g }) {
           ))}
         </div>
       </section>
-      <Faq list={g.faq} title={g.lang ? 'ചോദ്യങ്ങൾ' : 'Questions'} />
+      <Faq list={g.faq} title="Questions" />
     </>
   );
 }
@@ -81,7 +81,7 @@ export function PosGuide({ path }) {
       contactTitle="See it with your own products."
       contactText="Ask for a demo and we will show you billing, stock and GST using items from your shop."
     >
-      <div lang={g.lang}><Body g={g} /></div>
+      <Body g={g} />
       <MoreGuides except={path} />
     </ProductSite>
   );

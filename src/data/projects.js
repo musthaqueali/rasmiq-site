@@ -53,9 +53,9 @@ export const PROJECTS = [
     did: [
       ['Credit ledger', 'Every local credit customer, what they owe and when it is due, on one screen.'],
       ['Month-end view', 'Accounts that must be cleared before the supplier’s cutoff are listed first.'],
-      ['Brochure printing', 'English and Malayalam A4 brochures generated from one source, ready to print or share.'],
+      ['Brochure printing', 'A4 brochures in two languages, generated from one source, ready to print or share.'],
     ],
-    facts: [['Users', 'Dealer’s own staff'], ['Languages', 'English and Malayalam'], ['Built with', 'PostgreSQL, Swift']],
+    facts: [['Users', 'Dealer’s own staff'], ['Built with', 'PostgreSQL, Swift']],
     gallery: [],
     note: 'The screen shown uses sample data.',
   },

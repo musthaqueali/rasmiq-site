@@ -58,7 +58,7 @@ export default function PosHelp() {
       links={[['/pos#features', 'Features'], ['/pos/guide', 'Guide'], ['/pos#prices', 'Prices']]}
       action={[POS_APP, 'Start free trial']}
       contactTitle="Stuck on something?"
-      contactText="Tell us what you are trying to do. We will show you, in Malayalam or English."
+      contactText="Tell us what you are trying to do. We will show you."
     >
       <section className="guide-top">
         <div className="wrap">

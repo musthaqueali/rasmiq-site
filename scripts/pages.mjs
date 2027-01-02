@@ -11,7 +11,14 @@ import { ROUTES } from '../src/data/routes.js';
 import { GUIDES } from '../src/data/guides.js';
 import { schema, SITE } from './schema.mjs';
 
-const MOVED = { '/work': '/works', '/industries': '/works', '/blog': '/works', '/career': '/about' };
+const MOVED = { '/work': '/works', '/industries': '/works', '/blog': '/works', '/career': '/about',
+  '/pos/billing-software-kerala': '/pos',
+  '/pos/malayalam': '/pos',
+  '/malappuram': '/about',
+  '/website-design-kerala': '/website-design',
+  '/shopify-development-kerala': '/shopify-development',
+  '/ai-automation-kerala': '/ai-automation',
+};
 const NOT_TEXT = 'footer, form, .head, .phead, .switch, .till, .floor, .cal, .visit, .scenes, .day-top, .day-grid, .day-hours, .day-now, .skip, output, .ai-total, .ai-inputs';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const put = async (path, text) => {
@@ -66,7 +73,7 @@ try {
   const all = Object.keys(ROUTES);
   await put('/llms.txt', `# RASMIQ
 
-> Software company in Vazhakkad, Malappuram, Kerala, India. Makes RASMIQ POS, billing software for shops in English and Malayalam, and builds websites, Shopify stores, apps, internal systems and AI automation.
+> Software company working with clients worldwide. Makes RASMIQ POS, billing software for shops, and builds websites, Shopify stores, apps, internal systems and AI automation.
 
 - Phone and WhatsApp: ${CONTACT.phone}
 - Email: ${CONTACT.email}

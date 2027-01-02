@@ -3,7 +3,7 @@ export const CONTACT = {
   phoneHref: 'tel:+917012318459',
   whatsapp: 'https://wa.me/917012318459',
   email: 'support@rasmiq.com',
-  address: 'Vazhakkad, Malappuram, Kerala 673640',
+  address: 'Vazhakkad, Malappuram, Kerala 673640, India',
   hours: 'Every day, 9:30 am to 6:30 pm',
   linkedin: 'https://www.linkedin.com/company/145645224/',
   instagram: 'https://www.instagram.com/rasmiq_/',
@@ -36,12 +36,12 @@ export const SERVICES = [
   { id: 'apps', title: 'Web, mobile and desktop apps', text: 'Apps for your customers or your staff, from first screen design to release.', items: ['Customer ordering and shopping apps', 'Subscription and booking apps', 'Mac and Windows software', 'Connections to the tools you use'], work: 'fitbowl' },
   { id: 'systems', title: 'Internal business systems', text: 'Dashboards that replace the spreadsheet everyone is afraid to edit.', items: ['Credit and collections tracking', 'Stock, purchase and sales records', 'Tally and Zoho connections', 'Printed reports and brochures'], work: 'mt-traders' },
   { id: 'ai', title: 'AI and automation', text: 'The repeated work in your business, set up to run on its own and checked by people.', items: ['Replies to common order messages', 'Payment and renewal reminders', 'Invoices and reports made from live data', 'Product photos and lists sorted in bulk'], work: 'bosecage' },
-  { id: 'brand', title: 'Brand and campaign design', text: 'A logo, type and colour system that works on a signboard, an invoice and a phone.', items: ['Logo and identity', 'English, Malayalam and Arabic lettering', 'Product and campaign photography', 'Packaging and print'], work: 'bosecage' },
+  { id: 'brand', title: 'Brand and campaign design', text: 'A logo, type and colour system that works on a signboard, an invoice and a phone.', items: ['Logo and identity', 'Lettering in English, Arabic and other scripts', 'Product and campaign photography', 'Packaging and print'], work: 'bosecage' },
   { id: 'care', title: 'Reviews and monthly care', text: 'We check what you already have, fix what is broken and keep it running.', items: ['Website and store review', 'Security and backup checks', 'Search and speed fixes', 'Monthly updates and support'], work: 'leeblu' },
 ];
 
 export const ROLES = [
   ['Shopify developer', 'Custom sections, speed work, catalogue moves and invoice templates.'],
-  ['Brand and visual designer', 'Logos, packaging, campaign layouts and type in English, Arabic and Malayalam.'],
+  ['Brand and visual designer', 'Logos, packaging, campaign layouts and type in more than one script.'],
   ['Automation developer', 'n8n, Make, Shopify Flow and WhatsApp Business connections.'],
 ];

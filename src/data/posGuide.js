@@ -36,10 +36,9 @@ export const SECTIONS = [
       ['Cash drawer', 'Enter opening cash in the morning, cash put in or taken out, and count it at closing. Any shortage shows.'],
       ['No internet', 'Keep billing. Bills are saved on the device and sent when the internet is back.'],
       ['Printer', 'Set your receipt printer under Tools. It prints on 58 mm, 80 mm and A4 paper.'],
-      ['Malayalam', 'Tools, Language changes the billing screen to Malayalam.'],
       ['Voice alerts', 'After each bill, it says aloud how many rupees were received. Turn it on in Tools.'],
       ['Scale and customer display', 'Connect a weighing scale, or a small display that shows the customer the price.'],
-      ['Festival looks', 'The screen dresses up for Onam, Eid, Christmas and other days. Turn it off in Tools if you prefer.'],
+      ['Festival looks', 'The screen dresses up for New Year, Eid, Diwali, Christmas and other days. Turn it off in Tools if you prefer.'],
     ],
     keys: [['F1', 'Cash drawer'], ['F2', 'Find an item'], ['F3', 'Return'], ['F4', 'Customer'], ['F6', 'Hold'], ['F7', 'Held bills'], ['F8', 'Discount'], ['F9', 'Pay'], ['F10', 'Bills']],
   },
@@ -62,7 +61,7 @@ export const SECTIONS = [
   },
   {
     id: 'products', title: 'Products', text: 'Everything you sell, with its picture, price, stock and GST.',
-    how: ['Add a product', ['Open Products, Add product.', 'Type it, speak it, or add a photo. Malayalam and English both work.', 'RASMIQ fills the card for you.', 'Check the price, stock and GST.', 'Save. It is ready to bill.']],
+    how: ['Add a product', ['Open Products, Add product.', 'Type it, speak it, or add a photo.', 'RASMIQ fills the card for you.', 'Check the price, stock and GST.', 'Save. It is ready to bill.']],
     pics: [['products', 'All products, with filters'], ['product-edit', 'Tap a product to change anything'], ['labels', 'Design and print barcode labels']],
     list: [
       ['All products', 'Search by name, code, barcode or brand. Filter by category, GST, stock or price.'],
@@ -184,7 +183,7 @@ export const SECTIONS = [
     ],
   },
   {
-    id: 'ai', title: 'Ask AI', text: 'Ask about your shop in plain words, in English or Malayalam.',
+    id: 'ai', title: 'Ask AI', text: 'Ask about your shop in plain words.',
     how: ['Ask a question', ['Open Ask AI.', 'Type or speak. For example: How were sales this week?', 'Read the answer and the chart.', 'If it suggests a change, nothing is saved until you press Confirm.']],
     pics: [['ai', 'An answer with its chart']],
     list: [

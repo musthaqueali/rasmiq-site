@@ -123,7 +123,7 @@ export const AI_EXAMPLES = [
     need: 'The new stock has arrived, but it sits in a box for a week because each product needs a title, a description, a size table, photo names and tags.',
     steps: [
       ['ai', 'Matches photos to products', 'Photos are sorted by SKU and the unclear ones are set aside.'],
-      ['ai', 'Writes the first draft', 'Title, description, tags and picture text follow one house style, in English and Malayalam if you need both.'],
+      ['ai', 'Writes the first draft', 'Title, description, tags and picture text follow one house style, in more than one language if you need it.'],
       ['team', 'Checks the facts', 'Fabric, size and care details are confirmed by someone who has held the product.'],
       ['ai', 'Prepares the upload', 'The approved list is turned into a file that Shopify can import.'],
       ['team', 'Publishes', 'Products go live as drafts first, so you see the page before customers do.'],

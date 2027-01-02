@@ -99,8 +99,7 @@ export default function Home() {
         <dl className="profile">
           <div><dt>Products</dt><dd>POS available now. Dine, Stay and Health coming soon.</dd></div>
           <div><dt>Client services</dt><dd>Websites, online stores, apps, internal systems, brand design and care.</dd></div>
-          <div><dt>Where we work</dt><dd>India and abroad, remotely.</dd></div>
-          <div><dt>Languages</dt><dd>Products in English and Malayalam.</dd></div>
+          <div><dt>Where we work</dt><dd>Worldwide, remotely.</dd></div>
           <div><dt>Reply time</dt><dd>Within 24 hours, by phone, WhatsApp or email.</dd></div>
         </dl>
         <h3 className="map-title">What we delivered, client by client</h3>

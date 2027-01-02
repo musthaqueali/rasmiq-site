@@ -88,7 +88,7 @@ export function Footer() {
           <h2>Contact</h2>
           <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
           <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-          <Link to="/malappuram">{CONTACT.address}</Link>
+          <span style={{ opacity: 0.75 }}>Working with clients worldwide</span>
         </div>
       </div>
       <div className="wrap foot-end">
