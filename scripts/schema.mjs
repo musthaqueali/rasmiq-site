@@ -14,6 +14,12 @@ export function schema(path, [title, text], { CONTACT, SERVICES }) {
       description: 'Software company in Vazhakkad, Malappuram, Kerala. Makes RASMIQ POS billing software and builds websites, online stores, apps and AI automation.',
       telephone: CONTACT.phone.replace(/ /g, ''), email: CONTACT.email,
       address: { '@type': 'PostalAddress', addressLocality: 'Vazhakkad', addressRegion: 'Kerala', postalCode: '673640', addressCountry: 'IN' },
+      openingHoursSpecification: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '09:30',
+        closes: '18:30',
+      },
       areaServed: ['Vazhakkad', 'Malappuram', 'Kozhikode', 'Kerala', 'India'],
       knowsLanguage: ['en', 'ml'],
       sameAs: [CONTACT.linkedin, CONTACT.instagram],

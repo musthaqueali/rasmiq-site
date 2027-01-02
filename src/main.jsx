@@ -11,6 +11,10 @@ import './styles/company.css';
 import './styles/products.css';
 import App from './App';
 
+/* /pos/ and /pos are the same page; show the short address. */
+const { pathname, search, hash } = window.location;
+if (/[^/]\/+$/.test(pathname)) window.history.replaceState(null, '', pathname.replace(/\/+$/, '') + search + hash);
+
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter><App /></BrowserRouter>

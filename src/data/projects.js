@@ -48,7 +48,7 @@ export const PROJECTS = [
   {
     slug: 'mt-traders', title: 'MT Traders', sector: 'Cement distribution', year: '2026', status: 'Internal tool', url: null, product: 'pos',
     map: [0, 0, 0, 0, 1], cover: '/assets/mt-traders.webp',
-    short: 'A collections dashboard for an authorised Malabar Cements dealer.',
+    short: 'A credit and collections dashboard for an authorised Malabar Cements dealer.',
     need: 'The dealer sells on credit and settles with the supplier each month. Dues were tracked across paper and chats, so month-end depended on someone’s memory.',
     did: [
       ['Credit ledger', 'Every local credit customer, what they owe and when it is due, on one screen.'],

@@ -4,6 +4,7 @@ export const CONTACT = {
   whatsapp: 'https://wa.me/917012318459',
   email: 'support@rasmiq.com',
   address: 'Vazhakkad, Malappuram, Kerala 673640',
+  hours: 'Every day, 9:30 am to 6:30 pm',
   linkedin: 'https://www.linkedin.com/company/145645224/',
   instagram: 'https://www.instagram.com/rasmiq_/',
 };

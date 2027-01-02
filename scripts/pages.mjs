@@ -29,7 +29,7 @@ const base = await readFile('dist/index.html', 'utf8');
 const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' });
 try {
   const { renderPage, CONTACT, SERVICES } = await vite.ssrLoadModule('/scripts/render.jsx');
-  const known = [`Contact: phone and WhatsApp ${CONTACT.phone}, email ${CONTACT.email}, address ${CONTACT.address}, LinkedIn ${CONTACT.linkedin}, Instagram ${CONTACT.instagram}`];
+  const known = [`Contact: phone and WhatsApp ${CONTACT.phone}, email ${CONTACT.email}, address ${CONTACT.address}, open ${CONTACT.hours}, LinkedIn ${CONTACT.linkedin}, Instagram ${CONTACT.instagram}`];
   for (const [path, [title, text]] of Object.entries(ROUTES)) {
     const dom = parse(renderPage(path).replace(/></g, '> <').replace(/<small/g, ' <small'));
     dom.querySelectorAll('.ask').forEach((n) => n.remove());
@@ -46,6 +46,8 @@ try {
     html = html.replace('<div id="root"></div>', () => `<div id="root">${dom.toString()}</div>`);
     if (!html.includes('<h1')) throw new Error(`${path} was written without its text`);
     await put(path === '/' ? '/index.html' : `${path}.html`, html);
+    // The same page for /pos/ as for /pos, which GitHub Pages would otherwise answer with 404.
+    if (path !== '/') await put(`${path}/index.html`, html);
 
     dom.querySelectorAll(NOT_TEXT).forEach((n) => n.remove());
     dom.querySelectorAll('a').forEach((a) => {
@@ -67,6 +69,7 @@ try {
 - Phone and WhatsApp: ${CONTACT.phone}
 - Email: ${CONTACT.email}
 - Address: ${CONTACT.address}
+- Hours: ${CONTACT.hours}
 - RASMIQ POS is available now, from ₹7,999 a year before GST, with a 14-day free trial at https://pos.rasmiq.com
 - RASMIQ Dine (restaurants), Stay (hotels) and Health (clinics) are in development and not yet on sale
 
@@ -87,7 +90,9 @@ ${all.filter((p) => p.startsWith('/projects/')).map(line).join('\n')}
 `);
   await put('/404.html', base.replace('</head>', '<meta name="robots" content="noindex" />\n  </head>').replace(/\s*<link rel="canonical"[^>]*>/, ''));
   for (const [from, to] of Object.entries(MOVED)) {
-    await put(`${from}.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved | RASMIQ</title><link rel="canonical" href="${SITE}${to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><a href="${to}">This page has moved</a></body></html>\n`);
+    const moved = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved | RASMIQ</title><link rel="canonical" href="${SITE}${to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><a href="${to}">This page has moved</a></body></html>\n`;
+    await put(`${from}.html`, moved);
+    await put(`${from}/index.html`, moved);
   }
   await put('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map((p) => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
   console.log(`pages: ${all.length}, knowledge: ${known.join('\n\n').length} characters`);

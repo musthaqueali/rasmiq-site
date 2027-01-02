@@ -71,6 +71,7 @@ export function Contact() {
           <div><dt>Phone and WhatsApp</dt><dd><a href={CONTACT.phoneHref}>{CONTACT.phone}</a></dd></div>
           <div><dt>Email</dt><dd><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd></div>
           <div><dt>Address</dt><dd>{CONTACT.address}</dd></div>
+          <div><dt>Hours</dt><dd>{CONTACT.hours}</dd></div>
           <div><dt>POS free trial</dt><dd><a href="https://pos.rasmiq.com">pos.rasmiq.com</a></dd></div>
         </dl>
       </div>
